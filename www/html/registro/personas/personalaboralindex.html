@@ -1,0 +1,70 @@
+<style>
+    body {
+        font-family: system-ui;
+    }
+
+    .md-menu {
+        height: auto;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .secondary-content {
+        /*  box-shadow: -2px 2px 13px 6px rgba(0, 0, 0, 0.4); */
+        border-radius: 10px;
+        margin-top: 23px;
+
+    }
+
+    .md_toolbar {
+        border-radius: 10px;
+    }
+</style>
+
+<div ng-controller="personaIndexCtrl">
+    <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="forma-aplicaciones-div-menu">
+        <div class="secondary-content" flex-xs flex-gt-xs="600" layout="column">
+
+            <md-content class="md-padding" layout-xs="column" layout="row">
+                <md-card flex="flex" flex-gt-sm="100" flex-gt-md="100"
+                    style=" width:800px !important;margin:auto;border-radius: 10px;margin-top: 10px;padding:10px;">
+                    <md-toolbar class="md_toolbar">
+                        <div class="md-toolbar-tools">
+                            <h2><span>Personas con Discapacidad - Datos Laborales</span></h2>
+                        </div>
+                    </md-toolbar>
+                    <div layout-gt-sm="row" layout-align="center center">
+                        <md-input-container class="md-icon-float md-icon-right flex-gt-sm">
+                        </md-input-container>
+                        <div layout-align="center end">
+                            <md-button class="md-icon-button test-tooltip" aria-label="More"
+                                ng-disabled="!activarBotonEditar" ng-click="editarItemLaboral()">
+                                <md-tooltip md-direction="left">Editar Registro</md-tooltip>
+                                <md-icon class="material-icons" style="cursor: pointer;">create_black</md-icon>
+                            </md-button>
+                            <md-button class="md-icon-button test-tooltip" aria-label="More"
+                                ng-disabled="!activarBotonEliminar" ng-click="removeItem()">
+                                <md-tooltip md-direction="left">Eliminar Registro</md-tooltip>
+                                <md-icon class="material-icons" style="cursor: pointer;">delete_sweep_black_</md-icon>
+                            </md-button>
+
+                        </div>
+                    </div>
+                    <md-card-content>
+                        <div style="text-align: left;margin-left: 5px">
+                            <label>Buscar</label>
+                            <input ng-model="search" type="text">
+                            <md-button class="md-icon-button test-tooltip" aria-label="More" ng-click="select()">
+                                <md-tooltip md-direction="right">Buscar Registro</md-tooltip>
+                                <md-icon class="material-icons" style="cursor: pointer;">search</md-icon>
+                            </md-button>
+                        </div>
+                        <div ui-grid="grid" ui-grid-pagination ui-grid-selection class="myGrid"></div>
+                    </md-card-content>
+
+                </md-card>
+            </md-content>
+        </div>
+    </div>
+
+</div>

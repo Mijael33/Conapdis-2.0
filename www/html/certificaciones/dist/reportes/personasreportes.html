@@ -1,0 +1,120 @@
+<style type="text/css">
+    .md-dialog-is-showing {
+    max-height: none;
+ 
+}
+legend {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 20px;
+    font-size: 14px; 
+    color: rgb(255,64,129);  
+    
+}
+fieldset {
+    padding: .35em .625em .75em;
+    margin: 0 2px;
+    
+}
+
+</style>
+<div ng-controller="personaReporteCtrl">
+     <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="" >
+        <div class="panel panel-primary">
+            <div ng-cloak >
+                <md-content class="md-padding" layout-xs="column" layout="row">
+               
+                    <md-card flex="flex" flex-gt-sm="100" flex-gt-md="99" style="">
+                        <md-toolbar>
+                            <div layout-gt-sm="row">          
+                                <div class="md-toolbar-tools" flex-gt-sm="50">
+                                     <h5><span>Reportes de Personas con Discapacidad</span></h2>
+                                         
+                                </div>
+                            </div>
+                        </md-toolbar>
+                        <md-card-content>
+                                <form name="Form" novalidate=""  >
+                                        <div layout-gt-sm="row">
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>País</label>
+                                                <md-select ng-model="modelo.paisdireccion" name="paisDireccion" placeholder="País" ng-required="false" ng-change="cargarEstados(modelo.paisdireccion)" ng-model-options="{trackBy: '$value.id'}">
+                                                        <md-option ng-value="dato" ng-repeat="dato in arrayPaisDireccion">{{ dato.valor }}</md-option>
+                                                </md-select>
+                                                <div ng-messages="Form.$submitted || Form.pais.$touched">
+                                                    <div ng-show="Form.paisDireccion.$error.required"  ng-message="false">Campo Obligatorio!</div>    
+                                                </div>                    
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Estado</label>
+                                                <md-select ng-model="modelo.estadodireccion" name="estadoDireccion" placeholder="Estado" ng-required="false" ng-change="cargarMunicipios(modelo.estadodireccion)" ng-model-options="{trackBy: '$value.id'}">
+                                                        <md-option ng-value="dato" ng-repeat="dato in arrayEstadosDireccion">{{ dato.valor }}</md-option>
+                                                </md-select>
+                                                <div ng-messages="Form.$submitted || Form.estado.$touched">
+                                                    <div ng-show="Form.estadoDireccion.$error.required"  ng-message="false">Campo Obligatorio!</div>    
+                                                </div>    
+
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Municipio</label>
+                                    
+                                                <md-select ng-model="modelo.municipiodireccion" name="municipioDireccion" placeholder="Municipio" ng-required="false" ng-change="cargarParroquias(modelo.municipiodireccion)"  ng-model-options="{trackBy: '$value.id'}">
+                                                        <md-option ng-value="dato" ng-repeat="dato in arrayMunicipiosDireccion">{{ dato.valor }}</md-option>
+                                                </md-select>
+                                                <div ng-messages="Form.$submitted || Form.municipioDireccion.$touched">
+                                                    <div ng-show="Form.municipioDireccion.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                                </div>    
+
+                                            </md-input-container>
+
+                                            <!--md-input-container class="md-block" flex-gt-sm>
+                                                <label>Parroquia</label>
+                                                <md-select ng-model="modelo.parroquiadireccion" name="parroquiaDireccion" placeholder="Parroquia" ng-required="validarDireccion" ng-change="cargarSectores(modelo.parroquiadireccion)" ng-model-options="{trackBy: '$value.id'}">
+                                                        <md-option ng-value="dato" ng-repeat="dato in arrayParroquiasDireccion">{{ dato.valor }}</md-option>
+                                                </md-select>
+                                                <div ng-messages="Form.$submitted || Form.parroquiaDireccion.$touched">
+                                                    <div ng-show="Form.parroquiaDireccion.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                                </div>               
+                                            </md-input-container-->
+                                        </div>
+
+                                            <div layout-gt-sm="row">
+                                                <md-input-container >
+                                                    <label>Fecha Desde</label>
+                                                    <md-datepicker name="fechadesde" ng-model="modelo.fechadesde" required="true"></md-datepicker>
+
+                                                    <div ng-messages="Form.$submitted || Form.fechadesde.$touched">
+                                                        <div ng-show="Form.fechandesde.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                                    </div>
+                                                </md-input-container>
+                                               <md-input-container >
+                                                    <label>Fecha Hasta</label>
+                                                    <md-datepicker name="fechahasta" ng-model="modelo.fechahasta" required="true"></md-datepicker>
+
+                                                    <div ng-messages="Form.$submitted || Form.fechahasta.$touched">
+                                                        <div ng-show="Form.fechanhasta.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                                    </div>
+                                                </md-input-container>
+                                               <md-input-container class="md-block" flex-gt-sm>
+                                                </md-input-container>
+                                            <md-input-container> 
+                                            <a ng-if="descargar" href="{{ruta}}">Descargar Archivo</a>
+                                            </md-input-container>
+
+                                                <!--md-input-container layout="column" layout-align="center end" >
+                                                        <md-button class="md-raised" ng-disabled="Form.$invalid" name="Button" ng-click="onSubmit()"><md-icon     md-font-set="material-icons">local_printshop</md-icon>Imprimir </md-button>
+                                                </md-input-container-->
+                                                <md-input-container layout="column" layout-align="center end" >
+                                                        <md-button class="md-raised" ng-disabled="Form.$invalid" name="Button" ng-click="onEs()"><md-icon     md-font-set="material-icons">local_printshop</md-icon>Imprimir </md-button>
+                                                </md-input-container>                                                
+                                             </div>   
+                                </form>                
+                        </md-card-content>
+                    </md-card>
+                </md-content>
+            </div>    
+        </div>    
+     </div>
+    
+</div>  

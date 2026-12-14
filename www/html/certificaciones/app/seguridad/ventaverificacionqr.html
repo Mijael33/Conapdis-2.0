@@ -1,0 +1,237 @@
+ <style>
+    /* Oculta cabecera/cintillo y barra lateral comunes en esta app */
+    header, .header, .navbar, .topbar, md-toolbar, .toolbar,
+    .sidebar, .sidebar-left, .leftbar, .left-bar, .left-menu, .leftmenu, .sidenav, md-sidenav, .md-sidenav,
+    .social, .social-icons, #social, .social-bar,
+    aside, .aside, .side-nav, .nav-lateral, .nav-lat, #sideNav, #side-nav, #menu, #menuLateral {
+        display: none !important;
+      }
+
+    /* Capa de overlay que tapa cualquier barra residual */
+    .qr-overlay {
+      position: fixed;
+      inset: 0;
+      background: #f4f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 40px;
+      z-index: 9999;
+      overflow: auto;
+    }
+  .qr-shell { 
+    display: flex; 
+    justify-content: center; 
+    padding: 40px 20px; 
+    background: #f4f7fa; /* Fondo gris muy claro para que la tarjeta resalte */
+    /* Evita que la vista se vea demasiado larga */
+    min-height: auto;
+  }
+
+  .qr-card { 
+    width: 520px; 
+    background: #ffffff; 
+    border-radius: 24px; /* Bordes más redondeados = más moderno */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06); 
+    overflow: hidden; 
+    border: none;
+    transition: transform 0.3s ease;
+    font-size: 16px;
+  }
+  .qr-brand {
+    display: block;
+    margin: 0 auto 10px;
+    width: 160px;
+    height: auto;
+  }
+
+  .qr-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 6px 0 14px;
+  }
+  .qr-btn { 
+    border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; 
+    background: #e8f1ff; color: #0b5fb3; box-shadow: 0 2px 6px rgba(11,95,179,0.12);
+  }
+  .qr-btn.secondary { background: #f3f4f6; color: #374151; }
+
+  /* Barra de color superior más sutil */
+  .qr-accent { 
+    height: 8px; 
+    background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%); 
+  }
+
+  .qr-header {
+    text-align: center;
+    padding: 30px 20px 10px;
+  }
+
+  /* Foto circular con anillo de diseño */
+  .qr-photo-wrap { 
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 15px;
+    position: relative;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+  }
+
+  .qr-photo { 
+    width: 100%; 
+    height: 100%;
+    border-radius: 50%; 
+    object-fit: cover; 
+    display: block; 
+    border: 4px solid #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .qr-title { 
+    font-size: 24px; 
+    font-weight: 800; 
+    color: #1e293b; 
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+  }
+
+  .qr-subtitle {
+    font-size: 14px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .qr-details { 
+    padding: 20px 30px 35px; 
+  }
+
+  /* Filas más amplias y limpias */
+  .qr-row { 
+    display: flex; 
+    flex-direction: column; /* Etiqueta arriba, valor abajo para mejor lectura */
+    padding: 12px 0; 
+    border-bottom: 1px solid #f1f5f9; 
+  }
+
+  .qr-row:last-child { border-bottom: none; }
+
+  .qr-label { 
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #94a3b8; 
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+
+  .qr-value { 
+    font-size: 16px;
+    font-weight: 600; 
+    color: #334155; 
+  }
+
+  /* Badge para el estado o ID */
+  .qr-badge {
+    background: linear-gradient(180deg, #e9f6ff 0%, #dff2ff 100%);
+    color: #0b5fb3;
+    padding: 8px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: inset 0 0 0 1px #cfe6ff, 0 2px 6px rgba(11,95,179,0.12);
+  }
+
+  /* Centrado para la fila del número */
+  .qr-center { 
+    align-items: center; 
+    text-align: center; 
+  }
+
+  /* Subrayado elegante para valores específicos */
+  .qr-underline { 
+    border-bottom: 2px solid #e3e7ef; 
+    display: inline-block; 
+    padding-bottom: 3px; 
+  }
+
+  .qr-empty { 
+    padding: 50px 30px; 
+    text-align: center; 
+    color: #64748b;
+  }
+</style> 
+<div ng-controller="ventanaVerificaCtrl" class="qr-overlay" role="main" aria-label="Verificación de certificado">
+  <md-content layout="row" layout-align="center" ng-cloak style="background:transparent;">
+    
+    <md-card class="qr-card" ng-if="!loading && TieneCertificados" tabindex="0">
+      <div class="qr-accent" aria-hidden="true"></div>
+      <img src="img/logo.png" alt="Conapdis" class="qr-brand" aria-hidden="true">
+      
+      <div class="qr-header">
+        <div class="qr-photo-wrap">
+          <img ng-src="{{modelo.urlFoto}}" class="qr-photo" alt="Foto de {{nombres}}">
+        </div>
+        <div class="qr-title">{{nombres}} {{apellidos}}</div>
+        <div class="qr-subtitle">Certificado de Discapacidad</div>
+      </div>
+
+      <div class="qr-actions" aria-label="Accesibilidad">
+        <button class="qr-btn" ng-click="announcePCDInfo()" aria-label="Leer información en voz alta">Leer información</button>
+        <button class="qr-btn secondary" ng-click="stopAnnouncement()" aria-label="Detener audio">Detener audio</button>
+      </div>
+
+      <md-card-content class="qr-details">
+        <div class="qr-row qr-center">
+          <span class="qr-label">Número de Registro</span>
+          <span class="qr-value"><span class="qr-badge">{{modelo.idcertificado}}</span></span>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="qr-row">
+            <span class="qr-label">Sexo</span>
+            <span class="qr-value">{{sexo}}</span>
+          </div>
+          <div class="qr-row">
+            <span class="qr-label">Sangre</span>
+            <span class="qr-value qr-underline">{{TipoSangre}}</span>
+          </div>
+        </div>
+
+        <div class="qr-row">
+          <span class="qr-label">Fecha de Nacimiento</span>
+          <span class="qr-value">{{fechancimiento}}</span>
+        </div>
+
+        <div class="qr-row">
+          <span class="qr-label">Documento de Identidad</span>
+          <span class="qr-value">{{modelo.documento}} {{cedula}}</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; background: #f8fafc; margin-top: 15px; padding: 10px; border-radius: 12px;">
+          <div class="qr-row" style="border:0; padding:5px;">
+            <span class="qr-label">Emisión</span>
+            <span class="qr-value" style="font-size: 13px;">{{modelo.fechaEmision}}</span>
+          </div>
+          <div class="qr-row" style="border:0; padding:5px;">
+            <span class="qr-label">Vencimiento</span>
+            <span class="qr-value" style="font-size: 13px; color: #e11d48;">{{modelo.fechaVencimiento}}</span>
+          </div>
+        </div>
+      </md-card-content>
+    </md-card>
+
+    <md-card class="qr-card" ng-if="!loading && !TieneCertificados">
+      <div class="qr-accent" style="background: #ef4444;" aria-hidden="true"></div>
+      <img src="img/logo.png" alt="Conapdis" class="qr-brand" aria-hidden="true">
+      <div class="qr-empty">
+        <md-icon style="font-size: 48px; height: 48px; width: 48px; color: #f87171;">warning</md-icon>
+        <p style="margin-top: 20px; font-weight: 600;">Este carnet no posee una certificación válida.</p>
+      </div>
+    </md-card>
+
+  </md-content>
+</div>

@@ -1,0 +1,215 @@
+{
+	"info": {
+		"_postman_id": "593b6874-971b-4364-aa29-204a11b3999f",
+		"name": "Bancamiga API - Pago Móvil",
+		"description": "Colección Postman para integrar la API de Pago Móvil de Bancamiga",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40819256"
+	},
+	"item": [
+		{
+			"name": "🔐 Cambiar contraseña temporal",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token_inicial}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token_inicial}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"Dni\": \"{{dni}}\",\n    \"Pass\": \"{{pass_temporal}}\",\n    \"PassNew\": \"{{pass_nueva}}\"\n}"
+				},
+				"url": {
+					"raw": "{{host}}public/auth/security/users/password/new",
+					"host": [
+						"{{host}}public"
+					],
+					"path": [
+						"auth",
+						"security",
+						"users",
+						"password",
+						"new"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "🎟️ Generar Access Token",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token_inicial}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"Dni\": \"{{dni}}\",\n    \"Pass\": \"{{pass_nueva}}\"\n}"
+				},
+				"url": {
+					"raw": ""
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "🔁 Refresh Token",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"refresh_token\": \"{{refresh_token}}\"\n}"
+				},
+				"url": {
+					"raw": ""
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "🔎 Buscar pago móvil (find)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"Phone\": \"{{telefono_cliente}}\",\n    \"Bank\": \"{{codigo_banco}}\",\n    \"Date\": \"{{fecha}}\"\n}"
+				},
+				"url": {
+					"raw": ""
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "📆 Buscar historial de pagos por fecha",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"Date\": \"{{fecha}}\"\n}"
+				},
+				"url": {
+					"raw": ""
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "host",
+			"value": "https://adminp2p.sitca-ve.com/"
+		},
+		{
+			"key": "dni",
+			"value": "G200006838"
+		},
+		{
+			"key": "pass_temporal",
+			"value": "q123CONAPDIS9*"
+		},
+		{
+			"key": "pass_nueva",
+			"value": "R2!mJ9#pT4cVbN7"
+		},
+		{
+			"key": "token_inicial",
+			"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE4MDYyNDE4MjcsImlhdCI6MTc0NDAzMzgyN30.tCe4aaOapv43ni5K1KfR9qPLajYl0_dxwYQlF9KEwOg"
+		},
+		{
+			"key": "access_token",
+			"value": ""
+		},
+		{
+			"key": "refresh_token",
+			"value": ""
+		},
+		{
+			"key": "telefono_cliente",
+			"value": "584240000000"
+		},
+		{
+			"key": "codigo_banco",
+			"value": "0172"
+		},
+		{
+			"key": "fecha",
+			"value": "2025-07-18"
+		}
+	]
+}

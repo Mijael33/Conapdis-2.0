@@ -1,0 +1,20 @@
+<div class="col-md-6">
+    <strong>{{title}}:</strong>
+    <div class="field-value {{column}}-field">
+        @if('{{column}}' === 'activo' || '{{column}}' === 'status' || '{{column}}' === 'estado')
+            @if(${{modelNameLowerCase}}->{{column}})
+                <span class="badge badge-success">Activo</span>
+            @else
+                <span class="badge badge-danger">Inactivo</span>
+            @endif
+        @elseif('{{column}}' === 'precio' || '{{column}}' === 'costo' || '{{column}}' === 'valor')
+            ${{ number_format(${{modelNameLowerCase}}->{{column}}, 2) }}
+        @elseif('{{column}}' === 'fecha_inicio' || '{{column}}' === 'fecha_fin' || '{{column}}' === 'created_at' || '{{column}}' === 'updated_at')
+            {{ ${{modelNameLowerCase}}->{{column}} ? ${{modelNameLowerCase}}->{{column}}->format('d/m/Y H:i') : 'Sin fecha' }}
+        @elseif('{{column}}' === 'descripcion' || '{{column}}' === 'comentario' || '{{column}}' === 'notas')
+            <div class="description-text">{{ ${{modelNameLowerCase}}->{{column}} ?: 'Sin descripción' }}</div>
+        @else
+            {{ ${{modelNameLowerCase}}->{{column}} ?: 'Sin datos' }}
+        @endif
+    </div>
+</div>

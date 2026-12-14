@@ -1,0 +1,73 @@
+<form name="FormResponsable" novalidate ng-controller="ongResponsableCtrl">
+    <div layout-gt-sm="row">
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>ONG / Mov. Social / Fundación</label>
+            <input ng-model="modelo.name" name="ong_name" type="text" ng-readonly="true" />
+        </md-input-container>
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Nombres y Apellidos</label>
+            <input ng-model="modelo.full_name" name="full_name" type="text" ng-required="true" />
+            <div ng-messages="FormResponsable.$submitted || FormResponsable.full_name.$touched">
+                <div ng-show="FormResponsable.full_name.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+            </div>
+        </md-input-container>
+    </div>
+    <div layout-gt-sm="row">
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Cédula</label>
+            <input ng-model="modelo.identity_card" name="identity_card" type="number" min="0" ng-required="true" />
+            <div ng-messages="FormResponsable.$submitted || FormResponsable.identity_card.$touched">
+                <div ng-show="FormResponsable.identity_card.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+            </div>
+        </md-input-container>
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Correo</label>
+            <input ng-model="modelo.email" name="email" type="email" ng-required="true" />
+            <div ng-messages="FormResponsable.$submitted || FormResponsable.email.$touched">
+                <div ng-show="FormResponsable.email.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+                <div ng-show="FormResponsable.email.$error.email" ng-message="email">
+                    Formato de correo inválido!
+                </div>
+            </div>
+        </md-input-container>
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Teléfono 1</label>
+            <input ng-model="modelo.phone_1_r" name="phone_1_r" type="text" ng-required="true"
+                ng-pattern="/^\([0-9]{3}\) [0-9]{3}-(?:[0-9]{4}|[0-9]{2}-[0-9]{2})$/" mask="(999) 999-9999" />
+            <div ng-messages="FormResponsable.$submitted || FormResponsable.phone_1_r.$touched">
+                <div ng-show="FormResponsable.phone_1_r.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+                <div ng-show="FormResponsable.phone_1_r.$error.pattern" ng-message="pattern">
+                    Formato de teléfono inválido!
+                </div>
+            </div>
+        </md-input-container>
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Teléfono 2</label>
+            <input ng-model="modelo.phone_2_r" name="phone_2_r" type="text"
+                ng-pattern="/^\([0-9]{3}\) [0-9]{3}-(?:[0-9]{4}|[0-9]{2}-[0-9]{2})$/" mask="(999) 999-9999" />
+            <div ng-messages="FormResponsable.$submitted || FormResponsable.phone_2_r.$touched">
+                <div ng-show="FormResponsable.phone_2_r.$error.pattern" ng-message="pattern">
+                    Formato de teléfono inválido!
+                </div>
+            </div>
+        </md-input-container>
+    </div>
+    <div layout-gt-sm="row">
+        <md-input-container flex></md-input-container>
+        <md-input-container layout="column" layout-align="center end">
+            <md-button class="md-raised"
+                ng-disabled="FormResponsable.$invalid"
+                ng-click="onSubmitResponsable()">
+                <md-icon md-font-set="material-icons">save</md-icon> Guardar y Continuar
+            </md-button>
+        </md-input-container>
+    </div>
+</form>

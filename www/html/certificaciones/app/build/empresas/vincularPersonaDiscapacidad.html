@@ -1,0 +1,190 @@
+<style type="text/css">
+    .md-dialog-is-showing {
+    max-height: none;
+ 
+}
+legend {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 20px;
+    font-size: 14px; 
+    color: rgb(255,64,129);  
+    
+}
+fieldset {
+    padding: .35em .625em .75em;
+    margin: 0 2px;
+    
+}
+
+</style>
+<div ng-controller="vincularCreateCtrl">
+     <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="" >
+        <div class="panel panel-primary">
+            <div ng-cloak >
+                <md-content class="md-padding" layout-xs="column" layout="row">
+               
+                    <md-card flex="flex" flex-gt-sm="100" flex-gt-md="99" style="">
+                        <md-toolbar>
+                            <div layout-gt-sm="row">          
+                                <div class="md-toolbar-tools" flex-gt-sm="70">
+                                  <h2><span>Vincular / Desvincular Personas </span></h2>
+                                </div>
+                                <div class="md-toolbar-tools" flex-gt-sm="50">
+                                
+                                    <h4>Empresa : {{modelo.nombreempresa}}</h4>                              
+                                </div>                       
+
+                            </div>
+                        </md-toolbar>
+                        <md-card-content>
+                            <md-tabs md-dynamic-height md-stretch-tabs ="auto"  md-selected="tabSelectedIndex" md-no-select-click="false">
+                                <md-tab label="Datos de Persona" >
+                                        <md-content class="md-padding">
+                                                <form name="Form" novalidate=""   >
+                                                        <div layout-gt-sm="row" style="margin-top: 20px" >
+                                                            <md-input-container class="md-block" flex-gt-sm flex="30"> 
+                                                                <input ng-model="modelo.cedula" placeholder="Cedula" name="cedula"  type="number" ng-required="true" ng-change="verificarSiexistePersona(modelo.cedula)">
+                                                                <div ng-messages="Form.$submitted || Form.cedula.$touched">
+                                                                        <div ng-show="Form.cedula.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                                                </div>
+                                                                <div ng-show="Form.cedula.$error.min"  ng-message="min">Nro minimo permitido 500.000!</div>
+                                                                <label>Cedula</label>
+                                                                <div class="error"  ng-show="!tieneCertificado && Form.cedula.$touched">
+                                                                    <p ng-message="nopossecertificado">No posee Certificado!</p>
+                                                                </div>
+                                                                <div class="error"  ng-show="!personaExiste && Form.cedula.$touched">
+                                                                    <p ng-message="personaexiste">Persona no encontrada!</p>
+                                                                </div>
+                                                                                      
+                                                                <div class="error"  ng-show="trabajaActualmente && Form.cedula.$touched">
+                                                                    <p ng-message="activoactualmente">La persona tiene un registro activo con otra empresa!</p>
+                                                                </div>
+
+                                                               <div class="error"  ng-show="trabajaActualmenteEnsuEmpresa && Form.cedula.$touched">
+                                                                    <p ng-message="activoactualmenteenlaempresa">La persona tiene un registro activo con su empresa!</p>
+                                                                </div>
+
+                                                              <div class="error"  ng-show="vencido && Form.cedula.$touched">
+                                                                    <p ng-message="vencido">La persona tiene el certificado vencido!</p>
+                                                                </div>
+
+
+                                                            </md-input-container>
+                                                            
+                                                            <md-input-container class="md-block" flex-gt-sm flex="30">
+                                                              
+                                                                <label>Nombre y Apellido</label>
+                                                                <input ng-model="modelo.nombrepersona" readonly="true" placeholder="Nombre y Apellido" name="nombrepersona"  type="text">
+                                                                   
+
+                                                            </md-input-container>                                                               
+                                                            <md-input-container class="md-block" flex-gt-sm flex="60">
+                                                                        <label>Fecha/Ingreso</label >
+                                                                        <md-datepicker name="fechaIngreso" ng-model="modelo.fechaingreso"  required="true" ng-change="validarFechaIngresoEdad(modelo.fechaingreso)"  ng-blur="validarFechaIngresoEdad(modelo.fechaingreso)"></md-datepicker>
+
+                                                                        <div ng-messages="Form.$submitted || Form.fechaIngreso.$touched">
+                                                                            <div ng-show="Form.fechaIngreso.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                                                            <div ng-show="fechaIngresoMayor"  ng-message="fechaMayor">Fecha de Ingreso no debe ser mayor a la fecha actual!</div>     
+                                                                        </div>
+                                                            </md-input-container>
+                    
+                                                        </div>                
+                                                        <div layout-gt-sm="row">
+                                                                <md-switch ng-if="false" ng-model="modelo.trabajaActualmente" aria-label="Switch 2" ng-true-value="'Si'" ng-false-value="'No'" class="md-primary">
+                                                                            Trabaja Actualmente: {{ modelo.trabajaActualmente }}
+                                                                </md-switch>
+                                                                <md-input-container class="md-block" flex-gt-sm flex="40" style="margin-left: 20px;">
+                                                                    <label>Cargo que desempeña</label>
+                                                                        <md-select ng-model="modelo.cargo" name="cargo" placeholder="Cargo" ng-required="false" ng-model-options="{trackBy: '$value.id'}">
+                                                                                <md-option ng-value="dato" ng-repeat="dato in arrayCargos">{{ dato.valor }}</md-option>
+                                                                        </md-select>
+                                                                </md-input-container>
+                                                                <md-input-container class="md-block" flex-gt-sm>
+                                                                    <label>Sueldo</label>
+                                                                    <input ng-model="modelo.sueldo" placeholder="0.00" currency-mask  name="sueldo"   ng-required="true" >
+                                                                    <div ng-messages="Form.$submitted || Form.sueldo.$touched">
+                                                                            <div ng-show="Form.sueldo.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                                                    </div>
+                 
+                                                                </md-input-container>
+                                                        </div>        
+                                                        <div layout-gt-sm="row">
+                                                            <md-input-container class="md-block" flex="20">
+                                                                <label>Situación Laboral</label>  
+                                                            </md-input-container>
+                                                            <md-input-container class="md-block" flex-gt-sm>
+                                                                <md-radio-group layout="row" ng-required="true" ng-model="modelo.situacionlaboral" name="situacionlaboral">
+                                                                  <md-radio-button value="Fijo">
+                                                                    Fijo
+                                                                  </md-radio-button>
+                                                                  <md-radio-button value="Contratado">
+                                                                    Contratado
+                                                                  </md-radio-button>
+                                                                  <md-radio-button ng-if="false" value="Obrero">
+                                                                    Obrero
+                                                                  </md-radio-button>
+
+                                                                </md-radio-group>
+                                                            </md-input-container>
+                                                            <md-input-container layout="column" layout-align="center end" >
+                                                                    <md-button class="md-raised" ng-disabled="Form.$invalid || !tieneCertificado || !personaExiste || trabajaActualmente || trabajaActualmenteEnsuEmpresa"  name="SaveInformacionBasica" ng-click="onSubmitVincular()"><md-icon     md-font-set="material-icons">save</md-icon> Vincular </md-button>
+                                                            </md-input-container>
+
+                                                        </div>   
+
+
+                                                </form>
+                                        </md-content>                         
+                                    </md-tab>
+                                    <md-tab label="Personas Vinculadas" >
+                                             <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="forma-aplicaciones-div-menu" >
+                                                <div class="forma-aplicaciones-div-menu-modulos panel panel-primary">
+                                                  
+                                                    <md-content class="md-padding" layout-xs="column" layout="row">
+                                                        <md-card flex="100" flex-gt-sm="100" flex-gt-md="100" style="">
+                                                            <div layout-gt-sm="row" layout-align="center center">
+                                                                    <md-input-container class="md-icon-float md-icon-right flex-gt-sm">
+                                                                        
+                                                                        <div style="margin-left: 20px" ng-messages="NoIngFechaEgreso">
+                                                                            <div ng-show="NoIngFechaEgreso">Debe ingresar fecha de egreso!</div>    
+                                                                        </div>
+
+                                                                    </md-input-container>
+                                                                    <div layout-align="center end">
+                                                                        <md-button class="md-icon-button test-tooltip" aria-label="More"    ng-click="showDesvincular()">
+                                                                            <md-tooltip md-direction="left">Desvincular Persona</md-tooltip>
+                                                                            <md-icon class="material-icons"  style="cursor: pointer;">person_outline</md-icon>
+                                                                        </md-button>
+
+
+                                                                    </div>
+                                                            </div>
+                                                            <md-card-content>
+                                                                <div style="text-align: left;margin-left: 5px">
+                                                                    <label>Buscar</label>
+                                                                    <input ng-model="search" type="text">
+                                                                   <md-button class="md-icon-button test-tooltip" aria-label="More"   ng-click="select()">
+                                                                        <md-tooltip md-direction="right">Buscar Registro</md-tooltip>
+                                                                            <md-icon class="material-icons"  style="cursor: pointer;">search</md-icon>
+                                                                    </md-button>
+                                                                </div>  
+                                                                <div  ui-grid="grid" ui-grid-pagination ui-grid-selection  class="myGrid"></div>
+                                                            </md-card-content>
+                                                                  
+                                                        </md-card>
+                                                    </md-content>
+                                                </div>    
+                                             </div>
+
+                                    </md-tab>    
+                                </md-tabs>        
+                        </md-card-content>
+                    </md-card>
+                </md-content>
+            </div>    
+        </div>    
+     </div>
+    
+</div>  

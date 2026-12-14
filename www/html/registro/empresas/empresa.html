@@ -1,0 +1,1123 @@
+<style type="text/css">
+    /* Modern table styles for Documentos Requeridos */
+    .documentos-table-container {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        padding: 24px 16px 8px 16px;
+        margin-bottom: 32px;
+    }
+
+    .documentos-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 15px;
+        color: #333;
+    }
+
+    .documentos-table thead tr {
+        background: linear-gradient(90deg, #1976d2 0%, #42a5f5 100%);
+        color: #fff;
+    }
+
+    .documentos-table th,
+    .documentos-table td {
+        padding: 12px 10px;
+        text-align: left;
+    }
+
+    .documentos-table tbody tr {
+        transition: background 0.2s;
+    }
+
+    .documentos-table tbody tr:hover {
+        background: #f5faff;
+    }
+
+    .documentos-table a {
+        color: #1976d2;
+        text-decoration: underline;
+        font-weight: 500;
+    }
+
+    .estado-entregado {
+        color: #43a047;
+        font-weight: bold;
+        background: #e8f5e9;
+        border-radius: 8px;
+        padding: 4px 12px;
+        display: inline-block;
+    }
+
+    .estado-pendiente {
+        color: #e53935;
+        font-weight: bold;
+        background: #ffebee;
+        border-radius: 8px;
+        padding: 4px 12px;
+        display: inline-block;
+    }
+
+    .documentos-table th:first-child,
+    .documentos-table td:first-child {
+        border-radius: 8px 0 0 8px;
+    }
+
+    .documentos-table th:last-child,
+    .documentos-table td:last-child {
+        border-radius: 0 8px 8px 0;
+    }
+
+    body {
+        font-family: system-ui;
+    }
+
+    .md-dialog-is-showing {
+        max-height: none;
+
+    }
+
+    legend {
+        display: block;
+        width: 100%;
+        padding: 0;
+        margin-bottom: 20px;
+        font-size: 14px;
+        color: rgb(255, 64, 129);
+
+    }
+
+    fieldset {
+        padding: .35em .625em .75em;
+        margin: 0 2px;
+
+    }
+
+    .md_toolbar {
+        border-radius: 10px;
+    }
+
+    .overlay {
+        position: fixed;
+        /* Fija el overlay en una posición específica en la ventana */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        /* Fondo semitransparente negro */
+        z-index: 9999;
+        /* Asegura que el overlay esté encima de otros elementos */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .overlay-content {
+        padding: 20px;
+        border-radius: 5px;
+    }
+
+    .spinner {
+        border: 4px solid #f3f3f3;
+        /* Color del borde */
+        border-top: 4px solid #3498db;
+        /* Color del borde superior (cambia para crear el efecto de giro) */
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+<div ng-controller="empresaCreateCtrl">
+    <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="">
+        <div ng-cloak>
+            <md-content class="md-padding" layout-xs="column" layout="row">
+                <div ng-show="showOverlay" class="overlay">
+                    <div class="overlay-content">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+                <md-card flex="flex" flex-gt-sm="100" flex-gt-md="99"
+                    style=" width:800px !important;margin:auto;border-radius: 10px;margin-top: 10px;padding:10px;">
+                    <md-toolbar class="md_toolbar">
+                        <div layout-gt-sm="row">
+                            <div class="md-toolbar-tools" flex-gt-sm="50">
+                                <h2><span>Registro de Empresas</span></h2>
+                            </div>
+                            <div class="md-toolbar-tools" flex-gt-sm="50">
+                                <h2><span>Empresa:&nbsp;{{modelo.razonsocial}}</span></h2>
+                            </div>
+                        </div>
+                    </md-toolbar>
+                    <md-card-content>
+                        <md-tabs md-dynamic-height md-stretch-tabs="auto" md-selected="tabSelectedIndex"
+                            md-no-select-click="false">
+                            <md-tab label="Información Básica">
+                                <md-content class="md-padding">
+                                    <form name="Form" novalidate="">
+                                        <div layout-gt-sm="row">
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Tipo de R.I.F</label>
+                                                <md-select ng-model="modelo.tiporif" name="tipoRif"
+                                                    placeholder="Seleccione el tipo" ng-required="true"
+                                                    ng-model-options="{trackBy: '$value.id'}">
+                                                    <md-option ng-value="dato" ng-repeat="dato in arrayTiposRif">{{
+                                                        dato.valor }}</md-option>
+                                                </md-select>
+                                                <div ng-messages="Form.$submitted || Form.tipoRif.$touched">
+                                                    <div ng-show="Form.tipoRif.$error.required" ng-message="required">
+                                                        Campo Obligatorio!</div>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>R.I.F</label>
+                                                <input name="rif" placeholder="_-_________-_" ng-model="modelo.rif"
+                                                    ng-pattern="/^[JGVE][-][0-9]{8}[-][0-9]$/" mask="@-99999999-9"
+                                                    required="true" ng-change="verificarSiexisteRif(modelo.rif)">
+                                                <div ng-messages="Form.$submitted || Form.rif.$touched">
+                                                    <div ng-show="Form.rif.$error.required" ng-message="required">
+                                                        Campo Obligatorio!</div>
+                                                    <div ng-show="Form.rif.$error.pattern" ng-message="pattern">
+                                                        Formato de Rif invalido!</div>
+                                                </div>
+                                                <div class="error" ng-show="validRifDuplicado">
+                                                    <p ng-message="rifduplicada">El Rif existe!</p>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Razón Social</label>
+                                                <input ng-model="modelo.razonsocial" name="RazonSocial"
+                                                    placeholder="Razon Social" ng-required="true" type="text"
+                                                    ng-maxlength="100" md-maxlength="100">
+                                                <div ng-messages="Form.$submitted || Form.RazonSocial.$touched">
+                                                    <div ng-show="Form.RazonSocial.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="Form.RazonSocial.$error.maxlength"
+                                                        ng-message="md-maxlength">Superó el maximo de caracteres
+                                                        permitidos</div>
+                                                </div>
+                                            </md-input-container>
+
+                                        </div>
+
+                                        <fieldset>
+                                            <legend>Registro Mercantil</legend>
+                                            <div layout-gt-sm="row">
+                                                <md-input-container class="md-block" flex-gt-sm>
+                                                    <label>Tomo</label>
+                                                    <input ng-model="modelo.tomo" name="Tomo" placeholder="Tomo"
+                                                        ng-required="true" type="text" ng-maxlength="15"
+                                                        md-maxlength="15">
+                                                    <div ng-messages="Form.$submitted || Form.Tomo.$touched">
+                                                        <div ng-show="Form.Tomo.$error.required" ng-message="required">
+                                                            Campo Obligatorio!</div>
+                                                        <div ng-show="Form.Tomo.$error.maxlength"
+                                                            ng-message="md-maxlength">Superó el maximo de caracteres
+                                                            permitidos</div>
+                                                    </div>
+                                                </md-input-container>
+                                                <md-input-container class="md-block" flex-gt-sm>
+                                                    <label>Folio</label>
+                                                    <input ng-model="modelo.folio" name="Folio" placeholder="Folio"
+                                                        ng-required="true" type="text" ng-maxlength="15"
+                                                        md-maxlength="15">
+                                                    <div ng-messages="Form.$submitted || Form.Folio.$touched">
+                                                        <div ng-show="Form.Folio.$error.required" ng-message="required">
+                                                            Campo Obligatorio!</div>
+                                                        <div ng-show="Form.Folio.$error.maxlength"
+                                                            ng-message="md-maxlength">Superó el maximo de caracteres
+                                                            permitidos</div>
+                                                    </div>
+                                                </md-input-container>
+
+                                                <md-input-container class="md-block" flex-gt-sm>
+                                                    <label>Número</label>
+                                                    <input ng-model="modelo.numero" name="Numero" placeholder="Número"
+                                                        ng-required="true" type="text" ng-maxlength="15">
+                                                    <div ng-messages="Form.$submitted || Form.Numero.$touched">
+                                                        <div ng-if="Form.Numero.$error.required" ng-message="required">
+                                                            Campo Obligatorio!</div>
+                                                        <div ng-if="Form.Numero.$error.maxlength"
+                                                            ng-message="maxlength">Número maximo superado, ingrese
+                                                            un valor menor</div>
+                                                    </div>
+                                                </md-input-container>
+                                                <md-input-container class="md-block" flex-gt-sm>
+                                                    <label>Año</label>
+                                                    <input ng-model="modelo.ano" name="Ano" placeholder="Año"
+                                                        ng-required="true" type="number" max="9999"
+                                                        g-change="validarPeriodoRegistro(modelo.ano)"
+                                                        ng-blur="validarPeriodoRegistro(modelo.ano)">
+                                                    <div ng-messages="Form.$submitted || Form.Ano.$touched">
+                                                        <div ng-show="Form.Ano.$error.required" ng-message="required">
+                                                            Campo Obligatorio!</div>
+                                                        <div ng-show="validarPeriodo">El año no puede ser mayor al
+                                                            actual</div>
+                                                    </div>
+                                                </md-input-container>
+                                            </div>
+
+                                        </fieldset>
+                                        <div layout-gt-sm="row">
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Organismo adscrito a:</label>
+                                                <input ng-model="modelo.inscritoa" name="Inscrito"
+                                                    placeholder="Organismo inscrito a:" ng-required="false" type="text"
+                                                    ng-maxlength="30" md-maxlength="30" ng-disabled="adscritoAvisible">
+                                                <div ng-messages="Form.$submitted || Form.Inscrito.$touched">
+                                                    <div ng-show="Form.Inscrito.$error.required" ng-message="required">
+                                                        Campo Obligatorio!</div>
+                                                    <div ng-show="Form.Inscrito.$error.maxlength"
+                                                        ng-message="md-maxlength">Superó el maximo de caracteres
+                                                        permitidos</div>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Pagina Web</label>
+                                                <input ng-model="modelo.web" name="Web" placeholder="Pagina Web"
+                                                    ng-required="false" type="text" ng-maxlength="50" md-maxlength="50">
+                                                <div ng-messages="Form.$submitted || Form.Web.$touched">
+                                                    <div ng-show="Form.Web.$error.required" ng-message="required">
+                                                        Campo Obligatorio!</div>
+                                                    <div ng-show="Form.Web.$error.maxlength" ng-message="md-maxlength">
+                                                        Superó el maximo de caracteres
+                                                        permitidos</div>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Sector Economico</label>
+                                                <md-select ng-model="modelo.sectorempresa" name="sectorEmpresa"
+                                                    placeholder="Seleccione el Sector Economico" ng-required="true"
+                                                    ng-model-options="{trackBy: '$value.id'}">
+                                                    <md-option ng-value="dato" ng-repeat="dato in arrayTiposSector">{{
+                                                        dato.valor
+                                                        }}</md-option>
+                                                </md-select>
+                                                <div ng-messages="Form.$submitted || Form.sectorEmpresa.$touched">
+                                                    <div ng-show="Form.sectorEmpresa.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                </div>
+                                            </md-input-container>
+
+
+                                        </div>
+                                        <div layout-gt-sm="row">
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Tipo de Empresa</label>
+                                                <md-select ng-model="modelo.tipoempresa" name="tipoEmpresa"
+                                                    placeholder="Seleccione Tipo de Empresa" ng-required="true"
+                                                    ng-model-options="{trackBy: '$value.id'}">
+                                                    <md-option ng-value="dato" ng-repeat="dato in arrayTiposEmpresas">{{
+                                                        dato.valor
+                                                        }}</md-option>
+                                                </md-select>
+                                                <div ng-messages="Form.$submitted || Form.tipoEmpresa.$touched">
+                                                    <div ng-show="Form.tipoEmpresa.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Número Patronal IVSS</label>
+                                                <input ng-model="modelo.nropatronal" name="nropatronal"
+                                                    placeholder="Número Patronal IVSS" ng-required="true" type="text"
+                                                    ng-maxlength="50" md-maxlength="50">
+                                                <div ng-messages="Form.$submitted || Form.Tomo.$touched">
+                                                    <div ng-show="Form.nropatronal.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="Form.nropatronal.$error.maxlength"
+                                                        ng-message="md-maxlength">Superó el maximo de caracteres
+                                                        permitidos</div>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Objeto de la Empresa</label>
+                                                <input ng-model="modelo.objeto" name="objeto"
+                                                    placeholder="Objeto de la Empresa" ng-required="true" type="text"
+                                                    ng-maxlength="50" md-maxlength="50">
+                                                <div ng-messages="Form.$submitted || Form.Tomo.$touched">
+                                                    <div ng-show="Form.objeto.$error.required" ng-message="required">
+                                                        Campo Obligatorio!</div>
+                                                    <div ng-show="Form.objeto.$error.maxlength"
+                                                        ng-message="md-maxlength">Superó el maximo de caracteres
+                                                        permitidos</div>
+                                                </div>
+                                            </md-input-container>
+
+                                        </div>
+                                        <div layout-gt-sm="row">
+
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Actividad Económica</label>
+                                                <md-select ng-model="modelo.actividadEconomica"
+                                                    name="actividadEconomica"
+                                                    placeholder="Seleccione Actividad Económica" ng-required="false"
+                                                    ng-model-options="{trackBy: '$value.id'}">
+                                                    <md-option ng-value="dato"
+                                                        ng-repeat="dato in arrayActividadEconomica">{{ dato.valor
+                                                        }}</md-option>
+                                                </md-select ng-if="activarTabExperienciaLaboral">
+                                                <div class="error" ng-show="validIngActividadEconomica">
+                                                    <p ng-message="ingreseActividadEconomica">Campo Obligatorio!</p>
+                                                </div>
+
+                                            </md-input-container>
+                                        </div>
+
+                                        <div layout-gt-sm="row">
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                            </md-input-container>
+                                            <md-input-container layout="column" layout-align="center end">
+                                                <md-button class="md-raised"
+                                                    ng-disabled="Form.$invalid || validRifDuplicado"
+                                                    name="SaveInformacionBasica" ng-click="onSubmit()"><md-icon
+                                                        md-font-set="material-icons">save</md-icon> Guardar y
+                                                    Continuar </md-button>
+                                            </md-input-container>
+                                        </div>
+
+                                    </form>
+
+                                </md-content>
+                            </md-tab>
+                            <md-tab label="Responsable del Registro" ng-if="activarTabResponsable">
+                                <md-content class="md-padding">
+                                    <form name="FormUser" novalidate="" ng-controller="userCtrl">
+                                        <div layout-gt-sm="row">
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Nombre</label>
+                                                <input ng-model="modelo.nombresresponsable" name="NombresResponsable"
+                                                    placeholder="Nombres Resposanble de la Aplicación"
+                                                    ng-required="true" type="text" ng-maxlength="25" md-maxlength="25">
+                                                <div
+                                                    ng-messages="FormUser.$submitted || FormUser.NombresResponsable.$touched">
+                                                    <div ng-show="FormUser.NombresResponsable.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="FormUser.NombresResponsable.$error.maxlength"
+                                                        ng-message="md-maxlength">Superó el maximo de caracteres
+                                                        permitidos</div>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Apellido</label>
+                                                <input ng-model="modelo.apellidosresponsable"
+                                                    name="ApellidosResponsable"
+                                                    placeholder="Apellido Resposanble de la Aplicación"
+                                                    ng-required="true" type="text" ng-maxlength="25" md-maxlength="25">
+                                                <div
+                                                    ng-messages="FormUser.$submitted || FormUser.ApellidosResponsable.$touched">
+                                                    <div ng-show="FormUser.ApellidosResponsable.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="FormUser.ApellidosResponsable.$error.maxlength"
+                                                        ng-message="md-maxlength">Superó el maximo de caracteres
+                                                        permitidos</div>
+                                                </div>
+                                            </md-input-container>
+                                        </div>
+
+                                        <div layout-gt-sm="row">
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Email</label>
+                                                <input ng-model="modelo.emailresponsable"
+                                                    ng-change="verificarSiexisteEmail(modelo.emailresponsable)"
+                                                    name="EmailResponsable" placeholder="Email" ng-required="true"
+                                                    type="email" ng-pattern="/^.+@.+\..+$/">
+                                                <div
+                                                    ng-messages="FormUser.$submitted || FormUser.EmailResponsable.$touched">
+                                                    <div ng-show="FormUser.EmailResponsable.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="FormUser.EmailResponsable.$error.pattern"
+                                                        ng-message="pattern">Email Invalido!</div>
+                                                    <div ng-show="validEmailDuplicado">
+                                                        <p>El email ya se encuentra registrado!</p>
+                                                    </div>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>UserName</label>
+                                                <input ng-model="modelo.username"
+                                                    ng-change="verificarSiexisteUser(modelo.username)" name="UserName"
+                                                    placeholder="UserName" ng-required="true" type="text"
+                                                    ng-pattern="/^[-\w\.\$@\*\!]{1,30}$/">
+                                                <div ng-messages="FormUser.$submitted || FormUser.UserName.$touched">
+                                                    <div ng-show="FormUser.UserName.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-if="FormUser.UserName.$error.pattern" ng-message="pattern">
+                                                        No debe tener caracteres especiales!
+                                                    </div>
+                                                    <div ng-show="validUserDuplicado">
+                                                        <p>El usuario ya se encuentra registrado!</p>
+                                                    </div>
+                                                </div>
+                                            </md-input-container>
+
+                                        </div>
+                                        <div layout-gt-sm="row">
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                            </md-input-container>
+                                            <md-input-container layout="column" layout-align="center end">
+                                                <md-button class="md-raised"
+                                                    ng-disabled="FormUser.$invalid || validEmailDuplicado || validUserDuplicado"
+                                                    name="SaveResponsableAplicacion" ng-click="onSubmitUser()"><md-icon
+                                                        md-font-set="material-icons">save</md-icon> Guardar y
+                                                    Continuar </md-button>
+                                            </md-input-container>
+                                        </div>
+
+                                    </form>
+                                </md-content>
+                            </md-tab>
+                            <md-tab label="Dirección y Teléfonos" ng-if="activarTabDireccion">
+                                <md-content class="md-padding">
+                                    <form name="FormDireccion" novalidate="" ng-controller="direccionCtrl">
+                                        <div layout-gt-sm="row">
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Estado</label>
+                                                <md-select ng-model="modelo.estadodireccion" name="estadoDireccion"
+                                                    placeholder="Estado" ng-required="true"
+                                                    ng-change="cargarMunicipios(modelo.estadodireccion)"
+                                                    ng-model-options="{trackBy: '$value.id'}">
+                                                    <md-option ng-value="dato" ng-repeat="dato in arrayEstados">{{
+                                                        dato.valor }}</md-option>
+                                                </md-select>
+                                                <div
+                                                    ng-messages="FormDireccion.$submitted || FormDireccion.estado.$touched">
+                                                    <div ng-show="FormDireccion.estadoDireccion.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                </div>
+
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Municipio</label>
+
+                                                <md-select ng-model="modelo.municipiodireccion"
+                                                    name="municipioDireccion" placeholder="Municipio" ng-required="true"
+                                                    ng-change="cargarParroquias(modelo.municipiodireccion)"
+                                                    ng-model-options="{trackBy: '$value.id'}">
+                                                    <md-option ng-value="dato"
+                                                        ng-repeat="dato in arrayMunicipiosDireccion">{{ dato.valor
+                                                        }}</md-option>
+                                                </md-select>
+                                                <div
+                                                    ng-messages="FormDireccion.$submitted || FormDireccion.municipioDireccion.$touched">
+                                                    <div ng-show="FormDireccion.municipioDireccion.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                </div>
+
+                                            </md-input-container>
+
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Parroquia</label>
+                                                <md-select ng-model="modelo.parroquiadireccion"
+                                                    name="parroquiaDireccion" placeholder="Parroquia" ng-required="true"
+                                                    ng-change="cargarSectores(modelo.parroquiadireccion)"
+                                                    ng-model-options="{trackBy: '$value.id'}">
+                                                    <md-option ng-value="dato"
+                                                        ng-repeat="dato in arrayParroquiasDireccion">{{ dato.valor
+                                                        }}</md-option>
+                                                </md-select>
+                                                <div
+                                                    ng-messages="FormDireccion.$submitted || FormDireccion.parroquiaDireccion.$touched">
+                                                    <div ng-show="FormDireccion.parroquiaDireccion.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                </div>
+                                            </md-input-container>
+
+                                        </div>
+                                        <div layout-gt-sm="row">
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Sector</label>
+                                                <md-select ng-model="modelo.sectordireccion" name="sectordireccion"
+                                                    placeholder="Sector/Dirección" ng-required="true"
+                                                    ng-model-options="{trackBy: '$value.id'}">
+                                                    <md-option ng-value="dato" ng-repeat="dato in arraySectores">{{
+                                                        dato.valor }}</md-option>
+                                                </md-select>
+                                                <div
+                                                    ng-messages="FormDireccion.$submitted || FormDireccion.sectordireccion.$touched">
+                                                    <div ng-show="FormDireccion.sectordireccion.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Dirección</label>
+                                                <input ng-model="modelo.direccion" name="direccion"
+                                                    placeholder="Dirección" ng-required="true" type="text">
+                                                <div
+                                                    ng-messages="FormDireccion.$submitted || FormDireccion.direccion.$touched">
+                                                    <div ng-show="FormDireccion.direccion.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Teléfono</label>
+                                                <input name="telefonolocal1" placeholder="(###) ###-####"
+                                                    required="true" mask="(999) 999-9999"
+                                                    ng-model="modelo.telefonolocal1"
+                                                    ng-pattern="/^[(][0-9]{3}[)] [0-9]{3}-[0-9]{4}$/" />
+
+                                                <div
+                                                    ng-messages="FormDireccion.$submitted || FormDireccion.telefonolocal1.$touched">
+                                                    <div ng-show="FormDireccion.telefonolocal1.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="FormDireccion.telefonolocal1.$error.pattern"
+                                                        ng-message="pattern">Formato de telefono invalido!</div>
+
+                                                </div>
+                                            </md-input-container>
+                                        </div>
+                                        <div layout-gt-sm="row">
+
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Teléfono</label>
+                                                <input name="telefonolocal2" placeholder="(###) ###-####"
+                                                    ng-required="false" mask="(999) 999-9999"
+                                                    ng-model="modelo.telefonolocal2"
+                                                    ng-pattern="/^[(][0-9]{3}[)] [0-9]{3}-[0-9]{4}$/" />
+
+                                                <div
+                                                    ng-messages="FormDireccion.$submitted || FormDireccion.telefonolocal2.$touched">
+                                                    <div ng-show="FormDireccion.telefonolocal2.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="FormDireccion.telefonolocal2.$error.pattern"
+                                                        ng-message="pattern">Formato de telefono invalido!</div>
+
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Teléfono</label>
+                                                <input name="telefonolocal3" mask="(999) 999-9999"
+                                                    placeholder="(###) ###-####" ng-required="false"
+                                                    ng-model="modelo.telefonolocal3"
+                                                    ng-pattern="/^[(][0-9]{3}[)] [0-9]{3}-[0-9]{4}$/" />
+
+                                                <div
+                                                    ng-messages="FormDireccion.$submitted || FormDireccion.telefonolocal3.$touched">
+                                                    <div ng-show="FormDireccion.telefonolocal3.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="FormDireccion.telefonolocal3.$error.pattern"
+                                                        ng-message="pattern">Formato de telefono invalido!</div>
+
+                                                </div>
+                                            </md-input-container>
+                                            <!--md-input-container class="md-block" flex-gt-sm>
+                                                            <label>Fax</label>
+                                                            <input name="fax" mask="(999) 999-9999" placeholder="(###) ###-####" ng-required="false" ng-model="modelo.fax" ng-pattern="/^[(][0-9]{3}[)] [0-9]{3}-[0-9]{4}$/" />
+
+                                                            <div ng-messages="FormDireccion.$submitted || FormDireccion.fax.$touched">
+                                                                <div ng-show="FormDireccion.fax.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                                                <div ng-show="FormDireccion.fax.$error.pattern" ng-message="pattern">Formato de telefono invalido!</div>    
+
+                                                            </div>
+                                                        </md-input-container-->
+                                            <md-input-container class="md-block" flex-gt-sm flex="30" ng-show="false">
+                                                <label>Email</label>
+
+                                                <input ng-model="modelo.email" name="Email" placeholder="Email"
+                                                    ng-required="false" type="email" ng-pattern="/^.+@.+\..+$/">
+                                                <div
+                                                    ng-messages="FormDireccion.$submitted || FormDireccion.Email.$touched">
+                                                    <div ng-show="FormDireccion.Email.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="FormDireccion.Email.$error.pattern"
+                                                        ng-message="pattern">Email Invalido!</div>
+                                                </div>
+                                            </md-input-container>
+                                        </div>
+
+
+                                        <div layout-gt-sm="row">
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                            </md-input-container>
+                                            <md-input-container layout="column" layout-align="center end">
+                                                <md-button class="md-raised" ng-disabled="FormDireccion.$invalid"
+                                                    name="saveDireccion" ng-click="onSubmitDireccion()"><md-icon
+                                                        md-font-set="material-icons">save</md-icon> Guardar y
+                                                    Continuar </md-button>
+                                            </md-input-container>
+                                        </div>
+                                    </form>
+                                </md-content>
+                            </md-tab>
+                            <md-tab label="Representante Legal" ng-if="activarTabRepresentante">
+                                <md-content class="md-padding">
+                                    <form name="FormRepresentante" novalidate="" ng-controller="representanteCtrl">
+                                        <div layout-gt-sm="row">
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <md-select ng-model="modelo.tipocedula" name="tipoCedula"
+                                                    placeholder="Seleccione el tipo" ng-required="true"
+                                                    ng-model-options="{trackBy: '$value.id'}">
+                                                    <md-option ng-value="dato" ng-repeat="dato in arrayTiposCedulas">{{
+                                                        dato.valor
+                                                        }}</md-option>
+                                                </md-select>
+                                                <div
+                                                    ng-messages="FormRepresentante.$submitted || FormRepresentante.tipoCedula.$touched">
+                                                    <div ng-show="FormRepresentante.tipoCedula.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                </div>
+                                            </md-input-container>
+
+
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <input ng-model="modelo.cedularepresentante"
+                                                    placeholder="Cedula/Pasaporte" name="cedula" type="number"
+                                                    ng-required="true" min="500000" max="100000000">
+                                                <div
+                                                    ng-messages="FormRepresentante.$submitted || FormRepresentante.cedula.$touched">
+                                                    <div ng-show="FormRepresentante.cedula.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                </div>
+                                                <div ng-show="FormRepresentante.$error.min" ng-message="min">Nro
+                                                    minimo permitido 500.000!</div>
+                                                <div ng-show="FormRepresentante.cedula.$error.max" ng-message="min">
+                                                    Nro maximo permitido 100.000.000!</div>
+                                                <label>Cedula</label>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Nombres</label>
+                                                <input ng-model="modelo.nombresrepresentante" name="Nombres"
+                                                    placeholder="Nombres" ng-required="true" type="text"
+                                                    ng-maxlength="25" md-maxlength="25">
+                                                <div
+                                                    ng-messages="FormRepresentante.$submitted || FormRepresentante.Nombres.$touched">
+                                                    <div ng-show="FormRepresentante.Nombres.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="FormRepresentante.Nombres.$error.maxlength"
+                                                        ng-message="md-maxlength">Superó el maximo de caracteres
+                                                        permitidos</div>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Apellidos</label>
+                                                <input ng-model="modelo.apellidosrepresentantes" name="Apellidos"
+                                                    placeholder="Apellidos" ng-required="true" type="text"
+                                                    ng-maxlength="25" md-maxlength="25">
+
+                                                <div
+                                                    ng-messages="FormRepresentante.$submitted || FormRepresentante.Apellidos.$touched">
+                                                    <div ng-show="FormRepresentante.Apellidos.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="FormRepresentante.Apellidos.$error.maxlength"
+                                                        ng-message="md-maxlength">Superó el maximo de caracteres
+                                                        permitidos</div>
+                                                </div>
+                                            </md-input-container>
+                                        </div>
+                                        <div layout-gt-sm="row">
+
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Teléfono</label>
+                                                <input name="telefonolocal1representante" placeholder="(###) ###-####"
+                                                    mask="(999) 999-9999" ng-required="true"
+                                                    ng-model="modelo.telefonolocal1representante"
+                                                    ng-pattern="/^[(][0-9]{3}[)] [0-9]{3}-[0-9]{4}$/" />
+
+                                                <div
+                                                    ng-messages="FormRepresentante.$submitted || FormRepresentante.telefonolocal1representante.$touched">
+                                                    <div ng-show="FormRepresentante.telefonolocal1representante.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="FormRepresentante.telefonolocal1representante.$error.pattern"
+                                                        ng-message="pattern">Formato de telefono invalido!</div>
+
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Teléfono</label>
+                                                <input name="telefonolocal2representante" mask="(999) 999-9999"
+                                                    placeholder="(###) ###-####" ng-required="false"
+                                                    ng-model="modelo.telefonolocal2representante"
+                                                    ng-pattern="/^[(][0-9]{3}[)] [0-9]{3}-[0-9]{4}$/" />
+
+                                                <div
+                                                    ng-messages="FormRepresentante.$submitted || FormRepresentante.telefonolocal2representante.$touched">
+                                                    <div ng-show="FormRepresentante.telefonolocal2representante.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="FormRepresentante.telefonolocal2representante.$error.pattern"
+                                                        ng-message="pattern">Formato de telefono invalido!</div>
+
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Teléfono</label>
+                                                <input name="telefonolocal3representante" placeholder="(###) ###-####"
+                                                    mask="(999) 999-9999" ng-required="false"
+                                                    ng-model="modelo.telefonolocal3representante"
+                                                    ng-pattern="/^[(][0-9]{3}[)] [0-9]{3}-[0-9]{4}$/" />
+
+                                                <div
+                                                    ng-messages="FormRepresentante.$submitted || FormRepresentante.telefonolocal3representante.$touched">
+                                                    <div ng-show="FormRepresentante.telefonolocal3representante.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="FormRepresentante.telefonolocal3representante.$error.pattern"
+                                                        ng-message="pattern">Formato de telefono invalido!</div>
+
+                                                </div>
+                                            </md-input-container>
+                                        </div>
+                                        <div layout-gt-sm="row">
+
+                                            <md-input-container class="md-block" flex-gt-sm flex="30">
+                                                <label>Email</label>
+                                                <input ng-model="modelo.emailrepresentante" name="emailrepresentante"
+                                                    placeholder="Email" ng-required="true" type="email"
+                                                    ng-pattern="/^.+@.+\..+$/">
+                                                <div
+                                                    ng-messages="FormRepresentante.$submitted || FormRepresentante.emailrepresentante.$touched">
+                                                    <div ng-show="FormRepresentante.emailrepresentante.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="FormRepresentante.emailrepresentante.$error.pattern"
+                                                        ng-message="pattern">Email Invalido!</div>
+
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container ng-if="false" class="md-block" flex-gt-sm>
+                                                <label>Fax</label>
+                                                <input name="faxRepresentante" placeholder="(###) ###-####"
+                                                    ng-required="false" ng-model="modelo.faxrepresentante"
+                                                    ng-pattern="/^[(][0-9]{3}[)] [0-9]{3}-[0-9]{4}$/" />
+
+                                                <div
+                                                    ng-messages="FormRepresentante.$submitted || FormRepresentante.faxRepresentante.$touched">
+                                                    <div ng-show="FormRepresentante.faxRepresentante.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+                                                    <div ng-show="FormRepresentante.faxRepresentante.$error.pattern"
+                                                        ng-message="pattern">Formato de telefono invalido!</div>
+
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                                <label>Cargo</label>
+                                                <md-select ng-model="modelo.cargo" name="cargo" placeholder="Cargo"
+                                                    ng-required="true" ng-model-options="{trackBy: '$value.id'}">
+                                                    <md-option ng-value="dato" ng-repeat="dato in arrayCargos">{{
+                                                        dato.valor }}</md-option>
+                                                </md-select>
+                                                <div
+                                                    ng-messages="FormRepresentante.$submitted || FormRepresentante.cargo.$touched">
+                                                    <div ng-show="FormRepresentante.cargo.$error.required"
+                                                        ng-message="required">Campo Obligatorio!</div>
+
+                                                </div>
+                                            </md-input-container>
+                                        </div>
+                                        <div layout-gt-sm="row">
+                                            <md-input-container class="md-block" flex-gt-sm>
+                                            </md-input-container>
+                                            <md-input-container layout="column" layout-align="center end">
+                                                <md-button class="md-raised" name="SaveRepresentante"
+                                                    ng-click="onSubmitRepresentante()"><md-icon
+                                                        md-font-set="material-icons">save</md-icon> Guardar y
+                                                    Continuar </md-button>
+                                            </md-input-container>
+                                        </div>
+
+                                    </form>
+                                </md-content>
+                            </md-tab>
+                            <md-tab label="Documentos Requeridos" ng-if="activarTabAccesibilidad">
+                                <md-content class="md-padding">
+                                    <form name="FormDocumentos" novalidate="" ng-controller="accesibilidadCtrl">
+                                        <div class="documentos-table-container">
+                                            <div ng-if="documentosLoading" class="documentos-loading">
+                                                Cargando documentos requeridos...
+                                            </div>
+                                            <div ng-if="documentosError" class="documentos-error">
+                                                {{documentosError}}
+                                            </div>
+                                            <table class="documentos-table"
+                                                ng-if="!documentosLoading && !documentosError">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Documento</th>
+                                                        <th>Archivo</th>
+                                                        <th>Fecha de Entrega</th>
+                                                        <th>Estado</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr ng-repeat="doc in documentosRequeridos">
+                                                        <td>{{doc.title}}</td>
+                                                        <td>
+                                                            <span ng-if="doc.file_url">
+                                                                <a ng-href="{{doc.file_url}}" target="_blank">Ver
+                                                                    archivo</a>
+                                                            </span>
+                                                            <span ng-if="!doc.file_url">No cargado</span>
+                                                        </td>
+                                                        <td>{{doc.registration_date | date:'dd/MM/yyyy'}}</td>
+                                                        <td>
+                                                            <span ng-if="doc.status === 'approved'"
+                                                                class="estado-entregado success">Aprobado</span>
+                                                            <span ng-if="doc.status === 'pending'"
+                                                                class="estado-pendiente warning">Pendiente</span>
+                                                            <span ng-if="!doc.status" class="estado-pendiente">No
+                                                                cargado</span>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                            <div layout-gt-sm="row" style="margin-top: 24px;">
+                                                <md-input-container class="md-block" flex-gt-sm>
+                                                </md-input-container>
+                                                <md-input-container layout="column" layout-align="center end">
+                                                    <md-button class="md-raised" ng-click="nextLastTab()">
+                                                        <md-icon md-font-set="material-icons">save</md-icon>
+                                                        Continuar
+                                                    </md-button>
+                                                </md-input-container>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </md-content>
+                            </md-tab>
+                            <md-tab label="Otros" ng-if="activarTabOtros">
+                                <md-content class="md-padding">
+                                    <form name="formOtros" novalidate ng-controller="otrosCtrl">
+                                        <div layout="row" layout-wrap class="otros-switches-modern" style="gap: 24px;">
+                                            <div flex="45" class="otros-switch-col">
+                                                <!-- <md-switch ng-model="modelo.hospital_center" ng-true-value="'Si'"
+                                                    ng-false-value="'No'">
+                                                    <span class="switch-label">¿Es usted un Centro Hospitalario?</span>
+                                                </md-switch> -->
+                                                <md-switch ng-model="modelo.maintenance_and_repair" ng-true-value="'Si'"
+                                                    ng-false-value="'No'">
+                                                    <span class="switch-label">¿Se dedica al mantenimiento y reparación
+                                                        de Ayudas Técnicas?</span>
+                                                </md-switch>
+                                                <md-switch ng-model="modelo.ortesis_protesis" ng-true-value="'Si'"
+                                                    ng-false-value="'No'">
+                                                    <span class="switch-label">¿Es Fabricante de órtesis y
+                                                        prótesis?</span>
+                                                </md-switch>
+                                                <md-switch ng-model="modelo.ortesis_laboratories" ng-true-value="'Si'"
+                                                    ng-false-value="'No'">
+                                                    <span class="switch-label">¿Laboratorios de órtesis?</span>
+                                                </md-switch>
+                                                <!-- <md-switch ng-model="modelo.maintenance_and_repair_devices"
+                                                    ng-true-value="'Si'" ng-false-value="'No'">
+                                                    <span class="switch-label">¿Se dedica al mantenimiento y reparación
+                                                        de dispositivos Técnicos?</span>
+                                                </md-switch> -->
+                                            </div>
+                                            <div flex="45" class="otros-switch-col">
+
+                                                <md-switch ng-model="modelo.has_workers_interpretes"
+                                                    ng-true-value="'Si'" ng-false-value="'No'">
+                                                    <span class="switch-label">¿Posee usted trabajadores Intérpretes,
+                                                        Facilitadores y/o Ambas?</span>
+                                                </md-switch>
+                                                <md-switch ng-model="modelo.have_certificate" ng-true-value="'Si'"
+                                                    ng-false-value="'No'">
+                                                    <span class="switch-label">¿Tiene certificado de
+                                                        intérprete/facilitador?</span>
+                                                </md-switch>
+
+                                                <md-switch ng-model="modelo.is_educational_center" ng-true-value="'Si'"
+                                                    ng-false-value="'No'">
+                                                    <span class="switch-label">¿Es usted un Centro Educativo?</span>
+                                                </md-switch>
+                                                <md-switch ng-model="modelo.has_delivered_homes" ng-true-value="'Si'"
+                                                    ng-false-value="'No'">
+                                                    <span class="switch-label">¿Usted ha entregado viviendas a personas
+                                                        con discapacidad?</span>
+                                                </md-switch>
+                                            </div>
+
+                                        </div>
+                                        <style>
+                                            .otros-switches-modern {
+                                                margin-bottom: 24px;
+                                            }
+
+                                            .otros-switch-col {
+                                                background: #f9f9fb;
+                                                border-radius: 12px;
+                                                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+                                                padding: 24px 16px 16px 16px;
+                                                margin-bottom: 0;
+                                            }
+
+                                            .otros-switch-col md-switch {
+                                                display: block;
+                                                margin-bottom: 18px;
+                                            }
+
+                                            .switch-label {
+                                                font-size: 1.08em;
+                                                color: #333;
+                                                font-weight: 500;
+                                                margin-left: 8px;
+                                            }
+
+                                            @media (max-width: 900px) {
+                                                .otros-switch-col {
+                                                    flex: 100% !important;
+                                                    margin-bottom: 18px;
+                                                }
+                                            }
+                                        </style>
+                                        <div layout="row" layout-align="end center" style="margin-top: 24px;">
+                                            <md-button class="md-raised md-primary" ng-disabled="formOtros.$invalid"
+                                                name="SaveOtros" ng-click="onSubmitOtros()">
+                                                <md-icon md-font-set="material-icons">save</md-icon> Guardar
+                                            </md-button>
+                                        </div>
+                                    </form>
+                                </md-content>
+                            </md-tab>
+                            <!-- <md-tab label="Centros Hospitalarios" ng-if="modelo.hospital_center == 'Si'">
+                                <md-content class="md-padding">
+                                    <form name="formHospitalCenter" novalidate ng-controller="hospitalCenterCtrl">
+                                        <div layout="row" layout-wrap class="otros-switches-modern" style="gap: 24px;">
+                                          
+                                        </div>
+                                        <div layout="row" layout-align="end center" style="margin-top: 24px;">
+                                            <md-button class="md-raised md-primary"
+                                                ng-disabled="formHospitalCenter.$invalid" name="SaveHospitalCenter"
+                                                ng-click="onSubmitOtros()">
+                                                <md-icon md-font-set="material-icons">save</md-icon> Guardar
+                                            </md-button>
+                                        </div>
+                                    </form>
+                                </md-content>
+                            </md-tab> -->
+
+                            <md-tab label="Mantenimiento y Reparación" ng-if="modelo.maintenance_and_repair == 'Si'">
+                                <md-content class="md-padding">
+                                    <form name="formMaintenanceRepair" novalidate ng-controller="maintenanceRepairCtrl">
+                                        <div layout="row" layout-wrap class="otros-switches-modern" style="gap: 24px;">
+                                            <div class="ui-grid-container" style="width:100%">
+                                                <div ui-grid="maintenanceRepairGrid" ui-grid-pagination
+                                                    ui-grid-selection class="grid"></div>
+                                            </div>
+                                        </div>
+                                        <!-- <div layout="row" layout-align="end center" style="margin-top: 24px;">
+                                            <md-button class="md-raised md-primary"
+                                                ng-disabled="formMaintenanceRepair.$invalid"
+                                                name="SaveMaintenanceRepair" ng-click="onSubmitOtros()">
+                                                <md-icon md-font-set="material-icons">save</md-icon> Guardar
+                                            </md-button>
+                                        </div> -->
+                                    </form>
+                                </md-content>
+                            </md-tab>
+
+                            <md-tab label="Ortesis y Prótesis" ng-if="modelo.ortesis_protesis == 'Si'">
+                                <md-content class="md-padding">
+                                    <form name="formOrtesisProtesis" novalidate ng-controller="ortesisProtesisCtrl">
+                                        <div layout="row" layout-wrap class="otros-switches-modern" style="gap: 24px;">
+                                            <div class="ui-grid-container" style="width:100%">
+                                                <div ui-grid="grid" ui-grid-pagination ui-grid-selection class="myGrid">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- <div layout="row" layout-align="end center" style="margin-top: 24px;">
+                                            <md-button class="md-raised md-primary"
+                                                ng-disabled="formOrtesisProtesis.$invalid" name="SaveOrtesisProtesis"
+                                                ng-click="onSubmitOtros()">
+                                                <md-icon md-font-set="material-icons">save</md-icon> Guardar
+                                            </md-button>
+                                        </div> -->
+                                    </form>
+                                </md-content>
+                            </md-tab>
+
+                            <md-tab label="Laboratorios de Órtesis" ng-if="modelo.ortesis_laboratories == 'Si'">
+                                <md-content class="md-padding">
+                                    <form name="formOrtesisLaboratories" novalidate
+                                        ng-controller="ortesisLaboratoriesCtrl">
+                                        <div layout="row" layout-wrap class="otros-switches-modern" style="gap: 24px;">
+                                            <div class="ui-grid-container" style="width:100%">
+                                                <div ui-grid="grid" ui-grid-pagination ui-grid-selection class="myGrid">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--  <div layout="row" layout-align="end center" style="margin-top: 24px;">
+                                            <md-button class="md-raised md-primary"
+                                                ng-disabled="formOrtesisLaboratories.$invalid"
+                                                name="SaveOrtesisLaboratories" ng-click="onSubmitOtros()">
+                                                <md-icon md-font-set="material-icons">save</md-icon> Guardar
+                                            </md-button>
+                                        </div> -->
+                                    </form>
+                                </md-content>
+                            </md-tab>
+
+                            <md-tab label="Intérpretes" ng-if="modelo.has_workers_interpretes == 'Si'">
+                                <md-content class="md-padding">
+                                    <form name="formInterpretes" novalidate ng-controller="interpretesCtrl">
+                                        <div layout="row" layout-wrap class="otros-switches-modern" style="gap: 24px;">
+                                            <div class="ui-grid-container" style="width:100%">
+                                                <div ui-grid="grid" ui-grid-pagination ui-grid-selection class="myGrid">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- <div layout="row" layout-align="end center" style="margin-top: 24px;">
+                                            <md-button class="md-raised md-primary"
+                                                ng-disabled="formInterpretes.$invalid" name="SaveInterpretes"
+                                                ng-click="onSubmitOtros()">
+                                                <md-icon md-font-set="material-icons">save</md-icon> Guardar
+                                            </md-button>
+                                        </div> -->
+                                    </form>
+                                </md-content>
+                            </md-tab>
+
+                            <md-tab label="Certificados" ng-if="modelo.have_certificate == 'Si'">
+                                <md-content class="md-padding">
+                                    <form name="formCertificados" novalidate ng-controller="certificadosCtrl">
+                                        <div layout="row" layout-wrap class="otros-switches-modern" style="gap: 24px;">
+                                            <div class="ui-grid-container" style="width:100%">
+                                                <div ui-grid="grid" ui-grid-pagination ui-grid-selection class="myGrid">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- <div layout="row" layout-align="end center" style="margin-top: 24px;">
+                                            <md-button class="md-raised md-primary"
+                                                ng-disabled="formCertificados.$invalid" name="SaveCertificados"
+                                                ng-click="onSubmitOtros()">
+                                                <md-icon md-font-set="material-icons">save</md-icon> Guardar
+                                            </md-button>
+                                        </div> -->
+                                    </form>
+                                </md-content>
+                            </md-tab>
+
+                            <md-tab label="Centro Educativo" ng-if="modelo.is_educational_center == 'Si'">
+                                <md-content class="md-padding">
+                                    <form name="formCentroEducativo" novalidate ng-controller="centroEducativoCtrl">
+                                        <div layout="row" layout-wrap class="otros-switches-modern" style="gap: 24px;">
+                                            <div class="ui-grid-container" style="width:100%">
+                                                <div ui-grid="grid" ui-grid-pagination ui-grid-selection class="myGrid">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- <div layout="row" layout-align="end center" style="margin-top: 24px;">
+                                            <md-button class="md-raised md-primary"
+                                                ng-disabled="formCentroEducativo.$invalid" name="SaveCentroEducativo"
+                                                ng-click="onSubmitOtros()">
+                                                <md-icon md-font-set="material-icons">save</md-icon> Guardar
+                                            </md-button>
+                                        </div> -->
+                                    </form>
+                                </md-content>
+                            </md-tab>
+                        </md-tabs>
+                    </md-card-content>
+                </md-card>
+            </md-content>
+        </div>
+    </div>
+</div>

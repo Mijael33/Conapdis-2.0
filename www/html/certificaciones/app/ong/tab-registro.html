@@ -1,0 +1,243 @@
+<form name="FormOng" novalidate>
+    <div layout-gt-sm="row">
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Tipo de R.I.F</label>
+            <md-select ng-model="modelo.type_rif_id" name="type_rif_id" placeholder="Seleccione el tipo" ng-required="true" ng-disabled="true" disabled>
+                <md-option ng-value="dato.id" ng-repeat="dato in arrayTiposRif">{{ dato.valor }}</md-option>
+            </md-select>
+            <div ng-messages="FormOng.$submitted || FormOng.tipoRif.$touched">
+                <div ng-show="FormOng.tipoRif.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+            </div>
+        </md-input-container>
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>R.I.F</label>
+            <input name="rif" placeholder="_-_________-_" ng-model="modelo.rif"
+                ng-pattern="/^[JGVE][-][0-9]{8}[-][0-9]$/" mask="@-99999999-9" required="true" ng-disabled="true" disabled>
+            <div ng-messages="FormOng.$submitted || FormOng.rif.$touched">
+                <div ng-show="FormOng.rif.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+                <div ng-show="FormOng.rif.$error.pattern" ng-message="pattern">
+                    Formato de Rif invalido!
+                </div>
+            </div>
+            <div class="error" ng-show="validRifDuplicado">
+                <p ng-message="rifduplicada">El Rif existe!</p>
+            </div>
+        </md-input-container>
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Nombre ONG / Mov. Social / Fundación</label>
+            <input ng-model="modelo.name" name="nombreOng" placeholder="Nombre" ng-required="true" type="text"
+                ng-maxlength="100" md-maxlength="100">
+            <div ng-messages="FormOng.$submitted || FormOng.nombreOng.$touched">
+                <div ng-show="FormOng.nombreOng.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+                <div ng-show="FormOng.nombreOng.$error.maxlength" ng-message="md-maxlength">
+                    Superó el máximo de caracteres permitidos
+                </div>
+            </div>
+        </md-input-container>
+    </div>
+
+    <div layout-gt-sm="row">
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Tipo de Organización Social</label>
+            <md-select ng-model="modelo.tipo_organizacion_social_id" name="tipo_organizacion_social_id"
+                placeholder="Seleccione el tipo" ng-required="true" >
+                <md-option ng-value="dato.id" ng-repeat="dato in arrayTiposOng">{{ dato.nombre}}</md-option>
+            </md-select>
+            <div ng-messages="FormOng.$submitted || FormOng.tipoOrganizacion.$touched">
+                <div ng-show="FormOng.tipoOrganizacion.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+            </div>
+        </md-input-container>
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Razón Social</label>
+            <input ng-model="modelo.company_name" name="razonSocial" placeholder="Razón Social" ng-required="true"
+                type="text" ng-maxlength="100" md-maxlength="100">
+            <div ng-messages="FormOng.$submitted || FormOng.razonSocial.$touched">
+                <div ng-show="FormOng.razonSocial.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+                <div ng-show="FormOng.razonSocial.$error.maxlength" ng-message="md-maxlength">
+                    Superó el máximo de caracteres permitidos
+                </div>
+            </div>
+        </md-input-container>
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Teléfono 1</label>
+            <input ng-model="modelo.phone_1" name="phone_1" placeholder="(###) ###-####" required="true"
+                mask="(999) 999-9999" ng-pattern="/^[(][0-9]{3}[)] [0-9]{3}-[0-9]{4}$/">
+            <div ng-messages="FormOng.$submitted || FormOng.phone_1.$touched">
+                <div ng-show="FormOng.phone_1.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+                <div ng-show="FormOng.phone_1.$error.pattern" ng-message="pattern">
+                    Formato de teléfono inválido!
+                </div>
+            </div>
+        </md-input-container>
+    </div>
+    <div layout-gt-sm="row">
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Teléfono 2</label>
+            <input ng-model="modelo.phone_2" name="phone_2" placeholder="(###) ###-####" mask="(999) 999-9999"
+                ng-pattern="/^[(][0-9]{3}[)] [0-9]{3}-[0-9]{4}$/">
+            <div ng-messages="FormOng.$submitted || FormOng.phone_2.$touched">
+                <div ng-show="FormOng.phone_2.$error.pattern" ng-message="pattern">
+                    Formato de teléfono inválido!
+                </div>
+            </div>
+        </md-input-container>
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Objeto</label>
+            <textarea ng-model="modelo.object" name="object" placeholder="Objeto" ng-required="true" ng-maxlength="200"
+                md-maxlength="200" rows="3" ng-disabled="true" disabled></textarea>
+            <div ng-messages="FormOng.$submitted || FormOng.objeto.$touched">
+                <div ng-show="FormOng.objeto.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+                <div ng-show="FormOng.objeto.$error.maxlength" ng-message="md-maxlength">
+                    Superó el máximo de caracteres permitidos
+                </div>
+            </div>
+        </md-input-container>
+    </div>
+    <div layout-gt-sm="row">
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Estado</label>
+            <md-select ng-model="modelo.state_id" name="state_id" placeholder="Estado" ng-required="true"
+                ng-change="cargarMunicipios(modelo.state_id)" >
+                <md-option ng-value="dato.id" ng-repeat="dato in arrayEstados">{{ dato.valor }}</md-option>
+            </md-select>
+            <div ng-messages="FormOng.$submitted || FormOng.estado.$touched">
+                <div ng-show="FormOng.estado.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+            </div>
+        </md-input-container>
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Municipio</label>
+            <md-select ng-model="modelo.municipality_id" name="municipality_id" placeholder="Municipio" ng-required="true"
+                ng-change="cargarParroquias(modelo.municipality_id)" >
+                <md-option ng-value="dato.id" ng-repeat="dato in arrayMunicipiosDireccion">{{ dato.valor }}</md-option>
+            </md-select>
+            <div ng-messages="FormOng.$submitted || FormOng.municipio.$touched">
+                <div ng-show="FormOng.municipio.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+            </div>
+        </md-input-container>
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Parroquia</label>
+            <md-select ng-model="modelo.parishe_id" name="parishe_id" placeholder="Parroquia" ng-required="true"
+                >
+                <md-option ng-value="dato.id" ng-repeat="dato in arrayParroquiasDireccion">{{ dato.valor }}</md-option>
+            </md-select>
+            <div ng-messages="FormOng.$submitted || FormOng.parroquia.$touched">
+                <div ng-show="FormOng.parroquia.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+            </div>
+        </md-input-container>
+    </div>
+    <div layout-gt-sm="row">
+        <md-input-container class="md-block" flex-gt-sm>
+            <label>Dirección</label>
+            <input ng-model="modelo.address" name="direccion" placeholder="Dirección" ng-required="true" type="text">
+            <div ng-messages="FormOng.$submitted || FormOng.direccion.$touched">
+                <div ng-show="FormOng.direccion.$error.required" ng-message="required">
+                    Campo Obligatorio!
+                </div>
+            </div>
+        </md-input-container>
+    </div>
+    <fieldset>
+        <legend>Registro Mercantil</legend>
+        <div layout-gt-sm="row">
+            <!-- Gaceta Oficial: se muestra solo cuando type_rif_id == 6 y ocupa el espacio de Tomo+Folio -->
+            <md-input-container class="md-block" flex-gt-sm="50" ng-show="modelo.type_rif_id == 6">
+                <label>Gaceta Oficial</label>
+                <input ng-model="modelo.official_gazette" name="official_gazette" placeholder="Gaceta Oficial" type="text" ng-maxlength="100" md-maxlength="100">
+                <div ng-messages="FormOng.$submitted || FormOng.official_gazette.$touched">
+                    <div ng-show="FormOng.official_gazette.$error.maxlength" ng-message="md-maxlength">
+                        Superó el máximo de caracteres permitidos
+                    </div>
+                </div>
+            </md-input-container>
+
+            <!-- Tomo: se muestra solo cuando type_rif_id != 6 -->
+            <md-input-container class="md-block" flex-gt-sm="25" ng-show="modelo.type_rif_id != 6">
+                <label>Tomo</label>
+                <input ng-model="modelo.took" name="tomo" placeholder="Tomo" ng-required="true" type="text"
+                    ng-maxlength="15" md-maxlength="15" ng-disabled="true" disabled>
+                <div ng-messages="FormOng.$submitted || FormOng.tomo.$touched">
+                    <div ng-show="FormOng.tomo.$error.required" ng-message="required">
+                        Campo Obligatorio!
+                    </div>
+                    <div ng-show="FormOng.tomo.$error.maxlength" ng-message="md-maxlength">
+                        Superó el máximo de caracteres permitidos
+                    </div>
+                </div>
+            </md-input-container>
+
+            <!-- Folio: se muestra solo cuando type_rif_id != 6 -->
+            <md-input-container class="md-block" flex-gt-sm="25" ng-show="modelo.type_rif_id != 6">
+                <label>Folio</label>
+                <input ng-model="modelo.folio" name="folio" placeholder="Folio" ng-required="true" type="text"
+                    ng-maxlength="15" md-maxlength="15" ng-disabled="true" disabled>
+                <div ng-messages="FormOng.$submitted || FormOng.folio.$touched">
+                    <div ng-show="FormOng.folio.$error.required" ng-message="required">
+                        Campo Obligatorio!
+                    </div>
+                    <div ng-show="FormOng.folio.$error.maxlength" ng-message="md-maxlength">
+                        Superó el máximo de caracteres permitidos
+                    </div>
+                </div>
+            </md-input-container>
+
+            <!-- Número siempre visible -->
+            <md-input-container class="md-block" flex-gt-sm="25">
+                <label>Número</label>
+                <input ng-model="modelo.number" name="numero" placeholder="Número" ng-required="true" type="text"
+                    ng-maxlength="15">
+                <div ng-messages="FormOng.$submitted || FormOng.numero.$touched">
+                    <div ng-show="FormOng.numero.$error.required" ng-message="required">
+                        Campo Obligatorio!
+                    </div>
+                    <div ng-show="FormOng.numero.$error.maxlength" ng-message="md-maxlength">
+                        Superó el máximo de caracteres permitidos
+                    </div>
+                </div>
+            </md-input-container>
+
+            <!-- Año siempre visible -->
+            <md-input-container class="md-block" flex-gt-sm="25">
+                <label>Año</label>
+                <input ng-model="modelo.year" name="ano" placeholder="Año" ng-required="true" type="number" max="9999"
+                    ng-blur="validarPeriodoRegistro(modelo.year)">
+                <div ng-messages="FormOng.$submitted || FormOng.ano.$touched">
+                    <div ng-show="FormOng.ano.$error.required" ng-message="required">
+                        Campo Obligatorio!
+                    </div>
+                    <div ng-show="validarPeriodo">El año no puede ser mayor al actual</div>
+                </div>
+            </md-input-container>
+        </div>
+    </fieldset>
+    <div layout-gt-sm="row">
+        <md-input-container class="md-block" flex-gt-sm>
+        </md-input-container>
+        <md-input-container layout="column" layout-align="center end">
+            <md-button class="md-raised" 
+                name="SaveInformacionBasica" ng-click="onSubmit()">
+                <md-icon md-font-set="material-icons">save</md-icon> Guardar y Continuar
+            </md-button>
+            <!-- ng-disabled="FormOng.$invalid || validRifDuplicado" -->
+        </md-input-container>
+    </div>
+</form>

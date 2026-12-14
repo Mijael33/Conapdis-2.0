@@ -1,0 +1,24 @@
+{
+    "name": "eulehdd/laravel-bancamiga-pm",
+    "description": "Integración de la pasarela de pago Bancamiga en Laravel",
+    "type": "library",
+    "license": "MIT",
+    "version": "1.0.0-dev",
+    "autoload": {
+        "psr-4": {
+            "Eulehdd\\Bancamiga\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Eulehdd\\Bancamiga\\BancamigaServiceProvider"
+            ],
+            "aliases": {
+                "Bancamiga": "Eulehdd\\Bancamiga\\Facades\\Bancamiga"
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

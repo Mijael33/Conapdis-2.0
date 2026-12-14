@@ -1,0 +1,51 @@
+<div ng-controller="ongDocumentacionCtrl">
+  <form name="FormDocumentation" novalidate ng-submit="guardarDocumentacion()">
+    <div layout="row" layout-align="start start" layout-wrap>
+        <input type="hidden" ng-model="documentacionOng.id" name="id">
+      <!-- RIF -->
+      <md-card flex="45" style="margin: 10px;">
+        <md-card-title>
+          <span class="md-headline" style="font-weight:bold;">Rif</span>
+        </md-card-title>
+        <md-card-content>
+          <div ng-if="documentacionOng.rif">
+            <div ng-if="isImage(documentacionOng.rif)">
+              <img ng-if="isImage(documentacionOng.rif)" ng-src="{{ documentacionOng.rif }}" alt="Rif" style="max-width: 300px; max-height: 300px;">
+            </div>
+            <div ng-if="!isImage(documentacionOng.rif)">
+              <a ng-href="{{ documentacionOng.rif }}" target="_blank">Ver Rif</a>
+            </div>
+          </div>
+          <md-input-container class="md-block">
+           
+            <input type="file" file-model="nuevoRif" accept=".jpg,.jpeg,.png,.pdf">
+          </md-input-container>
+        </md-card-content>
+      </md-card>
+
+      <!-- Acta Constitutiva -->
+      <md-card flex="45" style="margin: 10px;">
+        <md-card-title>
+          <span class="md-headline" style="font-weight:bold;">Cédula del presidente de la ONG</span>
+        </md-card-title>
+        <md-card-content>
+          <div ng-if="documentacionOng.acta">
+            <div ng-if="isImage(documentacionOng.acta)">
+              <img ng-if="isImage(documentacionOng.acta)" ng-src="{{ documentacionOng.acta }}" alt="Acta Constitutiva" style="max-width: 300px; max-height: 300px;">
+            </div>
+            <div ng-if="!isImage(documentacionOng.acta)">
+              <a ng-href="{{ documentacionOng.acta }}" target="_blank">Cédula del presidente de la ONG</a>
+            </div>
+          </div>
+          <md-input-container class="md-block">
+            
+            <input type="file" file-model="nuevaActa" accept=".jpg,.jpeg,.png,.pdf">
+          </md-input-container>
+        </md-card-content>
+      </md-card>
+    </div>
+    <div layout="row" layout-align="end center" style="margin-top: 30px;">
+      <md-button class="md-raised md-primary" ng-click="guardarDocumentacion()">Guardar</md-button>
+    </div>
+  </form>
+</div>

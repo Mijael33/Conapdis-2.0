@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<!--[if gt IE 8]><!-->
+<html lang="en" ng-app="webJbApp" class="no-js"> <!--<![endif]-->
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico" />
+  <title>Conapdis</title>
+  <meta name="description" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- build:css css/app.min.css -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+  <link rel="stylesheet" type="text/css" href="css/font-awesome.min.css">
+  <link rel="stylesheet" type="text/css" href="css/rdash.css">
+  <link rel="stylesheet" type="text/css" href="css/angular-material.min.css">
+  <link href="iconfont/material-icons.css" media="screen" rel="stylesheet" />
+  <link rel="styleSheet" href="css/ui-grid.min.css" />
+  <!--link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"-->
+  <!--link rel="styleSheet" href="bower_components/angular-ui-select/dist/select.min.css"/-->
+  <link rel="stylesheet" href="css/selectize.default.css ">
+  <link href="css/app.concat.css" rel="stylesheet" type="text/css" />
+  <!-- /build -->
+</head>
+
+<body ng-controller="MasterCtrl" style="">
+  <div id="page-wrapper" ng-class="{'open': toggle}" ng-cloak>
+
+    <!-- Sidebar -->
+    <div id="sidebar-wrapper">
+      <ul class="sidebar">
+        <li class="sidebar-main">
+          <a ng-click="toggleSidebar()">
+            <div class="row" style="background-color: white; height:83px">
+              <div class="col-sm-10" style="margin-top: 20px">
+                <img src="img/logo.png" height="60px">
+              </div>
+
+            </div>
+
+          </a>
+        </li>
+
+        <li class="sidebar-title" ng-show="mostrarMenu"><span style="color: white;">Menu de Aplicaciones
+          </span></li>
+        <li class="sidebar-list" ng-show="mostrarMenu" ng-repeat="(key, value) in menu">
+          <a style="cursor:pointer;" ng-click="mostrarAplicaciones(value.modId,value.modDir)"><md-icon
+              style="margin-left: -42px;"
+              class="material-icons md-light">{{value.modImagen}}</md-icon>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            {{value.modNombre}}</a>
+        </li>
+
+        <li class="sidebar-list" ng-show="mostrarRegresar">
+          <a style="cursor:pointer;" ng-click="back1()"><md-icon style="margin-left: -42px;"
+              class="material-icons md-light">backspace</md-icon>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Regresar</a>
+        </li>
+        <li class="sidebar-list">
+          <a style="cursor:pointer;" ng-show="mostrarHome" ng-click="home()"><md-icon style="margin-left: -42px;"
+              class="material-icons md-light">home</md-icon>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Home</a>
+        </li>
+
+
+        <!--<li class="sidebar-list" ng-if="mostrarEmpresasRegistrada">
+            <a style="cursor:pointer;" href="#!empresa/registrar/sa"   >
+              <md-icon style="margin-left: -42px;" class="material-icons md-light">crop_portrait</md-icon>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Registrar Empresa</a>
+        </li> -->
+
+
+        <!--li class="sidebar-list">
+            <a style="cursor:pointer;" href="#!reenviar"><md-icon style="margin-left: -42px;" class="material-icons md-light">crop_portrait</md-icon>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Reenviar Certificado</a>
+        </li-->
+
+        <!-- <li class="sidebar-list">
+          <a style="cursor:pointer;" ng-if="mostrarEmpresasRegistrada" ng-click="home()"><md-icon
+              style="margin-left: -42px;"
+              class="material-icons md-light">home</md-icon>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Home</a>
+        </li> -->
+
+      </ul>
+      <div class="sidebar-footer">
+        <div style='' class="col-xs-3">
+          <a href="http://twitter.com/CONAPDIS" target="_blank"><img src="img/twitter32x32.png" alt="Twitter Of
+              icial" class="img-redes-sociales" style="margin: 4px 2px 2px; float: right;" title="Twitter Oficial"></a>
+        </div>
+        <div class="col-xs-2">
+          <a href="http://www.facebook.com/Conapdis" target="_blank"><img src="img/face32x32.png" alt="Facebook Oficial"
+              class="img-redes-sociales" style="margin: 4px 2px 2px; float: right;" title="Facebook Oficial"></a>
+        </div>
+        <div class="col-xs-2">
+          <a href="https://instagram.com/conapdis" target="_blank"><img src="img/instagram32x32.png"
+              alt="Instagram Oficial" class="img-redes-sociales" style="margin: 4px 2px 2px; float: right;"
+              title="Instagram Oficial"></a>
+        </div>
+        <div class="col-xs-2" <a href="https://www.youtube.com/user/ConapdisTV" target="_blank"><img
+            src="img/youtube32x32.png" alt="Canal YouTube" class="img-redes-sociales"
+            style="margin: 4px 2px 2px; float: right;" title="Canal YouTube"></a>
+        </div>
+        <div class="col-xs-2">
+          <a href="http://www.conapdis.gob.ve/intranet/" target="_blank"><img src="img/intranet32x32.png" alt="INTRANET"
+              class="img-redes-sociales" style="margin: 4px 2px 2px; float: right;" title="INTRANET"></a>
+        </div>
+
+      </div>
+    </div>
+    <!-- End Sidebar -->
+    <div id="">
+      <div class="page-content">
+
+        <!-- Header Bar -->
+        <div class="row header" style="background-image:url('img/CINTILLO_ZAMORA_PLANO-CONAPDIS.png');
+                                background-size: contain; background-repeat: no-repeat;">
+          <div class="col-xs-12">
+            <!-- Botón de menú para móviles -->
+            <a href="" class="mobile-menu-toggle" ng-click="toggleMobileMenu()">
+              <i class="fa fa-bars"></i>
+            </a>
+            <div class="user pull-right" ng-show="mostrarMenu">
+              <div class="item dropdown" uib-dropdown>
+                <a href="#" class="dropdown-toggle" uib-dropdown-toggle>
+                  <img src="img/avatar.jpg">
+                </a>
+                <ul class="dropdown-menu dropdown-menu-right">
+                  <li class="dropdown-header">
+
+                    <strong>Usuario</strong> {{user.username}}<BR>
+                    <strong>email</strong> - {{user.email}}
+                  </li>
+                  <li class="divider"></li>
+                  <li class="link">
+                    <a href="#!/perfil">
+                      Perfil
+                    </a>
+                  </li>
+                  <li class="link">
+                    <a href="#!/usuario/cambio/password">
+                      Cambio de Password
+                    </a>
+                  </li>
+                  <li class="divider"></li>
+                  <li class="link" ng-click="logOut()">
+                    <a href="">
+                      Logout
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div class="item dropdown" uib-dropdown>
+                <a href="#" class="dropdown-toggle" uib-dropdown-toggle>
+                  <i class="fa fa-bell-o"></i>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-right">
+                  <li class="dropdown-header">
+                    Notifications
+                  </li>
+                  <li class="divider"></li>
+                  <li>
+                    <a href="#">Server Down!</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="meta">
+              <div class="page cintillo">
+              </div>
+              <!--div class="breadcrumb-links">
+              </div-->
+            </div>
+          </div>
+        </div>
+        <!-- End Header Bar -->
+
+        <!-- Menú desplegable para móviles -->
+        <div class="mobile-nav" ng-class="{'open': isMobileMenuOpen}">
+          <ul>
+            <li ng-show="mostrarMenu" ng-repeat="(key, value) in menu">
+              <a href="" ng-click="mostrarAplicaciones(value.modId,value.modDir); toggleMobileMenu()">
+                <md-icon class="material-icons">{{value.modImagen}}</md-icon>
+                {{value.modNombre}}
+              </a>
+            </li>
+            <li ng-show="mostrarRegresar">
+              <a href="" ng-click="back1(); toggleMobileMenu()">
+                <md-icon class="material-icons">backspace</md-icon>
+                Regresar
+              </a>
+            </li>
+            <li ng-show="mostrarHome">
+              <a href="" ng-click="home(); toggleMobileMenu()">
+                <md-icon class="material-icons">home</md-icon>
+                Home
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Main Content -->
+
+
+      </div><!-- End Page Content -->
+      <div ng-view></div>
+    </div><!-- End Content Wrapper -->
+  </div><!-- End Page Wrapper -->
+
+
+  <!--div ng-view></div-->
+
+
+
+  <!-- build:js js/app.min.js -->
+  <script src="js/jquery.min.js" type="text/javascript"></script>
+
+
+  <script type="text/javascript" src="js/angular.min.js"></script>
+  <script type="text/javascript" src="js/ui-bootstrap-tpls.min.js"></script>
+  <script type="text/javascript" src="js/angular-cookies.min.js"></script>
+  <script type="text/javascript" src="js/angular-ui-router.min.js"></script>
+  <script type="text/javascript" src="js/satellizer.min.js"></script>
+  <script type="text/javascript" src="js/ui-grid.min.js"></script>
+  <script type="text/javascript" src="js/angular-aria.min.js"></script>
+  <script type="text/javascript" src="js/angular-animate.min.js"></script>
+  <script type="text/javascript" src="js/angular-jquery.min.js"></script>
+  <script type="text/javascript" src="js/angular-material.min.js"></script>
+  <script type="text/javascript" src="js/angular-route.min.js"></script>
+  <script type="text/javascript" src="js/webcam.js"></script>
+  <script src="js/ng-file-upload.min.js"></script>
+  <script src="js/ng-file-upload-shim.min.js"></script>
+
+  <script src='js/pdfmake.min.js'></script>
+  <script src='js/vfs_fonts.js'></script>
+  <script src="js/angular-base64.js"></script>
+
+  <script src="js/moment.min.js"></script>
+  <script type="text/javascript" src="js/angular-moment.min.js"></script>
+
+  <script src="js/angular-translate.min.js"></script>
+  <script src="js/angular-sanitize.min.js" type="text/javascript"></script>
+
+  <script src="js/select.min.js" type="text/javascript"></script>
+
+  <!--script src="view1/view1.js" type="text/javascript"></script!-->
+
+  <script src='js/ngMask.min.js'></script>
+
+  <script src="js/Chart.min.js"></script>
+  <script src="js/angular-chart.min.js"></script>
+
+
+  <script type="text/javascript" src="js/selectize.min.js"></script>
+  <script type="text/javascript" src="js/angular-selectize.js"></script>
+
+
+  <script src="master/master-module.js" type="text/javascript"></script>
+  <script src="master/master-ctrl.js" type="text/javascript"></script>
+  <script src="master/config.js" type="text/javascript"></script>
+
+  <script src="routes/routes.js" type="text/javascript"></script>
+  <script src="lib/mensajeservice.js" type="text/javascript"></script>
+  <script src="lib/broadcastservice.js" type="text/javascript"></script>
+
+  <script src="seguridad/login.js" type="text/javascript"></script>
+  <script src="seguridad/login-crtl.js" type="text/javascript"></script>
+  <script src="seguridad/loginservice.js" type="text/javascript"></script>
+  <script src="seguridad/aplicaciones-crtl.js" type="text/javascript"></script>
+
+  <script src="seguridad/usuario.js" type="text/javascript"></script>
+  <script src="seguridad/usuario-crtl.js" type="text/javascript"></script>
+  <script src="seguridad/usuarioservice.js" type="text/javascript"></script>
+
+  <script src="seguridad/modulo.js" type="text/javascript"></script>
+  <script src="seguridad/modulo-crtl.js" type="text/javascript"></script>
+  <script src="seguridad/moduloservice.js" type="text/javascript"></script>
+
+  <script src="seguridad/role.js" type="text/javascript"></script>
+  <script src="seguridad/role-crtl.js" type="text/javascript"></script>
+  <script src="seguridad/roleservice.js" type="text/javascript"></script>
+
+
+  <script src="personas/persona.js" type="text/javascript"></script>
+  <script src="personas/persona-crtl.js" type="text/javascript"></script>
+  <script src="personas/personaservice.js" type="text/javascript"></script>
+
+  <script src="certificar/certificar.js" type="text/javascript"></script>
+  <script src="certificar/certificar-crtl.js" type="text/javascript"></script>
+  <script src="certificar/certificarservice.js" type="text/javascript"></script>
+  <script src="certificar/reimpresion.js" type="text/javascript"></script>
+  <script src="certificar/reimpresion-certificar-crtl.js" type="text/javascript"></script>
+
+
+
+  <script src="empresas/empresa.js" type="text/javascript"></script>
+  <script src="empresas/empresa-crtl.js" type="text/javascript"></script>
+  <script src="empresas/empresa-crtl-registro.js" type="text/javascript"></script>
+
+  <script src="empresas/empresaservice.js" type="text/javascript"></script>
+
+  <script src="empresas/vincular.js" type="text/javascript"></script>
+  <script src="empresas/vincular-crtl.js" type="text/javascript"></script>
+  <script src="empresas/vincularservice.js" type="text/javascript"></script>
+
+  <script src="empresas/declaracion.js" type="text/javascript"></script>
+  <script src="empresas/declaracion-crtl.js" type="text/javascript"></script>
+  <script src="empresas/declaracionsevice.js" type="text/javascript"></script>
+
+  <script src="empresas/seguimiento.js" type="text/javascript"></script>
+  <script src="empresas/seguimiento-crtl.js" type="text/javascript"></script>
+  <script src="empresas/seguimientoservice.js" type="text/javascript"></script>
+
+  <script src="dashboard/dashboard.js" type="text/javascript"></script>
+  <script src="dashboard/dashboard-crtl.js" type="text/javascript"></script>
+  <script src="dashboard/dashboardservice.js" type="text/javascript"></script>
+
+
+  <script src="catalogo/catalogo.js" type="text/javascript"></script>
+  <script src="catalogo/catalogo-crtl.js" type="text/javascript"></script>
+
+
+  <script src="catalogo/discapacidadgeneral.js" type="text/javascript"></script>
+  <script src="catalogo/discapacidadgeneral-crtl.js" type="text/javascript"></script>
+
+  <script src="catalogo/discapacidadespecifica.js" type="text/javascript"></script>
+  <script src="catalogo/discapacidadespecifical-crtl.js" type="text/javascript"></script>
+
+  <script src="catalogo/afectacion.js" type="text/javascript"></script>
+  <script src="catalogo/afectacion-crtl.js" type="text/javascript"></script>
+
+  <script src="catalogo/condicion.js" type="text/javascript"></script>
+  <script src="catalogo/condicion-crtl.js" type="text/javascript"></script>
+
+  <script src="catalogo/localizacion.js" type="text/javascript"></script>
+  <script src="catalogo/localizacion-crtl.js" type="text/javascript"></script>
+
+  <script src="catalogo/estado.js" type="text/javascript"></script>
+  <script src="catalogo/estado-crtl.js" type="text/javascript"></script>
+
+  <script src="catalogo/municipio.js" type="text/javascript"></script>
+  <script src="catalogo/municipio-crtl.js" type="text/javascript"></script>
+
+  <script src="catalogo/parroquia.js" type="text/javascript"></script>
+  <script src="catalogo/parroquia-crtl.js" type="text/javascript"></script>
+
+  <script src="catalogo/sector.js" type="text/javascript"></script>
+  <script src="catalogo/sector-crtl.js" type="text/javascript"></script>
+  <script src="catalogo/unidadRegistro.js" type="text/javascript"></script>
+  <script src="catalogo/unidadRegistro-crtl.js" type="text/javascript"></script>
+
+  <script src="catalogo/especialidad.js" type="text/javascript"></script>
+  <script src="catalogo/especialidad-crtl.js" type="text/javascript"></script>
+
+  <script src="catalogo/causasespecifica.js" type="text/javascript"></script>
+  <script src="catalogo/causaespecifica-crtl.js" type="text/javascript"></script>
+
+  <script src="jornada/jornada.js" type="text/javascript"></script>
+  <script src="jornada/jornada-crtl.js" type="text/javascript"></script>
+  <script src="jornada/jornadaservice.js" type="text/javascript"></script>
+
+  <script src="ong/ong.js" type="text/javascript"></script>
+  <script type="text/javascript" src="js/file-model.js"></script>
+  <script src="ong/ong-crtl.js" type="text/javascript"></script>
+  <script src="ong/ongservice.js" type="text/javascript"></script>
+
+  <script src="medico/medico.js" type="text/javascript"></script>
+  <script src="medico/medico-crtl.js" type="text/javascript"></script>
+  <script src="medico/medicoservice.js" type="text/javascript"></script>
+
+  <script src="reportes/personaspdresumen.js" type="text/javascript"></script>
+  <script src="reportes/personaspdresumenctrl.js" type="text/javascript"></script>
+  <script src="reportes/personaspdresumeservice.js" type="text/javascript"></script>
+
+
+  <script src="reportes/personasreportes.js" type="text/javascript"></script>
+  <script src="reportes/personasreportes-crtl.js" type="text/javascript"></script>
+  <script src="reportes/personasreportesservice.js" type="text/javascript"></script>
+
+
+  <script src="reportes/empresaresumen.js" type="text/javascript"></script>
+  <script src="reportes/empresaresumeservice.js" type="text/javascript"></script>
+  <script src="reportes/empresasresumenctrl.js" type="text/javascript"></script>
+
+
+  <script src="certificar/reenviar.js" type="text/javascript"></script>
+  <script src="certificar/reenviar-crtl.js" type="text/javascript"></script>
+
+
+  <script src="certificar/imprimir.js" type="text/javascript"></script>
+  <script src="certificar/imprimir-crtl.js" type="text/javascript"></script>
+
+
+  <script src="seguridad/ventanaverificacionqr-ctrl.js" type="text/javascript"></script>
+
+  <script src="js/ng-currency-mask-master/dist/ng-currency-mask.js" type="text/javascript"></script>
+
+  <script src="master/masterservice.js" type="text/javascript"></script>
+
+
+  <script src="catalogo/catalogoservice.js" type="text/javascript"></script>
+  <!-- /build -->
+  <script src="js/FileSaver.js" type="text/javascript"></script>
+
+
+</body>
+
+</html>

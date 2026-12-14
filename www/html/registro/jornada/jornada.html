@@ -1,0 +1,266 @@
+<style type="text/css">
+    .md-dialog-is-showing {
+        max-height: none;
+
+    }
+
+    legend {
+        display: block;
+        width: 100%;
+        padding: 0;
+        margin-bottom: 20px;
+        font-size: 14px;
+        color: rgb(255, 64, 129);
+
+    }
+
+    fieldset {
+        padding: .35em .625em .75em;
+        margin: 0 2px;
+
+    }
+
+    body {
+        font-family: system-ui;
+    }
+
+    .overlay {
+        position: fixed;
+        /* Fija el overlay en una posición específica en la ventana */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        /* Fondo semitransparente negro */
+        z-index: 9999;
+        /* Asegura que el overlay esté encima de otros elementos */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .overlay-content {
+        padding: 20px;
+        border-radius: 5px;
+    }
+
+    .spinner {
+        border: 4px solid #f3f3f3;
+        /* Color del borde */
+        border-top: 4px solid #3498db;
+        /* Color del borde superior (cambia para crear el efecto de giro) */
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+<div ng-controller="jornadaCreateCtrl">
+    <div ng-show="showOverlay" class="overlay">
+        <div class="overlay-content">
+            <div class="spinner"></div>
+        </div>
+    </div>
+    <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="">
+        <div class="panel panel-primary">
+            <div ng-cloak>
+                <md-content class="md-padding" layout-xs="column" layout="row">
+
+                    <md-card flex="flex" flex-gt-sm="100" flex-gt-md="99" style="padding:15px; border-radius: 10px;">
+                        <md-toolbar style="border-radius: 10px;">
+                            <div layout-gt-sm="row">
+                                <div class="md-toolbar-tools" flex-gt-sm="50">
+                                    <h2><span>Jornada</span></h2>
+                                </div>
+                            </div>
+                        </md-toolbar>
+                        <md-card-content>
+                            <md-content class="md-padding">
+                                <form name="Form" novalidate="">
+                                    <div layout-gt-sm="row">
+                                        <md-input-container class="md-block" flex-gt-sm>
+                                            <md-select ng-model="modelo.tipojornada" name="tipoJornada"
+                                                placeholder="Seleccione el tipo" ng-required="true"
+                                                ng-model-options="{trackBy: '$value.id'}">
+                                                <md-option ng-value="dato" ng-repeat="dato in arrayTipoJornada">{{
+                                                    dato.valor }}</md-option>
+                                            </md-select>
+                                            <label>Tipo de Jornada</label>
+                                            <div ng-messages="Form.$submitted || Form.tipoJornada.$touched">
+                                                <div ng-show="Form.tipoJornada.$error.required" ng-message="required">
+                                                    Campo Obligatorio!</div>
+                                            </div>
+                                        </md-input-container>
+                                        <md-input-container class="md-block" flex-gt-sm>
+                                            <label>Nombre</label>
+                                            <input ng-model="modelo.nombre" name="Nombre" placeholder="Nombre"
+                                                ng-required="true" type="text" ng-maxlength="25" md-maxlength="25"
+                                                ng-pattern="/[A-Za-z]$/">
+                                            <div ng-messages="Form.$submitted || Form.Nombre.$touched">
+                                                <div ng-show="Form.Nombre.$error.required" ng-message="required">Campo
+                                                    Obligatorio!</div>
+                                                <div ng-show="Form.Nombre.$error.maxlength" ng-message="md-maxlength">
+                                                    Superó el maximo de caracteres permitidos</div>
+                                                <div ng-show="Form.Nombre.$error.pattern" ng-message="pattern">Campo de
+                                                    solo letras!</div>
+                                            </div>
+                                        </md-input-container>
+
+                                    </div>
+                                    <div layout-gt-sm="row">
+                                        <md-input-container class="date-picker" flex="60">
+                                            <label>Fecha Inicio</label>
+                                            <md-datepicker name="fechaInicio" ng-model="modelo.fechainicio"
+                                                ng-required="false" required="false"
+                                                md-max-date="modelo.fechafin"></md-datepicker>
+                                            <div ng-messages="Form.fechaInicio.$error">
+                                                <div ng-show="Form.fechaInicio.$error.valid">El valor ingresado no es
+                                                    una fecha!</div>
+                                                <div ng-show="Form.fechaInicio.$error.required">La fecha es requerida!
+                                                </div>
+                                            </div>
+                                        </md-input-container>
+                                        <md-input-container class="date-picker" flex="60">
+                                            <label>Fecha Fin</label>
+                                            <md-datepicker name="fechaFin" ng-model="modelo.fechafin"
+                                                ng-required="false" required="false"
+                                                ng-blur="validarfecha()"></md-datepicker>
+                                            <div ng-messages="Form.fechaFin.$error">
+                                                <div ng-show="Form.fechaFin.$error.valid">El valor ingresado no es una
+                                                    fecha!</div>
+                                                <div ng-show="Form.fechaFin.$error.required">La fecha es requerida!
+                                                </div>
+                                            </div>
+                                            <div ng-show="fechaInValida" style="color:red">La fecha de inicio no debe
+                                                ser mayor a la fecha fin!</div>
+                                        </md-input-container>
+                                    </div>
+                                    <div layout-gt-sm="row">
+
+                                        <md-input-container class="md-block" flex-gt-sm>
+                                            <label>Estado</label>
+                                            <md-select ng-model="modelo.estadodireccion" name="estadoDireccion"
+                                                placeholder="Estado" ng-required="validarDireccion"
+                                                ng-change="cargarMunicipios(modelo.estadodireccion)"
+                                                ng-model-options="{trackBy: '$value.id'}">
+                                                <md-option ng-value="dato" ng-repeat="dato in arrayEstadosDireccion">{{
+                                                    dato.valor }}</md-option>
+                                            </md-select>
+                                            <div
+                                                ng-messages="FormDireccion.$submitted || FormDireccion.estado.$touched">
+                                                <div ng-show="FormDireccion.estadoDireccion.$error.required"
+                                                    ng-message="required">Campo Obligatorio!</div>
+                                            </div>
+
+                                        </md-input-container>
+                                        <md-input-container class="md-block" flex-gt-sm>
+                                            <label>Municipio</label>
+
+                                            <md-select ng-model="modelo.municipiodireccion" name="municipioDireccion"
+                                                placeholder="Municipio" ng-required="validarDireccion"
+                                                ng-change="cargarParroquias(modelo.municipiodireccion)"
+                                                ng-model-options="{trackBy: '$value.id'}">
+                                                <md-option ng-value="dato"
+                                                    ng-repeat="dato in arrayMunicipiosDireccion">{{ dato.valor
+                                                    }}</md-option>
+                                            </md-select>
+                                            <div
+                                                ng-messages="FormDireccion.$submitted || FormDireccion.municipioDireccion.$touched">
+                                                <div ng-show="FormDireccion.municipioDireccion.$error.required"
+                                                    ng-message="required">Campo Obligatorio!</div>
+                                            </div>
+
+                                        </md-input-container>
+
+                                        <md-input-container class="md-block" flex-gt-sm>
+                                            <label>Parroquia</label>
+                                            <md-select ng-model="modelo.parroquiadireccion" name="parroquiaDireccion"
+                                                placeholder="Parroquia" ng-required="validarDireccion"
+                                                ng-change="cargarSectores(modelo.parroquiadireccion)"
+                                                ng-model-options="{trackBy: '$value.id'}">
+                                                <md-option ng-value="dato"
+                                                    ng-repeat="dato in arrayParroquiasDireccion">{{ dato.valor
+                                                    }}</md-option>
+                                            </md-select>
+                                            <div
+                                                ng-messages="FormDireccion.$submitted || FormDireccion.parroquiaDireccion.$touched">
+                                                <div ng-show="FormDireccion.parroquiaDireccion.$error.required"
+                                                    ng-message="required">Campo Obligatorio!</div>
+                                            </div>
+                                        </md-input-container>
+
+                                    </div>
+                                    <div layout-gt-sm="row">
+                                        <md-input-container class="md-block" flex-gt-sm>
+                                            <label>Sector</label>
+                                            <md-select ng-model="modelo.sectordireccion" name="sectordireccion"
+                                                placeholder="Sector/Dirección" ng-required="validarDireccion"
+                                                ng-model-options="{trackBy: '$value.id'}">
+                                                <md-option ng-value="dato" ng-repeat="dato in arraySectores">{{
+                                                    dato.valor }}</md-option>
+                                            </md-select>
+                                            <div
+                                                ng-messages="FormDireccion.$submitted || FormDireccion.sectordireccion.$touched">
+                                                <div ng-show="FormDireccion.sectordireccion.$error.required"
+                                                    ng-message="required">Campo Obligatorio!</div>
+                                            </div>
+                                        </md-input-container>
+                                        <md-input-container class="md-block" flex-gt-sm>
+                                            <label>Calle o Avenida</label>
+                                            <input ng-model="modelo.avcalle" name="calleOAvenida"
+                                                placeholder="Calle o Avenida" ng-required="true" type="text">
+                                            <div
+                                                ng-messages="FormDireccion.$submitted || FormDireccion.calleOAvenida.$touched">
+                                                <div ng-show="FormDireccion.calleOAvenida.$error.required"
+                                                    ng-message="required">Campo Obligatorio!</div>
+                                            </div>
+                                        </md-input-container>
+                                    </div>
+
+                                    <div layout-gt-sm="row">
+                                        <md-input-container class="md-block" flex-gt-sm>
+                                            <label>Sitio</label>
+                                            <input ng-model="modelo.sitio" name="Sitio" placeholder="Sitio"
+                                                ng-required="true" type="text" ng-maxlength="25" md-maxlength="25"
+                                                ng-pattern="/[A-Za-z]$/">
+                                            <div ng-messages="Form.$submitted || Form.Sitio.$touched">
+                                                <div ng-show="Form.Sitio.$error.required" ng-message="required">Campo
+                                                    Obligatorio!</div>
+                                                <div ng-show="Form.Sitio.$error.maxlength" ng-message="md-maxlength">
+                                                    Superó el maximo de caracteres permitidos</div>
+                                                <div ng-show="Form.Sitio.$error.pattern" ng-message="pattern">Campo de
+                                                    solo letras!</div>
+                                            </div>
+                                        </md-input-container>
+                                    </div>
+
+                                    <div layout-gt-sm="row">
+                                        <md-input-container class="md-block" flex-gt-sm>
+                                        </md-input-container>
+                                        <md-input-container layout="column" layout-align="center end">
+                                            <md-button class="md-raised" ng-disabled="Form.$invalid || fechaInValida"
+                                                name="SaveJornada" ng-click="onSubmit()"><md-icon
+                                                    md-font-set="material-icons">save</md-icon> Guardar </md-button>
+                                        </md-input-container>
+                                    </div>
+                                </form>
+                            </md-content>
+                        </md-card-content>
+                    </md-card>
+                </md-content>
+            </div>
+        </div>
+    </div>
+
+</div>

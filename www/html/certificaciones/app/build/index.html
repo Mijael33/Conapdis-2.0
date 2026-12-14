@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html lang="en" ng-app="myApp" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html lang="en" ng-app="myApp" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html lang="en" ng-app="myApp" class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html lang="en" ng-app="webJbApp" class="no-js"> <!--<![endif]-->
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Conapdis</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/app.min.css">
+
+</head>
+<body ng-controller="MasterCtrl" style="">
+  <div id="page-wrapper" ng-class="{'open': toggle}" ng-cloak>
+
+    <!-- Sidebar -->
+    <div  id="sidebar-wrapper">
+      <ul  class="sidebar">
+        <li class="sidebar-main">
+            <a  ng-click="toggleSidebar()">
+                <div class="row">
+                    <div class="col-sm-10" style="margin-top: 20px">                    
+                        <img src="img/LOGOconapdismedio.png" height="60px">&nbsp;En linea
+                    </div>
+                    <div class="col-sm-2" style="margin-top: 20px">
+                         <span class="menu-icon glyphicon glyphicon-transfer"></span>
+                    </div>     
+                </div>
+                 
+          </a>
+        </li>
+
+        <li class="sidebar-title" ng-show="mostrarMenu"><span>Menu de Aplicaciones
+</span></li>
+        <li class="sidebar-list" ng-show="mostrarMenu" ng-repeat="(key, value) in menu">
+            <a style="cursor:pointer;" ng-click="mostrarAplicaciones(value.modId,value.modDir)"><md-icon style="margin-left: -42px;" class="material-icons md-light">{{value.modImagen}}</md-icon>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {{value.modNombre}}</a>
+        </li>
+
+        <li class="sidebar-list" ng-show="mostrarRegresar">
+            <a style="cursor:pointer;" ng-click="back1()"><md-icon style="margin-left: -42px;" class="material-icons md-light">backspace</md-icon>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Regresar</a>
+        </li>
+        <li class="sidebar-list">
+            <a style="cursor:pointer;" ng-show="mostrarHome" ng-click="home()"><md-icon style="margin-left: -42px;" class="material-icons md-light">home</md-icon>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Home</a>
+        </li>
+
+        <li class="sidebar-list" ng-if="mostrarEmpresasRegistrada">
+            <a style="cursor:pointer;" href="#!empresa/registrar/sa"   ><md-icon style="margin-left: -42px;" class="material-icons md-light">crop_portrait</md-icon>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Registrar Empresa</a>
+        </li>
+        <li class="sidebar-list">
+            <a style="cursor:pointer;" href="#!reenviar"   ><md-icon style="margin-left: -42px;" class="material-icons md-light">crop_portrait</md-icon>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Reenviar Certificado</a>
+        </li>
+
+        <li class="sidebar-list">
+            <a style="cursor:pointer;" ng-if="mostrarEmpresasRegistrada" ng-click="home()"><md-icon style="margin-left: -42px;" class="material-icons md-light">home</md-icon>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Home</a>
+        </li>
+
+      </ul>
+      <div class="sidebar-footer">
+        <div style='' class="col-xs-3">
+            <a href="http://twitter.com/CONAPDIS" target="_blank"><img src="img/twitter32x32.png" alt="Twitter Of
+              icial" class="img-redes-sociales" style="margin: 4px 2px 2px; float: right;" title="Twitter Oficial"></a>        
+        </div>
+        <div class="col-xs-2">
+            <a href="http://www.facebook.com/Conapdis" target="_blank"><img src="img/face32x32.png" alt="Facebook Oficial" class="img-redes-sociales" style="margin: 4px 2px 2px; float: right;" title="Facebook Oficial"></a>        
+        </div>
+        <div class="col-xs-2">
+            <a href="https://instagram.com/conapdis" target="_blank"><img src="img/instagram32x32.png" alt="Instagram Oficial" class="img-redes-sociales" style="margin: 4px 2px 2px; float: right;" title="Instagram Oficial"></a>        
+        </div>
+        <div class="col-xs-2"
+          <a href="https://www.youtube.com/user/ConapdisTV" target="_blank"><img src="img/youtube32x32.png" alt="Canal YouTube" class="img-redes-sociales" style="margin: 4px 2px 2px; float: right;" title="Canal YouTube"></a>
+        </div>
+        <div class="col-xs-2">
+            <a href="http://www.conapdis.gob.ve/intranet/" target="_blank"><img src="img/intranet32x32.png" alt="INTRANET" class="img-redes-sociales" style="margin: 4px 2px 2px; float: right;" title="INTRANET"></a>
+        </div>  
+      
+      </div>      
+    </div>
+    <!-- End Sidebar -->
+    <div id="" >
+      <div class="page-content"  >
+
+        <!-- Header Bar -->
+        <div  class="row header" style="background-image:url('img/CINTILLO_ZAMORA_PLANO-CONAPDIS.png');
+                                background-size: contain; background-repeat: no-repeat;">
+          <div class="col-xs-12">
+            <div class="user pull-right" ng-show="mostrarMenu">
+              <div class="item dropdown" uib-dropdown>
+                <a href="#" class="dropdown-toggle" uib-dropdown-toggle>
+                  <img src="img/avatar.jpg">
+                </a>
+                <ul class="dropdown-menu dropdown-menu-right">
+                  <li class="dropdown-header" ng-repeat="(key, value) in user">
+                      <strong>Usuario</strong> {{value.username}}<BR>
+                      <strong>email</strong> - {{value.email}} 
+                  </li>
+                  <li class="divider"></li>
+                  <li class="link">
+                    <a href="#!/perfil">
+                      Perfil
+                    </a>
+                  </li>
+                  <li class="link">
+                    <a href="#!/usuario/cambio/password">
+                      Cambio de Password
+                    </a>
+                  </li>
+                  <li class="divider"></li>
+                  <li class="link" ng-click="logOut()">
+                    <a href="">
+                      Logout
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div class="item dropdown" uib-dropdown>
+               <a href="#" class="dropdown-toggle" uib-dropdown-toggle>
+                  <i class="fa fa-bell-o"></i>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-right">
+                  <li class="dropdown-header">
+                    Notifications
+                  </li>
+                  <li class="divider"></li>
+                  <li>
+                    <a href="#">Server Down!</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="meta">
+              <div class="page cintillo">
+              </div>
+              <!--div class="breadcrumb-links">
+              </div-->
+            </div>
+          </div>
+        </div>
+        <!-- End Header Bar -->
+
+        <!-- Main Content -->
+        
+
+      </div><!-- End Page Content -->
+      <div ng-view></div>
+    </div><!-- End Content Wrapper -->
+  </div><!-- End Page Wrapper -->
+
+
+    <!--div ng-view></div-->
+
+     
+
+    <script src="js/app.min.js"></script>
+
+</body>
+</html>

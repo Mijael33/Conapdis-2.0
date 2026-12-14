@@ -1,0 +1,57 @@
+<style type="text/css">
+    .md-dialog-is-showing {
+    max-height: none;
+ 
+}
+legend {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 20px;
+    font-size: 14px; 
+    color: rgb(255,64,129);  
+    
+}
+fieldset {
+    padding: .35em .625em .75em;
+    margin: 0 2px;
+    
+}
+
+</style>
+<div style="width:500px"   >
+     <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;margin-top: 10px;" class="" >
+        <div class="panel panel-primary">
+                <md-input-container class="md-block" flex-gt-sm flex="100">
+                            <label>Fecha/Egreso</label >
+                            <md-datepicker name="fechaEgreso" ng-model="modelo.fechaegreso"  required="true"></md-datepicker>
+                            <form name="FormDesvincular" novalidate=""   >
+                                <div layout-gt-sm="row">
+                                    <div  ng-messages="FormDesvincular.$submitted || FormDesvincular.fechaEgreso.$touched">
+                                        <div ng-show="FormDesvincular.fechaEgreso.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                    </div>
+                                </div>
+                                <div layout-gt-sm="row">
+                                    <md-input-container class="md-block" flex-gt-sm>
+                                            <label>Motivo</label>
+                                            <textarea name="motivo" ng-model="modelo.motivo" ng-required="true" ng-maxlength="200"></textarea>
+                                            <div ng-messages="FormDesvincular.$submitted || formOtros.observaciones.$touched">
+                                                <div ng-show="FormDesvincular.motivo.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                                <div ng-show="FormDesvincular.motivo.$error.maxlength" ng-message="md-maxlength">Superó el maximo de caracteres permitidos</div>
+                                            </div> 
+                                    </md-input-container> 
+                                </div>
+                                <div layout-gt-sm="row">
+                                    <md-input-container layout="column" layout-align="center end" >
+                                            <md-button class="md-raised" ng-disabled="FormDesvincular.$invalid"  name="SaveInformacionBasica" ng-click="answer()"><md-icon     md-font-set="material-icons">save</md-icon> Desvincular </md-button>
+                                    </md-input-container>
+                                    <md-input-container layout="column" layout-align="center end" >
+                                            <md-button class="md-raised" ng-disabled="FormDesvincular.$invalid"  name="SaveInformacionBasica" ng-click="cancel()">Cancelar </md-button>
+                                    </md-input-container>
+
+                                </div>                            
+                            </form>    
+                </md-input-container>
+        </div>    
+     </div>
+</div>  

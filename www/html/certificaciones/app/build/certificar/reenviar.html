@@ -1,0 +1,42 @@
+<div ng-controller="reenviarCtrl">
+    <md-content  layout="row" layout-align="space-around" layout-padding="layout-padding" ng-cloak="ng-cloak" class="login-form">
+      <md-card flex="flex" flex-gt-sm="50" flex-gt-md="33" style="margin-top: 100px">
+        <md-toolbar>
+          <div class="md-toolbar-tools">
+            <h2><span>Reenvio de Certificado</span></h2>
+          </div>
+        </md-toolbar>
+        <md-card-content>
+          <form name="Form">
+              <md-input-container class="md-block" flex-gt-sm>
+                  <label>Email</label>
+                  <input ng-model="modelo.email" name="Email" placeholder="Email" ng-required="true" type="email" ng-pattern="/^.+@.+\..+$/">
+                  <div ng-messages="Form.$submitted || Form.Email.$touched">
+                      <div ng-show="Form.Email.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                      <div ng-show="Form.Email.$error.pattern" ng-message="pattern">Email Invalido!</div>    
+                  </div>
+              </md-input-container>
+              <md-input-container >
+                  <label>Fecha/Nac</label>
+                  <md-datepicker name="fechanacimiento" ng-model="modelo.fechanacimiento"    required="true"></md-datepicker>
+                  <div ng-messages="Form.$submitted || Form.fechanacimiento.$touched">
+                  <div ng-show="Form.fechanacimiento.$error.required"  ng-message="required">Campo Obligatorio!</div> 
+                  </div>
+              </md-input-container>
+             <div flex layout="column" ng-if="vm.isLoading" layout-align="center center">
+                <md-progress-circular md-mode="indeterminate" ng-if="isLoading" md-diameter="20"></md-progress-circular>
+                Cargando....
+              </div>
+            <md-button ng-disabled="!Form.$valid" ng-click="reenviar()" class="md-raised md-primary">Reenviar</md-button>
+            <!--ul>
+  <li ng-repeat="(key, errors) in Form.$error track by $index"> <strong>{{ key }}</strong> errors
+    <ul>
+      <li ng-repeat="e in errors">{{ e.$name }} has an error: <strong>{{ key }}</strong>.</li>
+    </ul>
+  </li>
+</ul-->
+          </form>
+        </md-card-content>
+      </md-card>
+    </md-content>
+</div>

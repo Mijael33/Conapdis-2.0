@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title></title>
+  <style type="text/css">
+    body {
+      font-family: system-ui;
+    }
+
+    .autocomplete-custom-template li {
+      border-bottom: 1px solid #ccc;
+      height: auto;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      white-space: normal;
+    }
+
+    .autocomplete-custom-template li:last-child {
+      border-bottom-width: 0;
+    }
+
+    .autocomplete-custom-template .item-title,
+    .autocomplete-custom-template .item-metadata {
+      display: block;
+      line-height: 2;
+    }
+
+    .autocomplete-custom-template .item-title md-icon {
+      height: 18px;
+      width: 18px;
+    }
+
+    .thumb {
+      width: 24px;
+      height: 24px;
+      float: none;
+      position: relative;
+      top: 7px;
+    }
+
+    form .progress {
+      line-height: 15px;
+    }
+
+    .progress {
+      display: inline-block;
+      width: 100px;
+      border: 3px groove #CCC;
+    }
+
+    .progress div {
+      font-size: smaller;
+      background: orange;
+      width: 0;
+    }
+
+    .video {
+      display: inline-block !important;
+      vertical-align: baseline !important;
+      border-radius: 8px !important;
+      box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19) !important;
+
+    }
+
+    .error {
+      color: rgb(221, 44, 0);
+
+    }
+
+    .content-ppal {
+      display: flex;
+      justify-content: center;
+    }
+
+    .secondary-content {
+      box-shadow: -2px 2px 13px 6px rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+      margin-top: 23px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div ng-controller="certificadoReimpresionCtrl">
+    <div class="col-md-12 col-lg-12 content-ppal">
+      <div class="secondary-content" flex-xs flex-gt-xs="600" layout="column">
+        <md-card style="margin-top: 10px; width:1200px !important;">
+
+          <md-card-header>
+            <md-card-avatar>
+              <i class="material-icons">account_circle</i>
+            </md-card-avatar>
+            <md-card-header-text style="margin-left:-24px !important;">
+              <span class="md-title">Reimpresión de Certificados</span>
+            </md-card-header-text>
+          </md-card-header>
+          <md-tabs md-dynamic-height md-stretch-tabs="auto" md-selected="tabIndex" md-no-select-click="false">
+            <md-tab label="Información PCD">
+
+              <md-card-title>
+                <md-card-title-text>
+                  <!--span class="md-headline">In-card actions</span>
+                                      <span class="md-subhead">Description</span-->
+
+                  <md-content class="md-padding">
+
+                    <form name="searchForm" ng-submit="$event.preventDefault()">
+                      <div layout-gt-sm="row">
+                        <md-input-container class="md-block" flex-gt-sm>
+                          <label>Nombre y Apellido</label>
+                          <input ng-value="nombres + ' ' + apellidos" placeholder="Nombre y Apellido" type="text"
+                            readonly="true">
+                        </md-input-container>
+
+                      </div>
+                      <div layout-gt-sm="row">
+                        <!--md-input-container class="md-block" flex-gt-sm>
+                                                                          <md-checkbox  name="poseeTalento" ng-model="modelo.poseetalento">
+                                                                            <font class="hint">¿Posee talento artístico?</font>
+                                                                          </md-checkbox>
+                                                                      </md-input-container-->
+                        <md-input-container class="md-block" flex-gt-sm flex="50">
+                          <label>Motivo</label>
+                          <md-select ng-model="modelo.motivo" name="motivo" placeholder="Motivo" ng-required="true"
+                            ng-model-options="{trackBy: '$value.id' }">
+                            <md-option ng-value="dato" ng-repeat="dato in arrayMotivo">{{ dato.valor}}</md-option>
+                          </md-select>
+                          <div ng-messages="searchForm.$submitted || searchForm.motivo.$touched">
+                            <div ng-show="searchForm.tiposangre.$error.required" ng-message="required">Campo
+                              Obligatorio!</div>
+                          </div>
+                        </md-input-container>
+
+                        <md-input-container class="md-block" flex-gt-sm ng-if=false>
+                          <label>Medico</label>
+                          <md-select ng-model="modelo.medico" name="selecteMedico" placeholder="Seleccione Medico"
+                            ng-required="true" ng-model-options="{trackBy: '$value.id'}">
+                            <md-option ng-value="medico" ng-repeat="medico in arrayMedicos">{{ medico.valor
+                              }}</md-option>
+                          </md-select>
+
+                          <div ng-messages="searchForm.$submitted || searchForm.selecteMedico.$touched">
+                            <div ng-show="searchForm.selecteMedico.$error.required" ng-message="required">Campo
+                              Obligatorio!</div>
+                          </div>
+                        </md-input-container>
+                      </div>
+                      <div layout-gt-sm="row">
+
+                        <md-input-container class="md-block" flex-gt-sm ng-if=false>
+                          <label>Número de Historia médica</label>
+                          <input ng-model="modelo.historiamedica" name="historiaMedica"
+                            placeholder="Número de Historia Médica" ng-required="true" type="text" ng-maxlength="50">
+                          <div ng-messages="searchForm.$submitted || searchForm.historiaMedica.$touched">
+                            <div ng-show="searchForm.historiaMedica.$error.required" ng-message="required">Campo
+                              Obligatorio!</div>
+                          </div>
+                        </md-input-container>
+                        <md-input-container ng-if="false" class="md-block" flex-gt-sm>
+                          <label>Número de Folio</label>
+                          <input ng-model="modelo.folio" name="folio" placeholder="Número de Folio" ng-required="true"
+                            type="text" ng-maxlength="50">
+                          <div ng-messages="searchForm.$submitted || searchForm.folio.$touched">
+                            <div ng-show="searchForm.folio.$error.required" ng-message="required">Campo Obligatorio!
+                            </div>
+                          </div>
+                        </md-input-container>
+                      </div>
+                      <div layout-gt-sm="row">
+                        <md-input-container class="md-block" flex-gt-sm>
+                          <input value="{{modelo.jornada.valor}}" readonly="true" name="jornada" placeholder="Jornada"
+                            ng-required="false" type="text" ng-maxlength="50">
+                        </md-input-container>
+
+                      </div>
+                      <div layout-gt-sm="row">
+                        <md-input-container class="md-block" flex-gt-sm flex="80">
+                          <label>Fecha de Emision</label>
+                          <input value="{{fechaemision | date:'dd-MM-yyyy'}}" readonly="true" name="fechaemision"
+                            ng-required="false" type="text">
+                        </md-input-container>
+                        <md-input-container class="md-block" flex-gt-sm flex="80">
+                          <label>Fecha de Vencimiento</label>
+                          <input value="{{fechavencimiento | date:'dd-MM-yyyy'}}" name="fechavencimiento"
+                            ng-required="false" type="text">
+                        </md-input-container>
+                      </div>
+                      <div layout-gt-sm="row"
+                        style="background-color:#2e3e63;color: white;display: flex;justify-content: center;align-items: center;">
+                        <div> Discapacidades </div>
+                      </div>
+                      <div class="table-responsive">
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>Global</th>
+                              <th>General</th>
+                              <th>Especifica</th>
+                              <th>Grado</th>
+                            </tr>
+                          </thead>
+                          <tbody ng-repeat="discapacidadItemTable in modelo.discapacidades">
+                            <tr>
+                              <td>{{ discapacidadItemTable.TipoDiscapacidad }}</td>
+                              <td>{{ discapacidadItemTable.general }}</td>
+                              <td>{{ discapacidadItemTable.especifica }}</td>
+                              <td>{{ discapacidadItemTable.valorGradosDiscapacidades }}</td>
+
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div layout-gt-sm="row">
+
+
+                        <div flex-gt-sm="20">
+                          <label>Certificado por:</label>
+                          <input disabled ng-model="modelo.createdBy">
+
+                        </div>
+                        <div flex-gt-sm="20">
+                          <label>Cantidad de Impresiones:</label>
+                          <input disabled ng-model="modelo.numeroImpresiones">
+
+                        </div>
+                        <div flex-gt-sm="20">
+                          <label>Fecha Certificacion:</label>
+                          <input disabled ng-model="modelo.createdAt">
+                        </div>
+                        <div flex-gt-sm="20">
+                          <label>Reimpreso por:</label>
+                          <input disabled ng-model="modelo.updatedBy">
+                        </div>
+                        <div flex-gt-sm="20">
+                          <label>Fecha Modificación:</label>
+                          <input disabled ng-model="modelo.updatedAt">
+                        </div>
+                      </div>
+                      <div layout-gt-sm="row">
+                        <md-input-container class="md-block" flex-gt-sm>
+                        </md-input-container>
+                        <md-input-container layout="column" layout-align="center end">
+                          <md-button class="md-raised" ng-show="botonSuccesVisible" ng-disabled="searchForm.$invalid"
+                            name="ActivarTabFoto" ng-click="onActivarTabFoto(this)"><md-icon
+                              md-font-set="material-icons">save</md-icon> Siguiente </md-button>
+                        </md-input-container>
+                      </div>
+
+                    </form>
+                  </md-content>
+                </md-card-title-text>
+              </md-card-title>
+            </md-tab>
+            <md-tab label="Fotos" ng-disabled="desActivarTabFoto">
+              <md-content class="md-padding">
+                <style>
+                  .fotos-flex-container {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 32px;
+                    margin-bottom: 24px;
+                  }
+                  .fotos-flex-item {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    min-height: 280px;
+                  }
+                  .fotos-boton-centro {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    align-self: flex-start;
+                    margin-top: 100px;
+                  }
+                  .fotos-canvas, .fotos-video {
+                    width: 320px;
+                    height: 240px;
+                    border-radius: 8px !important;
+                    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
+                    background: #f5f5f5;
+                    margin-bottom: 8px;
+                  }
+                  /* Asegurar que webcam-capture también tenga border-radius */
+                  webcam-capture {
+                    border-radius: 8px !important;
+                    overflow: hidden !important;
+                  }
+                  webcam-capture video,
+                  webcam-capture canvas {
+                    border-radius: 8px !important;
+                  }
+                  /* Ocultar el botón "Foto" que viene de la directiva webcam-capture */
+                  webcam-capture button {
+                    display: none !important;
+                  }
+                  @media (max-width: 700px) {
+                    .fotos-flex-container {
+                      flex-direction: column;
+                      gap: 16px;
+                    }
+                  }
+                  .fotos-botones {
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: center;
+                    gap: 16px;
+                    margin-top: 16px;
+                  }
+                  .btn-capturar-foto {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    border: none;
+                    padding: 14px 28px;
+                    border-radius: 8px;
+                    font-size: 16px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+                    transition: all 0.3s ease;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                  }
+                  .btn-capturar-foto:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+                  }
+                  .btn-capturar-foto:active {
+                    transform: translateY(0);
+                  }
+                  .btn-capturar-foto md-icon {
+                    font-size: 20px;
+                    color: white !important;
+                  }
+                  .btn-capturar-foto span {
+                    color: white;
+                  }
+                  .file-upload-wrapper {
+                    position: relative;
+                    display: inline-block;
+                    margin-bottom: 12px;
+                  }
+                  .file-upload-wrapper label {
+                    cursor: pointer;
+                    margin: 0;
+                    position: relative;
+                    display: inline-block;
+                    overflow: visible;
+                    pointer-events: none;
+                  }
+                  .file-upload-wrapper input[type="file"] {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    min-width: 100%;
+                    min-height: 100%;
+                    opacity: 0;
+                    cursor: pointer;
+                    z-index: 999;
+                    font-size: 0;
+                    pointer-events: all;
+                    margin: 0;
+                    padding: 0;
+                    border: none;
+                  }
+                </style>
+
+                <!-- Selector de fuente de foto -->
+                <div class="fotos-botones" style="margin-bottom:24px;">
+                  <md-radio-group layout="row" ng-model="sitioReimpresion" name="sitioReimpresion" ng-change="cargarDesdeArchivoReimpresion()">
+                    <md-radio-button value="si">Cámara Web</md-radio-button>
+                    <md-radio-button value="no">Desde Archivo</md-radio-button>
+                  </md-radio-group>
+                </div>
+
+                <div class="fotos-flex-container" ng-if="sitioReimpresion=='si'">
+                  <div class="fotos-flex-item">
+                    <div ng-if="!esHTTPS" style="width:320px;height:240px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f5f5f5;border-radius:8px;box-shadow:0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);padding:16px;text-align:center;">
+                      <md-icon md-font-set="material-icons" style="font-size:48px;color:#ff5722;margin-bottom:8px;">camera_alt</md-icon>
+                      <p style="color:#ff5722;font-weight:bold;margin:0;">La cámara requiere HTTPS</p>
+                      <p style="color:#666;font-size:12px;margin:8px 0 0 0;">Por favor, use la opción "Desde Archivo" o acceda al sitio mediante HTTPS (SSL).</p>
+                    </div>
+                    <webcam-capture ng-if="esHTTPS" width="320" height="240" image-format="jpeg" quality="90"
+                                    on-capture="fotoTomada(data)" on-error="errorCam(err)"
+                                    class="fotos-video"></webcam-capture>
+                  </div>
+                  
+                  <!-- Botón centrado entre los dos recuadros -->
+                  <div class="fotos-boton-centro" ng-if="esHTTPS">
+                    <button class="btn-capturar-foto" ng-click="capturarFoto()">
+                      <md-icon md-font-set="material-icons" style="color:white !important;">camera_alt</md-icon>
+                      <span>Capturar Foto</span>
+                    </button>
+                  </div>
+                  
+                  <div class="fotos-flex-item">
+                    <canvas id="snapshot" width="320" height="240" class="fotos-canvas"></canvas>
+                    <span style="margin-top:4px;font-weight:500;">Foto Capturada</span>
+                  </div>
+                </div>
+
+                <div class="fotos-botones" ng-if="sitioReimpresion=='si' && modelo.snapshotData">
+                  <md-button class="md-raised md-primary" ng-click="confirmarFoto()">
+                    <md-icon md-font-set="material-icons">check_circle</md-icon> Usar esta Foto
+                  </md-button>
+                  <md-button class="md-raised" ng-click="cancelarFoto()">
+                    <md-icon md-font-set="material-icons">cancel</md-icon> Tomar Otra Foto
+                  </md-button>
+                </div>
+
+                <!-- Formulario para cargar archivo solo si está seleccionado "Desde Archivo" -->
+                <form ng-show="sitioReimpresion=='no'" name="form" style="display:flex; flex-direction:column; align-items:center;">
+                  <img ng-if="modelo.snapshotData || fotoPreviewUrl" ng-src="{{modelo.snapshotData || fotoPreviewUrl}}" style="max-width:320px;max-height:240px;margin-bottom:12px;border-radius:8px;box-shadow:0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);">
+                  <div class="file-upload-wrapper">
+                    <label class='btn btn-primary'>
+                      <md-icon md-font-set="material-icons" style="vertical-align:middle;margin-right:4px;">cloud_upload</md-icon>
+                      <span>Seleccione Archivo desde su Computadora</span>
+                    </label>
+                    <input type="file"
+                      id="file-input-reimpresion"
+                      name="file_source" accept="image/*" ngf-max-height="1000" ngf-max-size="1MB"
+                      ngf-select="uploadFiles($file, $invalidFiles)">
+                    <span class='label label-info' id="upload-file-info" style="margin-left:8px;"></span>
+                  </div>
+                  <div ng-show="f.progress >= 0">Archivo:</div>
+                  <div style="display: inline-grid;">{{f.name}} {{errFile.name}} {{errFile.$error}}
+                    {{errFile.$errorParam}}
+                    <span class="progress" ng-show="f.progress >= 0">
+                      <div ng-style="{width: (f.progress || 0) + '%'}" ng-bind="f.progress + '%'" ></div>
+                    </span>
+                  </div>
+                  <img ngf-src="!file.$error && file" style="max-width:320px;max-height:240px;margin-top:12px;border-radius:8px;">
+                </form>
+
+                <div class="fotos-botones" style="margin-top:32px;">
+                  <md-button class="md-raised" ng-show="botonSuccesVisible"
+                    ng-disabled="validaCertificadoExiste || discapacidadesRegistradas || !imagenCargada || (sitioReimpresion=='si' && searchForm.$invalid)"
+                    name="SaveCertificado" ng-click="onSubmit()"><md-icon md-font-set="material-icons">save</md-icon>
+                    Guardar </md-button>
+                  <md-button class="md-raised" ng-show="!botonSuccesVisible" name="pdf"
+                    ng-click="downloadPDFReimpresion('pdf')"><md-icon
+                      md-font-set="material-icons">picture_as_pdf</md-icon> Descargar PDF </md-button>
+                  <md-button class="md-raised" ng-show="!botonSuccesVisible" name="Preview"
+                    ng-click="downloadPDFReimpresion('preview')"><md-icon
+                      md-font-set="material-icons">zoom_in</md-icon> Vista Previa </md-button>
+                </div>
+              </md-content>
+            </md-tab>
+        </md-card>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

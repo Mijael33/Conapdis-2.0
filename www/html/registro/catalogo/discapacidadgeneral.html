@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title></title>
+  <style type="text/css">
+    body {
+      font-family: system-ui;
+    }
+
+    .overlay {
+      position: fixed;
+      /* Fija el overlay en una posición específica en la ventana */
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      /* Fondo semitransparente negro */
+      z-index: 9999;
+      /* Asegura que el overlay esté encima de otros elementos */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .overlay-content {
+      /* Estilos para el contenido dentro del overlay */
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+    }
+
+    .spinner {
+      border: 4px solid #f3f3f3;
+      /* Color del borde */
+      border-top: 4px solid #3498db;
+      /* Color del borde superior (cambia para crear el efecto de giro) */
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .content-ppal {
+      display: flex;
+      justify-content: center;
+    }
+
+    .secondary-content {
+      box-shadow: -2px 2px 13px 6px rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+    }
+
+    .md_toolbar {
+      border-radius: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <div ng-controller="discapacidadGeneralCtrl">
+    <div class="col-md-12 col-lg-12 content-ppal" style="border: 0px solid #007FBB;" class="">
+      <div class="secondary-content" flex-xs flex-gt-xs="600" layout="column">
+        <md-card style="margin-top: 10px; width:700px !important;">
+          <md-content class="md-padding" flex-gt-sm="600">
+            <div ng-show="showOverlay" class="overlay">
+              <div class="overlay-content">
+                <div class="spinner"></div>
+              </div>
+            </div>
+            <form name="Form" novalidate="">
+              <md-toolbar class="md_toolbar">
+                <div layout-gt-sm="row">
+                  <div class="md-toolbar-tools" flex-gt-sm="100%">
+                    <h2><span>Discapacidad General</span></h2>
+                  </div>
+                </div>
+              </md-toolbar>
+              <div layout-gt-sm="row" style="margin-top: 20px">
+                <md-input-container class="md-block" flex-gt-sm>
+                  <label>Discapacidad Global</label>
+                  <md-select ng-model="modelo.tabla" name="tabla" placeholder="Seleccione Discapacidad Global"
+                    ng-change="selectTable(modelo.tabla)" ng-required="false" ng-model-options="{trackBy: '$value.id'}">
+                    <md-option ng-selected="true" value="">Seleccione</md-option>
+                    <md-option ng-value="dato" ng-repeat="dato in arrayTabla">{{ dato.valor }}</md-option>
+                  </md-select>
+                  <div ng-messages="Form.$submitted || Form.tabla.$touched">
+                    <div ng-show="Form.tabla.$error.required" ng-message="required">Campo Obligatorio!</div>
+                  </div>
+                </md-input-container>
+              </div>
+              <div layout-gt-sm="row">
+                <md-input-container class="md-block" flex-gt-sm>
+                  <label>Descripción</label>
+                  <input ng-model="modelo.descripcion" name="Valor" placeholder="Descripción" ng-required="true"
+                    type="text" ng-maxlength="100" md-maxlength="100">
+                  <div ng-messages="Form.$submitted || Form.Valor.$touched">
+                    <div ng-show="Form.Valor.$error.required" ng-message="required">Campo Obligatorio!</div>
+                    <div ng-show="FormRepresentante.Valor.$error.maxlength" ng-message="md-maxlength">Superó el maximo
+                      de caracteres permitidos</div>
+                  </div>
+                </md-input-container>
+              </div>
+              <div layout-gt-sm="row" layout-align="center center">
+                <md-input-container class="md-icon-float md-icon-right flex-gt-sm">
+                </md-input-container>
+                <div layout-align="center end">
+
+                  <md-button class="md-icon-button test-tooltip" aria-label="More" ng-disabled="!activarBotonEditar"
+                    ng-click="editarItem()">
+                    <md-tooltip md-direction="left">Editar Registro</md-tooltip>
+                    <md-icon class="material-icons" style="cursor: pointer;">create_black</md-icon>
+                  </md-button>
+                  <md-button class="md-icon-button test-tooltip" aria-label="More" ng-disabled="!activarBotonEditar"
+                    ng-click="removeItem()">
+                    <md-tooltip md-direction="left">Eliminar Registro</md-tooltip>
+                    <md-icon class="material-icons" style="cursor: pointer;">delete_sweep_black_</md-icon>
+                  </md-button>
+
+                </div>
+              </div>
+              <div ui-grid="grid" ui-grid-pagination ui-grid-selection class="myGrid"></div>
+              <div layout-gt-sm="row">
+                <md-input-container class="md-block" flex-gt-sm>
+                </md-input-container>
+                <md-input-container layout="column" layout-align="center end">
+                  <md-button class="md-raised" ng-disabled="Form.$invalid" name="Save" ng-click="onSubmit()"><md-icon
+                      md-font-set="material-icons">save</md-icon> Guardar y Continuar </md-button>
+                </md-input-container>
+              </div>
+
+      </div>
+      </form>
+      </md-content>
+      </md-card>
+    </div>
+  </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+ <html lang="en" ng-app="webextendmodule" class="no-js"> <!--<![endif]-->
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Conapdis</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/app.css" rel="stylesheet" type="text/css"/>
+    <link rel="stylesheet" type="text/css" href="bower_components/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="bower_components/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="vendor/rdash-ui/dist/css/rdash.css">
+    <link rel="stylesheet" type="text/css" href="bower_components/angular-material/angular-material.min.css">
+    <link href="bower_components/material-design-icons/iconfont/material-icons.css" media="screen" rel="stylesheet" />
+    <script src="bower_components/jquery/dist/jquery.min.js" type="text/javascript"></script>
+    <link rel="styleSheet" href="bower_components/angular-ui-grid/ui-grid.min.css"/>
+    <link rel="stylesheet" href="bower_components/selectize/dist/css/selectize.default.css ">
+
+
+</head>
+<body ng-controller="ExtendCtrl" style="">
+  <div id="page-wrapper" ng-class="{'open': toggle}" ng-cloak>
+
+    <!-- Sidebar -->
+    <div  id="sidebar-wrapper">
+      <ul  class="sidebar">
+        <li class="sidebar-main">
+            <a  ng-click="toggleSidebar()">
+                <div class="row">
+                    <div class="col-sm-10" style="margin-top: 20px">                    
+                        <img src="img/LOGOconapdismedio.png" height="60px">&nbsp;En linea
+                    </div>
+                    <div class="col-sm-2" style="margin-top: 20px">
+                         <span class="menu-icon glyphicon glyphicon-transfer"></span>
+                    </div>     
+                </div>
+                 
+          </a>
+        </li>
+
+        <li class="sidebar-title" ng-show="mostrarMenu"><span>Menu de Solicitudes
+</span></li>
+
+        <li class="sidebar-list">
+            <a style="cursor:pointer;" href="#!empresa/registrar/sa"   ><md-icon style="margin-left: -42px;" class="material-icons md-light">crop_portrait</md-icon>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Reenviar Certificado</a>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <div style='' class="col-xs-3">
+            <a href="http://twitter.com/CONAPDIS" target="_blank"><img src="img/twitter32x32.png" alt="Twitter Of
+              icial" class="img-redes-sociales" style="margin: 4px 2px 2px; float: right;" title="Twitter Oficial"></a>        
+        </div>
+        <div class="col-xs-2">
+            <a href="http://www.facebook.com/Conapdis" target="_blank"><img src="img/face32x32.png" alt="Facebook Oficial" class="img-redes-sociales" style="margin: 4px 2px 2px; float: right;" title="Facebook Oficial"></a>        
+        </div>
+        <div class="col-xs-2">
+            <a href="https://instagram.com/conapdis" target="_blank"><img src="img/instagram32x32.png" alt="Instagram Oficial" class="img-redes-sociales" style="margin: 4px 2px 2px; float: right;" title="Instagram Oficial"></a>        
+        </div>
+        <div class="col-xs-2"
+          <a href="https://www.youtube.com/user/ConapdisTV" target="_blank"><img src="img/youtube32x32.png" alt="Canal YouTube" class="img-redes-sociales" style="margin: 4px 2px 2px; float: right;" title="Canal YouTube"></a>
+        </div>
+        <div class="col-xs-2">
+            <a href="http://www.conapdis.gob.ve/intranet/" target="_blank"><img src="img/intranet32x32.png" alt="INTRANET" class="img-redes-sociales" style="margin: 4px 2px 2px; float: right;" title="INTRANET"></a>
+        </div>  
+      
+      </div>      
+    </div>
+    <!-- End Sidebar -->
+    <div id="" >
+      <div class="page-content"  >
+
+        <!-- Header Bar -->
+        <div  class="row header" style="background-image:url('img/CINTILLO_ZAMORA_PLANO-CONAPDIS.png');
+                                background-size: contain; background-repeat: no-repeat;">
+          
+        </div>
+        <!-- End Header Bar -->
+
+        <!-- Main Content -->
+        
+
+      </div><!-- End Page Content -->
+      <div ng-view></div>
+    </div><!-- End Content Wrapper -->
+  </div><!-- End Page Wrapper -->     
+
+
+    <script type="text/javascript" src="bower_components/angular/angular.min.js"></script>
+    <script type="text/javascript" src="bower_components/angular-bootstrap/ui-bootstrap-tpls.min.js"></script>
+    <script type="text/javascript" src="bower_components/angular-cookies/angular-cookies.min.js"></script>
+    <script type="text/javascript" src="bower_components/angular-ui-router/release/angular-ui-router.min.js"></script>
+    <script type="text/javascript" src="bower_components/satellizer/dist/satellizer.js"></script> 
+    <script type="text/javascript" src="bower_components/angular-ui-grid/ui-grid.min.js"></script>
+    <script type="text/javascript" src="bower_components/angular-aria/angular-aria.js"></script>
+    <script type="text/javascript" src="bower_components/angular-animate/angular-animate.js"></script>
+    <script type="text/javascript" src="bower_components/angular-jquery/dist/angular-jquery.min.js" ></script>
+    <script type="text/javascript" src="bower_components/angular-material/angular-material.js"></script>
+    <script type="text/javascript" src="bower_components/angular-route/angular-route.min.js"></script>
+    <script type="text/javascript" src="bower_components/angular-aria/angular-aria.min.js"></script>
+    <script type="text/javascript" src="bower_components/angular-animate/angular-animate.min.js"></script>
+    <!--script type="text/javascript" src="bower_components/ng-camera/dist/ng-camera.js"></script>
+    <!--script type="text/javascript" src="bower_components/webcamjs/webcam.js"></script-->
+    <script type="text/javascript" src="bower_components/webcam/app/scripts/webcam.js"></script>
+    <script src="bower_components/ng-file-upload/ng-file-upload.min.js"></script>
+    <script src="bower_components/ng-file-upload-shim/ng-file-upload-shim.min.js"></script>
+
+    <script src='bower_components/pdfmake/build/pdfmake.min.js'></script>
+    <script src='bower_components/pdfmake/build/vfs_fonts.js'></script>
+    <script src="bower_components/angular-base64/angular-base64.js"></script>
+
+    <script src="bower_components/moment/moment.js"></script>
+    <script type="text/javascript" src="bower_components/angular-moment/angular-moment.js"></script>
+    <script type="text/javascript" src="bower_components/angular-aria/angular-aria.min.js"></script>
+    <script type="text/javascript" src="bower_components/angular-animate/angular-animate.min.js"></script>
+
+    <script src="bower_components/angular-translate/angular-translate.min.js"></script>
+    <script src="bower_components/angular-sanitize/angular-sanitize.min.js" type="text/javascript"></script>
+
+    <script src="bower_components/angular-ui-select/dist/select.min.js" type="text/javascript"></script>
+
+    <script src="view1/view1.js" type="text/javascript"></script>
+
+    <script src='bower_components/ngMask/dist/ngMask.min.js'></script>
+
+    <script src="bower_components/chart.js/dist/Chart.min.js"></script>
+    <script src="bower_components/angular-chart.js/dist/angular-chart.min.js"></script>
+
+    <script type="text/javascript" src="bower_components/selectize/dist/js/standalone/selectize.min.js"></script>
+    <script type="text/javascript" src="bower_components/angular-selectize2/dist/angular-selectize.js"></script>
+
+
+    <!--script src="app.js"></script-->
+    <script src="master/extendmodule.js" type="text/javascript"></script>
+    <script src="master/extend-ctrl.js" type="text/javascript"></script>
+    <script src="master/extend-config.js" type="text/javascript"></script>
+   
+    <script src="certificar/reenviar.js" type="text/javascript"></script>
+    <script src="certificar/reenviar-crtl.js" type="text/javascript"></script>
+  
+    <script src="routes/extend-routes.js" type="text/javascript"></script>
+    <script src="lib/mensaje-extendservice.js" type="text/javascript"></script>
+    <script src="lib/broadcastservice-extend.js" type="text/javascript"></script>
+  
+
+    <!--script src="certificar/certificarservice.js" type="text/javascript"></script-->
+
+
+    <script src="js/ng-currency-mask-master/dist/ng-currency-mask.js" type="text/javascript"></script>
+
+
+
+   
+
+</body>
+</html>

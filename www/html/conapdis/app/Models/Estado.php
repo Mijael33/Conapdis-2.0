@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use \DateTimeInterface;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Estado extends Model
+{
+    use HasFactory;
+    use SoftDeletes;
+
+    public $table = 'estados';
+
+    protected $dates = [
+        'created_at',
+        'updated_at',
+        'deleted_at',
+    ];
+
+    protected $fillable = [
+        'nombre',
+        'pais_id',
+        'created_by',
+        'created_at',
+        'updated_by',
+        'updated_at',
+
+    ];
+
+}

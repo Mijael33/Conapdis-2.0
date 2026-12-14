@@ -1,0 +1,109 @@
+#calendar {
+    width: 100%;
+    max-width: 1200px;
+    min-width: 340px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 24px rgba(60,72,88,.13);
+    padding: 2.5rem 2rem;
+    transition: box-shadow 0.2s;
+}
+.section-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #2a4365;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.section-title i {
+    color: #3182ce;
+    font-size: 2.5rem;
+}
+.section-subtitle {
+    font-size: 1.1rem;
+    color: #4a5568;
+    margin-bottom: 2.2rem;
+    font-weight: 400;
+}
+.modal-content {
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 24px rgba(60,72,88,.13);
+}
+.modal-header {
+    border-top-left-radius: 1.25rem;
+    border-top-right-radius: 1.25rem;
+    background: linear-gradient(90deg, #3182ce 0%, #63b3ed 100%);
+    color: #fff;
+    border-bottom: none;
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+}
+.modal-title {
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: -0.5px;
+}
+.modal-footer {
+    border-bottom-left-radius: 1.25rem;
+    border-bottom-right-radius: 1.25rem;
+    border-top: none;
+}
+.fc-event-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+.fc-event-main {
+   /*  background: linear-gradient(90deg, #3182ce 0%, #63b3ed 100%) !important;
+    color: #fff !important; */
+    border-radius: 0.5rem !important;
+    border: none !important;
+    padding: 2px 8px !important;
+    box-shadow: 0 2px 8px rgba(60,72,88,.10);
+    cursor: pointer;
+}
+.fc-daygrid-event-dot {
+    border-color: #3182ce !important;
+}
+/* Cursor pointer para los días seleccionables */
+.fc-daygrid-day.fc-day-today,
+.fc-daygrid-day.fc-day,
+.fc-daygrid-day.fc-day-past,
+.fc-daygrid-day.fc-day-future {
+    cursor: pointer;
+}
+@media (max-width: 900px) {
+    #calendar { padding: 1rem; max-width: 98vw; }
+}
+@media (max-width: 600px) {
+    #calendar { padding: 0.5rem; min-width: 0; }
+    .modal-dialog { max-width: 98vw; margin: 0.5rem auto; }
+    .section-title { font-size: 1.3rem; }
+}
+
+/* Leyenda: mantener scroll y ajustarse a la altura disponible */
+.legend-especialistas {
+    width: 100%;
+}
+.legend-especialistas > div {
+    word-break: break-word;
+}
+@media (min-width: 768px) {
+    .legend-especialistas {
+        max-height: calc(100vh - 240px); /* dejar espacio para header y paddings */
+        overflow: auto;
+    }
+}
+@media (max-width: 767px) {
+    .legend-especialistas {
+        max-height: none;
+        overflow: visible;
+        padding: 12px;
+    }
+}
+
+/* Ajustes para botones/iconos dentro de leyenda si fuese necesario */
+.legend-especialistas .legend-color { flex: 0 0 auto; }

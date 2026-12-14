@@ -1,0 +1,204 @@
+/* app css stylesheet */
+
+.menu {
+  list-style: none;
+  border-bottom: 0.1em solid black;
+  margin-bottom: 2em;
+  padding: 0 0 0.5em;
+}
+
+.menu:before {
+  content: "[";
+}
+
+.menu:after {
+  content: "]";
+}
+
+.menu > li {
+  display: inline;
+}
+
+.menu > li + li:before {
+  content: "|";
+  padding-right: 0.3em;
+}
+
+.cintillo{
+ /*background-image: url(../img/CINTILLO_ZAMORA_PLANO-CONAPDIS.png);*/
+ background-repeat: no-repeat;
+ background-size: contain;
+ /*background-position: 50% 50%;*/
+}
+
+.logo{
+ background-image: url(../img/LOGOconapdismedio.png);
+ background-repeat: no-repeat;
+ background-size: contain;
+ margin-left: 20px;
+ text-align: right;
+ background-position: 10% 50%;
+ background-size: 60% 90%;
+}
+
+@-webkit-keyframes autofill {
+        to {
+            color: black;
+            background: transparent;
+        }
+    }
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover, 
+    input:-webkit-autofill:focus, 
+    textarea:-webkit-autofill,
+    textarea:-webkit-autofill:hover,
+    textarea:-webkit-autofill:focus,
+    select:-webkit-autofill,
+    select:-webkit-autofill:hover,
+    select:-webkit-autofill:focus {
+        -webkit-animation-name: autofill;
+        -webkit-animation-fill-mode: both;
+    }
+    
+    .material-icons.md-light { color: rgba(255, 255, 255, 1); }
+    
+    .img-redes-sociales{
+        border-radius: 10px 10px 10px 10px;
+        -moz-border-radius: 10px 10px 10px 10px;
+        -webkit-border-radius: 10px 10px 10px 10px;
+        border: 0px solid #000000; 
+    }
+
+
+   .hint {
+    /*position: absolute;*/
+    left: 2px;
+    right: auto;
+    bottom: 7px;
+    /* Copy styles from ng-messages */
+    font-size: 12px;
+    line-height: 14px;
+    transition: all 0.3s cubic-bezier(0.55, 0, 0.55, 0.2);
+    /* Set our own color */
+    color: grey; 
+}
+
+
+body {
+    position: initial !important;
+    top: initial !important;
+    overflow: initial !important;
+}
+html {
+    overflow: initial !important;
+}
+
+/* Responsive Design Adjustments */
+
+/* Estilos base para el layout (inspirado en rdash) */
+#sidebar-wrapper {
+    position: fixed;
+    left: 250px;
+    width: 250px;
+    height: 100%;
+    margin-left: -250px;
+    transition: all 0.5s ease;
+    z-index: 1000;
+}
+
+#page-wrapper {
+    width: 100%;
+    padding-left: 250px; /* Asegura que el contenido no quede debajo del sidebar */
+    transition: all 0.5s ease;
+}
+
+#page-wrapper.open #sidebar-wrapper {
+    left: 250px;
+}
+
+#page-wrapper.open {
+    padding-left: 250px;
+}
+
+/* Estilos para el botón de menú móvil */
+.mobile-menu-toggle {
+    display: none;
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    font-size: 24px;
+    color: #333; /* Color oscuro para que sea visible en fondos claros */
+    z-index: 1001;
+}
+
+/* Nuevo menú desplegable para móviles */
+.mobile-nav {
+    display: none;
+    position: absolute;
+    top: 60px; /* Debajo de la cabecera */
+    left: 0;
+    right: 0;
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #ddd;
+    z-index: 1000;
+}
+
+.mobile-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mobile-nav li a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    border-bottom: 1px solid #ddd;
+}
+
+.mobile-nav li a:hover {
+    background-color: #eee;
+}
+
+/* --- Media Queries para Responsividad --- */
+
+/* Para tabletas y pantallas más pequeñas (menos de 992px) */
+@media (max-width: 991px) {
+    #sidebar-wrapper {
+        display: none; /* Oculta completamente el sidebar */
+    }
+
+    #page-wrapper {
+        padding-left: 0;
+    }
+    
+    .mobile-menu-toggle {
+        display: block; /* Visible en pantallas pequeñas */
+    }
+
+    .mobile-nav.open {
+        display: block; /* Muestra el menú desplegable */
+    }
+}
+
+/* Para móviles (menos de 768px) */
+@media (max-width: 767px) {
+    #page-wrapper {
+        padding-left: 0;
+    }
+
+    #sidebar-wrapper {
+        left: -250px;
+    }
+
+    /* En móviles, el contenido no se mueve, el sidebar se superpone */
+    #page-wrapper.open {
+        padding-left: 0;
+    }
+    
+    .cintillo {
+        background-size: cover; /* Ajusta el cintillo para que se vea mejor en móviles */
+    }
+}

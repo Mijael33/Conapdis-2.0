@@ -1,0 +1,9 @@
+www/html/prueba/bd_20_09.zip
+www/frontend/nohup.out
+*.zip
+*.tar.gz
+*.7z
+*.log
+www/frontend/nohup.out
+www/html/conapdis/storage/logs/laravel.log
+www/html/prueba/bd_20_09.zip

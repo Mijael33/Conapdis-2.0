@@ -1,0 +1,193 @@
+<style>
+    /* Modern, accessible and responsive styles for aplicaciones view */
+    :root {
+        --surface: #ffffff;
+        --text: #0b253a;
+        --muted: #64748b;
+        --primary: #0ea5e9;
+        --success: #16a34a;
+        --ring: rgba(2, 6, 23, .08);
+        --border: rgba(15, 23, 42, 0.08);
+        --shadow: 0 8px 28px rgba(2, 6, 23, 0.08);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 16px;
+        width: 100%;
+    }
+
+    .hero {
+        position: relative;
+        border-radius: 16px;
+        padding: 28px 24px;
+        color: var(--text);
+        background: linear-gradient(135deg, #e8f3ff 0%, #eefbf1 100%);
+        overflow: hidden;
+        border: 1px solid var(--border);
+    }
+
+    .hero h1 {
+        font-weight: 800;
+        line-height: 1.1;
+        margin: 0 0 8px;
+        font-size: 28px;
+    }
+
+    .hero p {
+        margin: 0;
+        color: #345;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        background: var(--primary);
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        letter-spacing: .3px;
+        margin-bottom: 10px;
+    }
+
+    .hero-illustration {
+        max-width: 480px;
+        width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(2, 6, 23, .15);
+        border: 1px solid rgba(2, 6, 23, .1);
+    }
+
+    .card-title {
+        font-weight: 700;
+        color: #102a43;
+    }
+
+    .lead {
+        font-size: 16px;
+        color: #334e68;
+    }
+
+    ol.custom-counter {
+        counter-reset: item;
+        padding-left: 0;
+    }
+
+    ol.custom-counter li {
+        list-style: none;
+        counter-increment: item;
+        margin: 10px 0;
+        padding-left: 42px;
+        position: relative;
+    }
+
+    ol.custom-counter li::before {
+        content: counter(item) ".";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--success);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+    }
+
+    .muted {
+        color: var(--muted);
+    }
+
+    .shadow-soft {
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+    }
+
+    /* Better spacing on small screens */
+    @media (max-width: 959px) {
+        .hero {
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 24px;
+        }
+    }
+</style>
+
+<!-- Use aplicacionesCtrl to initialize menu state for this route -->
+<div ng-cloak ng-controller="aplicacionesCtrl as vm" layout="column" role="main" aria-label="Aplicaciones Conapdis">
+    <div class="container" layout="column" layout-padding>
+        <!-- Hero -->
+        <section class="hero" layout="column" layout-gt-md="row" layout-align="start center" layout-gap="24"
+            aria-label="Introducción">
+            <div flex="100" flex-gt-md="60" style="z-index:1">
+                <div class="hero-badge" aria-label="Etiqueta informativa"><i class="fa fa-info-circle"
+                        aria-hidden="true"></i> Registro Único Nacional</div>
+                <h1>Inclusión, igualdad y desarrollo integral</h1>
+                <p class="lead">Artículo 56 — Organización del registro único nacional por estado, municipio y parroquia
+                    para la planificación, ejecución y control de políticas públicas.</p>
+            </div>
+            <div flex="100" flex-gt-md="40" layout="row" layout-align="end center">
+                <img class="hero-illustration" alt="Conapdis - Inclusión, igualdad y desarrollo integral"
+                    src="img/registro-unico-conapdis.png" loading="lazy">
+            </div>
+        </section>
+
+        <!-- Content: single centered card -->
+        <div layout="row" layout-align="center start" style="margin-top:20px">
+            <md-card flex="100" flex-gt-md="70" class="shadow-soft" aria-labelledby="titulo-registro">
+                <md-card-title>
+                    <md-card-title-text>
+                        <span id="titulo-registro" class="md-headline card-title">Registro Único Nacional</span>
+                        <span class="muted" aria-label="Fundamento legal">Artículo 56</span>
+                    </md-card-title-text>
+                </md-card-title>
+                <md-card-content>
+                    <p class="lead">
+                        A los efectos de organizar la información sobre las personas con discapacidad con relación a su
+                        ubicación, condiciones y características, el Consejo Nacional para las Personas con Discapacidad
+                        debe disponer un registro único nacional, organizado por estado, municipio y parroquia, con el
+                        fin
+                        de implementar la planificación, ejecución, seguimiento y control de las políticas públicas que
+                        les
+                        son inherentes.
+                    </p>
+                    <p class="lead">
+                        Ante este registro, deberán estar debidamente inscritos los distintos organismos e instituciones
+                        del
+                        Estado y las empresas públicas y privadas, quienes tienen la obligación de reportar al Consejo
+                        Nacional para las Personas con Discapacidad, con el objeto de suministrar información de calidad
+                        para el conocimiento práctico y real del sector discapacidad, debiéndose conformar los
+                        siguientes
+                        registros:
+                    </p>
+                    <ol class="custom-counter">
+                        <li>Estadal, municipal y parroquial de personas con discapacidad.</li>
+                        <li>Nacimientos de niñas y niños con discapacidad.</li>
+                        <li>Organizaciones sociales constituidas por personas con discapacidad y sus familiares.</li>
+                        <li>Trabajadores con discapacidad.</li>
+                        <li>Entidades de trabajo públicas, privadas y mixtas.</li>
+                        <li>Herramientas y dispositivos técnicos.</li>
+                        <li>Talleres de reparación de herramientas y dispositivos técnicos.</li>
+                        <li>Fabricantes, distribuidores y proveedores de órtesis y prótesis o productos similares.</li>
+                        <li>Laboratorios de órtesis y prótesis.</li>
+                        <li>Usuarias y usuarios e intérpretes de la Lengua de Señas Venezolana.</li>
+                    </ol>
+                    <p class="muted" style="margin-top:12px">
+                        Los establecimientos de salud, públicos y privados, están obligados a reportar al Sistema
+                        Nacional
+                        de Información en Salud el nacimiento de toda niña o niño con algún tipo de discapacidad.
+                    </p>
+                </md-card-content>
+            </md-card>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,111 @@
+    #chartdiv {
+        width: 100%;
+        height: 500px;
+    }
+
+    /* Estilos personalizados para las imágenes */
+    .card-img-responsive {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Estilos para el texto encima de las imágenes */
+    .card-text-overlay {
+        position: absolute;
+        top: 11%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        width: 100%;
+    }
+
+    .card-text-overlay span {
+        font-size: 3.5rem;
+        font-weight: bold;
+        color: #e0a627;
+        display: block;
+        line-height: 1.2;
+    }
+
+    .card-title {
+        font-size: 1.5rem !important;
+    }
+
+    @media (max-width: 768px) {
+        .card-img-responsive {
+            height: 80px;
+            /* Ajusta el tamaño de las imágenes en pantallas pequeñas */
+        }
+
+        .card-text-overlay span {
+            font-size: 2rem;
+            /* Reduce el tamaño de la fuente en pantallas pequeñas */
+        }
+
+        #grafica {
+            width: 100%;
+            height: 500px;
+
+        }
+    }
+
+
+    #grafica {
+        width: 80%;
+        height: 500px;
+        margin: 0 auto;
+    }
+
+    #container {
+        height: 500px;
+        width: 100%;
+        /* El div ocupará el 100% del ancho disponible */
+    }
+
+    .loading {
+        margin-top: 10em;
+        text-align: center;
+        color: gray;
+    }
+
+    .estado {
+        fill: #1c3969;
+        stroke: #fff;
+        stroke-width: 0.5;
+        transition: fill 0.3s;
+    }
+
+    .estado:hover {
+        fill: #800000;
+    }
+
+    .bg-vino {
+        background-color: #800020;
+        /* Color vinotinto */
+    }
+
+    .text-total {
+        color: black;
+        font-weight: bold;
+        font-size: 1.3rem;
+        text-align: center;
+    }
+
+    .text-vino {
+        color: #800020;
+        /* Color vinotinto */
+    }
+
+    .resumen_pcd {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .register_bussines {
+        display: flex;
+        justify-content: end;
+        align-items: center;
+        margin-bottom: 15px;
+    }

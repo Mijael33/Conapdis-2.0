@@ -1,0 +1,42 @@
+<div ng-controller="roleEditCtrl">
+     <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="forma-aplicaciones-div-menu" >
+        <div class="forma-aplicaciones-div-menu-modulos panel panel-primary">
+            <div ng-cloak>
+                <md-content class="md-padding" layout-xs="column" layout="row">
+                    <md-card flex="flex" flex-gt-sm="100" flex-gt-md="99" style="">
+                        <md-toolbar>
+                            <div class="md-toolbar-tools">
+                              <h2><span>Roles - Editar</span></h2>
+                            </div>
+                        </md-toolbar>
+                        <md-card-content>
+                            <form name="Form" novalidate="">
+                                        <md-content class="md-padding">
+                                            <div layout-gt-sm="row">                    
+                                                <md-input-container class="md-block" flex-gt-sm>
+                                                    <!--label>Nombre</label-->
+                                                    <input ng-model="modelo.rol_nombre" name="rol_nombre" placeholder="Nombre del Rol" ng-required="true">
+                                                    <div ng-messages="Form.rol_nombre.$error" ng-if="Form.$submitted || Form.Nombres.$touched">       
+                                                        <div ng-show="Form.rol_nombre.$error.required" ng-message="required">Campo Obligatorio!</div>
+                                                    </div>
+                                                </md-input-container>
+                                            </div>            
+                                        </md-content>
+              
+                        
+                                <div layout-gt-sm="row">
+                                    <md-input-container class="md-block" flex-gt-sm>
+                                    </md-input-container>
+                                    <md-input-container layout="column" layout-align="center end" >
+                                        <md-button class="md-raised" ng-disabled="Form.$invalid || activarBotonGuardar" ng-click="onSubmit()"><md-icon md-font-set="material-icons">save</md-icon> Guardar</md-button>
+                                    </md-input-container>
+                                </div>
+                          </form>
+                        </md-card-content>
+                    </md-card>
+                </md-content>
+            </div>    
+        </div>    
+     </div>
+    
+</div>

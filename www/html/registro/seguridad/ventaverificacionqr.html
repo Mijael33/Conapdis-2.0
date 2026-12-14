@@ -1,0 +1,32 @@
+<div ng-controller="ventanaVerificaCtrl" style="text-align:-webkit-center;">
+    <md-content  layout="row" layout-align="space-around" layout-padding="layout-padding" ng-cloak="ng-cloak" class="login-form">
+      <md-card ng-if="TieneCertificados">
+        <md-card-header>
+          <md-card-header-text>
+            <span class="md-title">{{nombres}}&nbsp;{{apellidos}}</span>
+            <span class="md-subhead"></span>
+          </md-card-header-text>
+        </md-card-header>
+        <img ng-src="{{modelo.urlFoto}}" style="width: 50%;height: 25%" class="md-card-image" alt="Foto">
+        <md-card-title>
+          <md-card-title-text>
+            <span class="md-subhead">Fecha Emisión:&nbsp;{{modelo.fechaEmision}}</span>
+            <span class="md-subhead">Fecha Vencimiento:&nbsp;{{modelo.fechaVencimiento}}</span>  
+            <span class="md-subhead">Tipo de Sangre:&nbsp;{{TipoSangre}}</span>
+            <span class="md-subhead">Sexo:&nbsp;{{sexo}}</span>
+            <span class="md-subhead">{{modelo.documento}}&nbsp;{{cedula}}</span>
+
+          </md-card-title-text>
+        </md-card-title>
+        </md-card-content>
+      </md-card>
+      <md-card ng-if="!TieneCertificados">
+        <md-card-header>
+          <md-card-header-text>
+            <span class="md-title">Este Carnet no posee una certificación</span>
+            <span class="md-subhead"></span>
+          </md-card-header-text>
+        </md-card-header>
+         </md-card-content>
+      </md-card>
+</div>

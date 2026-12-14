@@ -1,0 +1,162 @@
+/* Estilos para el resaltado de sintaxis SQL */
+
+/* Contenedor del editor SQL */
+.sql-editor-container {
+    position: relative;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+}
+
+/* Textarea del SQL */
+#custom_sql {
+    background: transparent !important;
+    border: none !important;
+    font-family: 'Courier New', 'Consolas', 'Monaco', monospace !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    color: #000 !important;
+    resize: vertical;
+    position: relative;
+    z-index: 2;
+    caret-color: #333 !important;
+}
+
+/* Div de resaltado */
+#sql-highlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: transparent;
+    font-family: 'Courier New', 'Consolas', 'Monaco', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 0.375rem 0.75rem;
+    overflow: hidden;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    color: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    box-sizing: border-box;
+}
+
+/* Hacer que los spans dentro del highlight sean visibles */
+#sql-highlight span {
+    color: inherit !important;
+}
+
+/* Colores para diferentes elementos SQL */
+
+/* Palabras clave SQL */
+.sql-keyword {
+    color: #1e40af !important;
+    font-weight: 700 !important;
+}
+
+/* Funciones SQL */
+.sql-function {
+    color: #ea580c !important;
+    font-weight: 700 !important;
+}
+
+/* Tipos de datos */
+.sql-datatype {
+    color: #7c2d12 !important;
+    font-style: italic !important;
+    font-weight: 600 !important;
+}
+
+/* Operadores */
+.sql-operator {
+    color: #dc2626 !important;
+    font-weight: 700 !important;
+}
+
+/* Parámetros (palabras que empiezan con :) */
+.sql-parameter {
+    color: #166534 !important;
+    font-weight: 700 !important;
+    background-color: #dcfce7 !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+    border: 1px solid #bbf7d0 !important;
+}
+
+/* Strings (texto entre comillas) */
+.sql-string {
+    color: #b91c1c !important;
+    font-style: italic !important;
+    font-weight: 600 !important;
+}
+
+/* Números */
+.sql-number {
+    color: #166534 !important;
+    font-weight: 700 !important;
+}
+
+/* Comentarios */
+.sql-comment {
+    color: #6b7280 !important;
+    font-style: italic !important;
+    background-color: #f3f4f6 !important;
+    padding: 2px 4px !important;
+    border-radius: 3px !important;
+}
+
+/* Efectos hover para mejor UX */
+.sql-editor-container:hover {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Estilos para modo oscuro (opcional) */
+.sql-editor-container.dark-mode #custom_sql {
+    background: #2d3748 !important;
+    color: #e2e8f0 !important;
+    border-color: #4a5568 !important;
+}
+
+.sql-editor-container.dark-mode #sql-highlight {
+    background: transparent;
+}
+
+.sql-editor-container.dark-mode .sql-keyword {
+    color: #63b3ed !important;
+}
+
+.sql-editor-container.dark-mode .sql-function {
+    color: #f6ad55 !important;
+}
+
+.sql-editor-container.dark-mode .sql-datatype {
+    color: #b794f4 !important;
+}
+
+.sql-editor-container.dark-mode .sql-operator {
+    color: #fc8181 !important;
+}
+
+.sql-editor-container.dark-mode .sql-parameter {
+    color: #68d391 !important;
+    background-color: #2f855a !important;
+}
+
+.sql-editor-container.dark-mode .sql-string {
+    color: #feb2b2 !important;
+}
+
+.sql-editor-container.dark-mode .sql-number {
+    color: #9ae6b4 !important;
+}
+
+.sql-editor-container.dark-mode .sql-comment {
+    color: #a0aec0 !important;
+    background-color: #4a5568 !important;
+} 

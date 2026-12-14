@@ -1,0 +1,35 @@
+<div ng-controller="perfilCtrl">
+    <md-content  layout="row" layout-align="space-around" layout-padding="layout-padding" ng-cloak="ng-cloak" class="login-form">
+      <md-card flex="flex" flex-gt-sm="100" flex-gt-md="100" style="margin-top: 100px">
+        <md-toolbar>
+          <div class="md-toolbar-tools">
+            <h2><span>Perfil de Usuario</span></h2>
+          </div>
+        </md-toolbar>
+        <md-card-content>
+          <div class="row">  
+           <md-card-title>
+              <md-card-title-text>
+                <span class="md-headline">Datos Generales</span>
+              </md-card-title-text>
+            </md-card-title>
+
+            <div class="col-sm-3" style="text-align: left;font-size: 16px;">Nombre:&nbsp; {{perfil.username.firstName}}</div>
+            <div class="col-sm-3" style="text-align: left;font-size: 16px;">Apellido:&nbsp;{{perfil.username.lastName}}</div>
+            <div class="col-sm-3" style="text-align: left;font-size: 16px;">Email:&nbsp;
+            {{perfil.username.email}}</div>
+            <div class="col-sm-3" style="text-align: left;font-size: 16px;">UserName:&nbsp;
+            {{perfil.username.username}}</div>
+          </div>  
+          <div class="row">  
+         <div class="col-sm-12" style="text-align: left;font-size: 16px;margin-top: 10px;">  
+            <span class="md-headline">Roles</span>
+              <ul ng-repeat="dato in perfil.username.roles" style="margin-top: 10px;">
+                <li>{{dato}}</li>        
+              </ul>
+      
+          </div>
+        </md-card-content>
+      </md-card>
+    </md-content>
+</div>

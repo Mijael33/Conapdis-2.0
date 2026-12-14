@@ -1,0 +1,154 @@
+<style type="text/css">
+    .md-dialog-is-showing {
+    max-height: none;
+ 
+}
+legend {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 20px;
+    font-size: 14px; 
+    color: rgb(255,64,129);  
+    
+}
+fieldset {
+    padding: .35em .625em .75em;
+    margin: 0 2px;
+    
+}
+
+</style>
+<div ng-controller="empresaReporteCtrl">
+     <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="" >
+        <div class="panel panel-primary">
+            <div ng-cloak >
+                <md-content class="md-padding" layout-xs="column" layout="row">
+               
+                    <md-card flex="flex" flex-gt-sm="100" flex-gt-md="99" style="">
+                        <md-toolbar>
+                            <div layout-gt-sm="row">          
+                                <div class="md-toolbar-tools" flex-gt-sm="50">
+                                     <h5><span>Reportes Generales</span></h2>
+                                         
+                                </div>
+                            </div>
+                        </md-toolbar>
+                        <md-card-content>
+                                
+                                <form name="Form" novalidate=""  >
+                                    
+                                    <!-- Selector de reportes dinámicos -->
+                                    <div layout-gt-sm="row">
+                                        <md-input-container class="md-block" flex-gt-sm>
+                                            <label>Reporte</label>
+                                            <md-select ng-model="reporteSeleccionado" ng-change="cargarDatosReporte()" placeholder="Seleccione un reporte">
+                                                <md-option ng-repeat="reporte in reportesFiltrados" ng-value="reporte">
+                                                    {{ reporte.name }}
+                                                </md-option>
+                                            </md-select>
+                                        </md-input-container>
+                                        <md-input-container class="md-block" flex-gt-sm>
+                                            <md-button class="md-raised md-accent" ng-click="exportar('excel')" ng-disabled="!reporteSeleccionado || !datos.length">
+                                                <i class="fa fa-file-excel-o"></i> Excel
+                                            </md-button>
+                                            <md-button class="md-raised md-warn" ng-click="exportar('pdf')" ng-disabled="!reporteSeleccionado || !datos.length">
+                                                <i class="fa fa-file-pdf-o"></i> PDF
+                                            </md-button>
+                                        </md-input-container>
+                                    </div>
+                                    <!-- <div layout-gt-sm="row">
+                                        <md-input-container class="md-block" flex-gt-sm>
+                                            <label>País</label>
+                                            <md-select ng-model="modelo.paisdireccion" name="paisDireccion" placeholder="País" ng-required="false" ng-change="cargarEstados(modelo.paisdireccion)" ng-model-options="{trackBy: '$value.id'}">
+                                                <md-option ng-value="dato" ng-repeat="dato in arrayPaisDireccion">{{ dato.valor }}</md-option>
+                                            </md-select>
+                                            <div ng-messages="Form.$submitted || Form.pais.$touched">
+                                                <div ng-show="Form.paisDireccion.$error.required"  ng-message="false">Campo Obligatorio!</div>    
+                                            </div>                    
+                                        </md-input-container>
+                                        <md-input-container class="md-block" flex-gt-sm>
+                                            <label>Estado</label>
+                                            <md-select ng-model="modelo.estadodireccion" name="estadoDireccion" placeholder="Estado" ng-required="false" ng-change="cargarMunicipios(modelo.estadodireccion)" ng-model-options="{trackBy: '$value.id'}">
+                                                <md-option ng-value="dato" ng-repeat="dato in arrayEstadosDireccion">{{ dato.valor }}</md-option>
+                                            </md-select>
+                                            <div ng-messages="Form.$submitted || Form.estado.$touched">
+                                                <div ng-show="Form.estadoDireccion.$error.required"  ng-message="false">Campo Obligatorio!</div>    
+                                            </div>    
+                                        </md-input-container>
+                                        <md-input-container class="md-block" flex-gt-sm>
+                                            <label>Municipio</label>
+                                            <md-select ng-model="modelo.municipiodireccion" name="municipioDireccion" placeholder="Municipio" ng-required="false" ng-change="cargarParroquias(modelo.municipiodireccion)"  ng-model-options="{trackBy: '$value.id'}">
+                                                <md-option ng-value="dato" ng-repeat="dato in arrayMunicipiosDireccion">{{ dato.valor }}</md-option>
+                                            </md-select>
+                                            <div ng-messages="Form.$submitted || Form.municipioDireccion.$touched">
+                                                <div ng-show="Form.municipioDireccion.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                            </div>    
+                                        </md-input-container>
+                                    </div>
+                                    <div layout-gt-sm="row">
+                                        <md-input-container >
+                                            <label>Fecha Desde</label>
+                                            <md-datepicker name="fechadesde" ng-model="modelo.fechadesde" required="true"></md-datepicker>
+                                            <div ng-messages="Form.$submitted || Form.fechadesde.$touched">
+                                                <div ng-show="Form.fechandesde.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                            </div>
+                                        </md-input-container>
+                                        <md-input-container >
+                                            <label>Fecha Hasta</label>
+                                            <md-datepicker name="fechahasta" ng-model="modelo.fechahasta" required="true"></md-datepicker>
+                                            <div ng-messages="Form.$submitted || Form.fechahasta.$touched">
+                                                <div ng-show="Form.fechanhasta.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                            </div>
+                                        </md-input-container>
+                                    </div> -->
+                                    <!-- Parámetros dinámicos para reportes SQL -->
+                                    <div ng-if="reporteSeleccionado && esSql && parametrosDefinidos.length">
+                                        <fieldset>
+                                            <legend>Parámetros</legend>
+                                            <div layout-gt-sm="row" ng-repeat="p in parametrosDefinidos">
+                                                <md-input-container class="md-block" flex-gt-sm>
+                                                    <label>{{ p.description || p.name }}</label>
+                                                    <input ng-if="p.type === 'text'" type="text" ng-model="valoresParametros[p.name]" ng-required="p.required">
+                                                    <input ng-if="p.type === 'number'" type="number" ng-model="valoresParametros[p.name]" ng-required="p.required">
+                                                    <md-datepicker ng-if="p.type === 'date'" ng-model="valoresParametros[p.name]" ng-required="p.required"></md-datepicker>
+                                                    <md-checkbox ng-if="p.type === 'boolean'" ng-model="valoresParametros[p.name]">{{ p.description || p.name }}</md-checkbox>
+                                                </md-input-container>
+                                            </div>
+                                            <md-button class="md-raised md-primary" ng-click="ejecutar()" ng-disabled="cargando">Ejecutar</md-button>
+                                        </fieldset>
+                                    </div>
+
+                                    <!-- Tabla de resultados -->
+                                    <div ng-if="cargando" layout="row" layout-align="center center" style="margin: 30px 0;">
+                                        <md-progress-circular md-mode="indeterminate"></md-progress-circular>
+                                        <span style="margin-left: 16px;">Cargando datos...</span>
+                                    </div>
+                                    <div ng-if="!cargando && datos.length">
+                                        <div style="overflow-x:auto;">
+                                            <table class="table table-bordered table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th ng-repeat="col in columnas">{{ col }}</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr ng-repeat="fila in datos">
+                                                        <td ng-repeat="col in columnas">{{ fila[col] }}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div ng-if="!cargando && reporteSeleccionado && !datos.length" class="alert alert-info" style="margin-top:20px;">
+                                        No hay datos para este reporte.
+                                    </div>
+                                </form>
+                        </md-card-content>
+                    </md-card>
+                </md-content>
+            </div>    
+        </div>    
+     </div>
+    
+</div>  

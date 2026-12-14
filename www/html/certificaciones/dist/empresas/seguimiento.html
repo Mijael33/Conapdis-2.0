@@ -1,0 +1,120 @@
+<style type="text/css">
+    .md-dialog-is-showing {
+    max-height: none;
+ 
+}
+legend {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 20px;
+    font-size: 14px; 
+    color: rgb(255,64,129);  
+    
+}
+fieldset {
+    padding: .35em .625em .75em;
+    margin: 0 2px;
+    
+}
+
+</style>
+<div ng-controller="seguimientoCreateCtrl">
+     <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="" >
+        <div class="panel panel-primary">
+            <div ng-cloak >
+                <md-content class="md-padding" layout-xs="column" layout="row">
+               
+                    <md-card flex="flex" flex-gt-sm="100" flex-gt-md="99" style="">
+                        <md-toolbar>
+                            <div layout-gt-sm="row">          
+                                <div class="md-toolbar-tools" flex-gt-sm="80">
+                                  <h2><span>Seguimiento y Control de Empresas</span></h2>
+                                </div>
+                                <div class="md-toolbar-tools" flex-gt-sm="50">
+                                
+                                    <h4>Empresa : {{modelo.nombreempresa}}</h4>                              
+                                </div>                       
+                            </div>
+                        </md-toolbar>
+                        
+                        <md-card-content>
+                            <md-tabs md-dynamic-height md-stretch-tabs ="auto"  md-selected="tabSelectedIndex" md-no-select-click="false">
+                                    <md-tab label="Vinculaciones" >
+                                            <md-content class="md-padding" layout-xs="column" layout="row">
+                                                        <md-card flex="100" flex-gt-sm="100" flex-gt-md="100" style="">
+                                                            <div layout-gt-sm="row" layout-align="center center">
+                                                                    <md-input-container class="md-icon-float md-icon-right flex-gt-sm">
+ 
+                                                                    </md-input-container>
+                                                                    <div layout-align="center end">
+                                                                    </div>
+                                                            </div>
+                                                            <md-card-content>
+                                                                <div layout-gt-sm="row" layout-align="center center">
+                                                                    <md-input-container class="md-icon-float md-icon-right flex-gt-sm">
+                                                                    </md-input-container>
+                                                                    <div layout-align="center end">
+
+                                                                        <md-input-container class="md-icon-float md-icon-right flex-gt-sm">
+                                                                        
+                                                                            <div style="margin-left: 20px" ng-messages="NoIngFechaEgreso">
+                                                                                <div ng-show="NoIngFechaEgreso">Debe ingresar fecha de egreso!</div>    
+                                                                            </div>
+    
+                                                                        </md-input-container>
+                                                       
+                                                                        <md-button class="md-icon-button test-tooltip" aria-label="More"    ng-click="showDesvincular()">
+                                                                            <md-tooltip md-direction="left">Desvincular Persona</md-tooltip>
+                                                                            <md-icon class="material-icons"  style="cursor: pointer;">person_outline</md-icon>
+                                                                        </md-button>
+                                                                    </div>
+                                                                </div>
+                                                                <div ui-grid="gridV" ui-grid-pagination ui-grid-selection  class="gridV"></div>
+                                                            </md-card-content>
+                                                                  
+                                                        </md-card>
+                                            </md-content>
+                                    </md-tab>
+                                    <md-tab label="Declaraciones" >
+                                             <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="forma-aplicaciones-div-menu" >
+                                                <div class="forma-aplicaciones-div-menu-modulos panel panel-primary">
+                 
+                                                    <md-content class="md-padding" layout-xs="column" layout="row">
+                                                        <md-card flex="100" flex-gt-sm="100" flex-gt-md="100" style="">
+                                                            <div layout-gt-sm="row" layout-align="center center">
+                                                                    <md-input-container class="md-icon-float md-icon-right flex-gt-sm">
+ 
+                                                                    </md-input-container>
+                                                                    <div layout-align="center end">
+                                                                    </div>
+                                                            </div>
+                                                            <md-card-content>
+                                                                <div layout-align="center end">
+                                                                    <md-button class="md-icon-button test-tooltip" aria-label="More" ng-disabled="activarBotonPrint" ng-click="verDeclaracionPdf()">
+                                                                        <md-tooltip md-direction="left">Ver PDF</md-tooltip>
+                                                                        <md-icon class="material-icons" style="cursor: pointer;">picture_as_pdf</md-icon>
+                                                                    </md-button>
+                                                                    <md-button class="md-icon-button test-tooltip" aria-label="More"  ng-disabled="!activarBotonEditar" ng-click="removeItem()">
+                                                                        <md-tooltip md-direction="left">Eliminar Registro</md-tooltip>
+                                                                        <md-icon class="material-icons"  style="cursor: pointer;">delete_sweep_black_</md-icon>
+                                                                    </md-button>
+                                
+                                                              </div>
+                                                                <div  ui-grid="grid" ui-grid-pagination ui-grid-selection  class="myGrid"></div>
+                                                            </md-card-content>
+                                                                  
+                                                        </md-card>
+                                                    </md-content>
+                                                </div>    
+                                             </div>
+                                    </md-tab>    
+                                </md-tabs>        
+                        </md-card-content>
+                    </md-card>
+                </md-content>
+            </div>    
+        </div>    
+     </div>
+    
+</div>  

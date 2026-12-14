@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <style type="text/css">
+        
+          .autocomplete-custom-template li {
+            border-bottom: 1px solid #ccc;
+            height: auto;
+            padding-top: 8px;
+            padding-bottom: 8px;
+            white-space: normal;
+          }
+          .autocomplete-custom-template li:last-child {
+            border-bottom-width: 0;
+          }
+          .autocomplete-custom-template .item-title,
+          .autocomplete-custom-template .item-metadata {
+            display: block;
+            line-height: 2;
+          }
+          .autocomplete-custom-template .item-title md-icon {
+            height: 18px;
+            width: 18px;
+          }
+
+          .thumb {
+              width: 24px;
+              height: 24px;
+              float: none;
+              position: relative;
+              top: 7px;
+          }
+
+          form .progress {
+              line-height: 15px;
+          }
+
+          .progress {
+              display: inline-block;
+              width: 100px;
+              border: 3px groove #CCC;
+          }
+
+          .progress div {
+              font-size: smaller;
+              background: orange;
+              width: 0;
+          }
+
+          .video{
+              display: inline-block !important;
+              vertical-align: baseline !important;
+              border-radius: 8px !important;
+              box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19) !important;
+
+          }
+          .error{
+                  color: rgb(221,44,0);
+
+          }
+
+    </style>
+</head>
+<body>
+<div ng-controller="certificarCtrl">
+     <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="" >
+        <div flex-xs flex-gt-xs="50" layout="column">
+                <md-card style="width:800px !important;">
+                        <md-card-header>
+                          <md-card-avatar>
+                            <i class="material-icons">account_circle</i>
+                          </md-card-avatar>
+                          <md-card-header-text style="margin-left:-24px !important;">
+                            <span class="md-title" >Certificados</span>
+                          </md-card-header-text>
+                        </md-card-header>
+                          <md-tabs md-dynamic-height md-stretch-tabs ="auto"  md-selected="tabIndex" md-no-select-click="false">                    
+                        <md-tab label="Información PCD" >
+                                          
+                              <md-card-title>
+                                  <md-card-title-text>
+                                  <!--span class="md-headline">In-card actions</span>
+                                  <span class="md-subhead">Description</span-->
+                                      <md-content class="md-padding">
+                                              <form name="searchForm" ng-submit="$event.preventDefault()">
+
+                                                          <md-autocomplete  md-floating-label="Persona con Discapacidad" 
+                                                                          flex="" 
+                                                                          md-item-text="item.Cedula" 
+                                                                          md-items="item in personas" 
+                                                                          md-search-text-change="querySearch(searchText)"
+                                                                          md-search-text="searchText" 
+                                                                          md-selected-item="selectedItem" 
+                                                                          md-input-name="autocompleteField" 
+                                                                          md-selected-item-change="selectedItemChange(item)"
+                                                                          required="false">
+                                                            <md-item-template>
+                                                              <span md-highlight-text="searchText">{{item.Cedula}} {{item.Nombres}} {{item.Apellidos}} </span>
+                                                            </md-item-template>
+                                                            <div ng-messages="searchForm.autocompleteField.$error" ng-if="searchForm.autocompleteField.$touched">
+                                                              <div ng-show="searchForm.autocompleteField.$error.required">Debe seleccionar una Persona con Discapacidad</div>
+                                                            </div>
+                                                            <div class="error"  ng-show="validaCertificadoExiste">
+                                                                <p ng-message="validaCertificadoExiste">Esta persona posee Certificado de Discapacidad!</p>
+                                                            </div>
+                                                            <div class="error"  ng-show="discapacidadesRegistradas">
+                                                                <p ng-message="validaDiscapacidadesRegistradas">Esta persona no posee Discapacidades Registradas!</p>
+                                                            </div>
+
+                                                          </md-autocomplete>
+                                                          <div layout-gt-sm="row" >
+                                                              <md-input-container class="md-block" flex-gt-sm>
+                                                                      <label>Nombre y Apellido</label>                                            
+                                                                      <input ng-value="selectedItem.Nombres + ' ' + selectedItem.Apellidos"  placeholder="Nombre y Apellido"  type="text" readonly="true">
+                                                              </md-input-container>
+                                                          </div>    
+                                                          <!--div layout-gt-sm="row" >
+                                                                  <md-input-container class="md-block" flex-gt-sm>
+                                                                      <md-checkbox  name="poseeTalento" ng-model="modelo.poseetalento">
+                                                                        <font class="hint">¿Posee talento artístico?</font>
+                                                                      </md-checkbox>
+                                                                  </md-input-container-->
+                                                                  <!--md-input-container class="md-block" flex-gt-sm>
+                                                                  <label>Medico</label>                                                    
+                                                                  <md-select ng-model="modelo.medico" name="selecteMedico" placeholder="Seleccione Medico" ng-required="true" >
+                                                                      <md-option ng-value="medico" ng-repeat="medico in arrayMedicos">{{ medico.valor }}</md-option>
+                                                                      </md-select>
+
+                                                                      <div ng-messages="searchForm.$submitted || searchForm.selecteMedico.$touched">
+                                                                              <div ng-show="searchForm.selecteMedico.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                                                      </div>                                                        
+                                                                  </md-input-container>
+                                                          </div-->
+                                                          <div layout-gt-sm="row" >
+
+                                                                  <!--md-input-container class="md-block" flex-gt-sm>
+                                                                        <label>Número de Historia médica</label>                                            
+                                                                        <input ng-model="modelo.historiamedica" name="historiaMedica" placeholder="Número de Historia Médica" ng-required="true" type="text" ng-maxlength="50">
+                                                                        <div ng-messages="searchForm.$submitted || searchForm.historiaMedica.$touched">
+                                                                            <div ng-show="searchForm.historiaMedica.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                                                        </div>
+                                                                  </md-input-container-->
+                                                                  <md-input-container ng-if="false" class="md-block" flex-gt-sm>
+                                                                        <label>Número de Folio</label>                                            
+                                                                        <input ng-model="modelo.folio" name="folio" placeholder="Número de Folio" ng-required="true" type="text" ng-maxlength="50">
+                                                                        <div ng-messages="searchForm.$submitted || searchForm.folio.$touched">
+                                                                            <div ng-show="searchForm.folio.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                                                        </div>
+                                                                  </md-input-container>
+                                                          </div>
+                                                          <div layout-gt-sm="row" >
+                                                                  <md-input-container class="md-block" flex-gt-sm>
+                                                                  <input value="{{modelo.jornada.valor}}" readonly="true" name="jornada" placeholder="Jornada" ng-required="false" type="text" ng-maxlength="50">                                                  
+                                                                  </md-input-container>
+
+                                                          </div>
+                                                          <div layout-gt-sm="row">
+                                                                  <md-input-container  class="md-block" flex-gt-sm flex="80" >
+                                                                      <label>Fecha de Emision</label>
+                                                                        <input value="{{fechaemision | date:'dd-MM-yyyy'}}"  readonly="true" name="fechaemision"  ng-required="false" type="text">                                                  
+                                                                  </md-input-container>
+                                                                  <md-input-container  class="md-block" flex-gt-sm flex="80" >
+                                                                      <label>Fecha de Vencimiento</label>
+                                                                        <input value="{{fechavencimiento | date:'dd-MM-yyyy'}}"   name="fechavencimiento"  ng-required="false" type="text">                                                  
+                                                                  </md-input-container>
+                                                          </div>
+                                                          <div layout-gt-sm="row" style="background-color:#2e3e63;color: white;display: flex;justify-content: center;align-items: center;" >
+                                                                <div> Discapacidades </div>      
+                                                          </div>  
+                                                             <div class="table-responsive">
+                                                                <table class="table">
+                                                                  <thead>
+                                                                    <tr>
+                                                                      <th>Global</th>
+                                                                      <th>General</th>
+                                                                      <th>Especifica</th>
+                                                                      <th>Grado</th>
+                                                                    </tr>
+                                                                  </thead>
+                                                                  <tbody ng-repeat="discapacidadItemTable in modelo.discapacidades">
+                                                                    <tr>
+                                                                      <td>{{ discapacidadItemTable.TipoDiscapacidad }}</td>
+                                                                      <td>{{ discapacidadItemTable.general }}</td>
+                                                                      <td>{{ discapacidadItemTable.especifica }}</td>
+                                                                      <td>{{ discapacidadItemTable.valorGradosDiscapacidades }}</td>                                                         
+                                                                      
+                                                                    </tr>
+                                                                  </tbody>
+                                                                </table>
+                                                              </div>
+                                                              <div layout-gt-sm="row">
+                                                                  <md-input-container class="md-block" flex-gt-sm>
+                                                                  </md-input-container>
+                                                                  <md-input-container layout="column" layout-align="center end" >
+                                                                  <md-button class="md-raised" ng-show="botonSuccesVisible" ng-disabled="searchForm.$invalid || validaCertificadoExiste || discapacidadesRegistradas || desBotonSiguiente" name="ActivarTabFoto" ng-click="onActivarTabFoto(this)"><md-icon md-font-set="material-icons">save</md-icon> Siguiente </md-button>
+                                                                  </md-input-container>
+                                                                <div layout-gt-sm="row">
+                                                                    <md-input-container class="md-block" flex-gt-sm>
+                                                                    </md-input-container>
+                                                                    <md-input-container layout="column" layout-align="center end" >
+                                                                    <md-button class="md-raised" name="NewCertificado" ng-click="NewCertificado()"><md-icon md-font-set="material-icons">crop_portrait</md-icon> Nuevo </md-button>
+                                                                    </md-input-container>
+                                                                </div>
+                                                                
+                                                              </div>
+
+                                                    </form>
+                                            </md-content>
+                                       </md-card-title-text>
+                                  </md-card-title>
+                        </md-tab>
+                                    <md-tab label="Fotos" ng-disabled="desActivarTabFoto" >
+                                        <md-content class="md-padding">
+
+                                          <div id="contenedorfoto" ng-if="mostrarCamara" style="display: flex;">
+                                              <webcam style="margin-left: 70px;height:240px;border-radius: 8px;
+                                                            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);" channel="channel" on-streaming="onSuccess()" on-error="onError(err)" on-stream="onStream(stream)"></webcam>
+                                              <canvas id="snapshot" width="300" height="50px" style="border-radius: 8px;
+                                                              box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);margin-left: 10px;"></canvas>             
+                                          </div>                           
+                                          <md-input-container layout="column" layout-align="center center" >
+                                              <md-button class="md-raised"  name="makeSnapshot" ng-click="makeSnapshot()" ng-if="mostrarCamara"><md-icon     md-font-set="material-icons">save</md-icon> Tomar Foto </md-button>
+                                          </md-input-container>
+                                            
+                                          <form ng-show="!mostrarCamara" name="form">
+                                               
+                                          <div  class="row"  style="display: inline-grid;">
+                                                                                
+                                                          <canvas id="snapshotCargar" width="400px" height="240px" style="border-radius: 8px;
+                                                                    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);margin-left: 150px;"></canvas crossorigin>            
+                                                                                  
+
+                                                      
+                                                        <!--button type="file" ngf-select="uploadFiles($file, $invalidFiles)"
+                                                                accept="image/*" ngf-max-height="1000" ngf-max-size="1MB">
+                                                            Select File</button-->
+
+                                                       <div style="position:relative;">
+                                                            <a class='btn btn-primary' href='javascript:;' style="margin-left: 260px;margin-top:20px;cursor: pointer">
+                                                                Seleccione Archivo...
+                                                                <input type="file" style='260px;cursor: pointer;position:absolute;z-index:2;top:26px;margin-left:10px;filter: alpha(opacity=0);-ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";opacity:0;background-color:transparent;color:black;' name="file_source" size="40" accept="image/*" ngf-max-height="1000" ngf-max-size="1MB" ngf-select="uploadFiles($file, $invalidFiles)">
+                                                            </a>
+                                                            &nbsp;
+                                                            <span class='label label-info' id="upload-file-info"></span>
+                                                      </div>                    
+                                                      <div ng-show="f.progress >= 0" style="margin-left: 150px;">Archivo:</div>
+                                                      <div style="display: inline-grid;margin-left: 150px;">{{f.name}} {{errFile.name}} {{errFile.$error}} {{errFile.$errorParam}}
+                                                          <span class="progress" style="margin-left: 140px;" ng-show="f.progress >= 0">
+                                                              <div style="width:{{f.progress}}%"  
+                                                                   ng-bind="f.progress + '%'"></div>
+                                                          </span>
+                                                      </div>     
+                                                      <img ngf-src="!file.$error && file"> 
+                                              </div>                           
+                                            </form>
+                              
+                                              <md-input-container  layout="column" layout-align="center center">
+                                                  <label layout="column" layout-align="center center">Desde donde desea cargar la foto?</label>  
+                                              </md-input-container>
+                                              <md-input-container  layout="column" layout-align="center center">
+                                                  <md-radio-group layout="row" ng-required="true" ng-model="sitio" name="sitio" ng-change="cargarDesdeArchivo();">
+                                                    <md-radio-button value="si">
+                                                      Camara Web
+                                                    </md-radio-button>
+                                                    <md-radio-button value="no">
+                                                      Desde Archivo
+                                                    </md-radio-button>
+                                                  </md-radio-group>
+                                              </md-input-container>
+                                                             <div layout-gt-sm="row">
+                                                                  <md-input-container class="md-block" flex-gt-sm>
+                                                                  </md-input-container>
+                                                                  <md-input-container layout="column" layout-align="center end" >
+                                                                  <md-button class="md-raised" ng-show="botonSuccesVisible" ng-disabled="searchForm.$invalid || validaCertificadoExiste || discapacidadesRegistradas || !imagenCargada" name="SaveCertificado" ng-click="onSubmit()"><md-icon md-font-set="material-icons">save</md-icon> Guardar </md-button>
+                                                                  </md-input-container>
+                                                              </div>
+                                                              <div layout-gt-sm="row">
+                                                                  <md-input-container class="md-block" flex-gt-sm>
+                                                                  </md-input-container>
+                                                                  <md-input-container layout="column" layout-align="center end" >
+                                                                  <md-button class="md-raised" ng-show="!botonSuccesVisible"  name="Pdf" ng-click="downloadPDF('pdf')"><md-icon md-font-set="material-icons">picture_as_pdf</md-icon> Descargar PDF </md-button>
+                                                                  </md-input-container>
+
+                                                                  <md-input-container>
+                                                                    <md-button class="md-raised" ng-show="!botonSuccesVisible"  name="Imprimir" ng-click="downloadPDF('print')"><md-icon md-font-set="material-icons">local_printshop</md-icon> Imprimir </md-button>
+                                                                  </md-input-container>
+                                                                  <md-input-container>
+                                                                    <md-button class="md-raised" ng-show="!botonSuccesVisible"  name="Preview" ng-click="downloadPDF('preview')"><md-icon md-font-set="material-icons">zoom_in</md-icon> Vista Previa </md-button>      
+                                                                  </md-input-container>
+                                                              </div>
+
+                                            </md-content> 
+                         </md-tab>
+                    <!--md-card-content>
+                        <p>
+                            The titles of Washed Out's breakthrough song and the first single from Paracosm share the
+                            two most important words in Ernest Greene's musical language: feel it. It's a simple request, as well...
+                        </p>
+                    </md-card-content-->
+              </md-card>
+        </div>
+    </div>
+ </div>   
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

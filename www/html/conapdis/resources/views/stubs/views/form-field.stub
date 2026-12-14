@@ -1,0 +1,10 @@
+
+<div class="col-md-12">
+    <div class="form-group row">
+        <label for="example-search-input" class="col-2 col-form-label text-lg-right">{{title}}</label>
+        <div class="col-10">
+            <input class="form-control @error('{{column}}') is-invalid @enderror" placeholder="{{title}}" name="{{column}}" id="{{column}}" type="text" value="{{ old('{{column}}',@${{modelNameLowerCase}}->{{column}}) }}" id="{{column}}" required>
+        </div>
+    </div>
+</div>
+

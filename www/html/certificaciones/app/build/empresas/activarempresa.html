@@ -1,0 +1,153 @@
+<style type="text/css">
+    .md-dialog-is-showing {
+    max-height: none;
+ 
+}
+legend {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 20px;
+    font-size: 14px; 
+    color: rgb(255,64,129);  
+    
+}
+fieldset {
+    padding: .35em .625em .75em;
+    margin: 0 2px;
+    
+}
+.colortitulo{
+
+    color: indianred;
+    font-size: 15px;  
+}
+
+</style>
+<div ng-controller="activarEmpresaCtrl">
+     <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="" >
+        <div class="panel panel-primary">
+            <div ng-cloak >
+                <md-content class="md-padding" layout-xs="column" layout="row">
+               
+                    <md-card flex="flex" flex-gt-sm="100" flex-gt-md="99" style="">
+                        <md-toolbar>
+                            <div layout-gt-sm="row">          
+                                <div class="md-toolbar-tools" flex-gt-sm="50">
+                                  <h2><span>Activar Empresas</span></h2>
+                                </div>
+                            </div>
+                        </md-toolbar>
+                        <md-card-title>
+                            <md-card-title-text>
+                                <span class="md-headline">Empresa:&nbsp;{{modelo.razonsocial}}</span>
+                            </md-card-title-text>
+                        </md-card-title>
+                        <md-card-actions layout="row" layout-align="start center">
+                          <md-card-icon-actions>
+                          </md-card-icon-actions>
+                            <md-button ng-click="activarEmpresa()" ng-if="botonActivarEmpresa">                                
+                                <md-icon class="material-icons"  style="cursor: pointer;">event_available</md-icon>
+                            </md-button>
+                        </md-card-actions>
+                        <md-card-content>
+                            <div layout-gt-sm="row">              
+                                <div class="col-md-3 col-lg-3">    
+                                    <span class="colortitulo">RIF</span><br>
+                                    <span>{{modelo.rif}}</span>
+                                </div>    
+                                <div class="col-md-3 col-lg-3"> 
+                                    <span class="colortitulo">Tipo de RIF</span><br>
+                                    <span>{{modelo.descTipoRif}}</span>
+
+                                </div>                              
+                                <div class="col-md-3 col-lg-3"> 
+                                    <span class="colortitulo">Estatus</span><br>
+                                    <span>{{modelo.estatus}}</span>
+
+                                </div>                              
+
+
+                            </div>    
+                                <div layout-gt-sm="row" style="margin-top: 20px;"> 
+                                    <div class="col-md-12 col-lg-12">    
+                                        <span style="font-size:16px">Registro Mercantil</span>   
+                                    </div>        
+                                </div>   
+                                <div layout-gt-sm="row" style="margin-top: 10px;">
+                                    <div class="col-md-4 col-lg-3">    
+                                        <span class="colortitulo">Tomo:</span><br>
+                                        <span>{{modelo.tomo}}</span>
+                                    </div>    
+                                    <div class="col-md-4 col-lg-3"> 
+                                        <span class="colortitulo">Folio</span><br>
+                                        <span>{{modelo.folio}}</span>
+
+                                    </div>                                
+                                    <div class="col-md-4 col-lg-3"> 
+                                        <span class="colortitulo">Número</span><br>
+                                        <span>{{modelo.numero}}</span>
+
+                                    </div>                                
+                                    <div class="col-md-4 col-lg-3"> 
+                                        <span class="colortitulo">Año</span><br>
+                                        <span>{{modelo.ano}}</span>
+
+                                    </div>                                
+                                </div>
+
+                                <div layout-gt-sm="row" style="margin-top: 10px;">
+                                    <div class="col-md-4 col-lg-3">    
+                                        <span class="colortitulo">Tipo de Empresa:</span><br>
+                                        <span>{{modelo.descripTipoEmpresa}}</span>
+                                    </div>    
+                                    <div class="col-md-4 col-lg-3"> 
+                                        <span class="colortitulo">Actividad Económica</span><br>
+                                        <span>{{modelo.descripcionActividadEconomica}}</span>
+
+                                    </div>                                
+                                    <div class="col-md-4 col-lg-3"> 
+                                        <span class="colortitulo">Sector</span><br>
+                                        <span>{{modelo.descripSectorEmpresa}}</span>
+                                    </div>                                
+                                    <div class="col-md-4 col-lg-3"> 
+                                        <span class="colortitulo">Numéro patronal IVSS</span><br>
+                                        <span>{{modelo.numeroPatronalIvss}}</span>
+
+                                    </div>                                
+                                </div>
+                                <div layout-gt-sm="row" style="margin-top: 20px;"> 
+                                    <div class="col-md-12 col-lg-12">    
+                                        <span style="font-size:16px">Responsable de la Aplicación</span>   
+                                    </div>        
+                                </div>   
+                                <div layout-gt-sm="row" style="margin-top: 10px;">
+                                    <div class="col-md-4 col-lg-3">    
+                                        <span class="colortitulo">Nombres:</span><br>
+                                        <span>{{modelo.responsableAplicacion}}</span>
+                                    </div>    
+                                    <div class="col-md-4 col-lg-3"> 
+                                        <span class="colortitulo">Apellidos</span><br>
+                                        <span>{{modelo.ApellidoResposanble}}</span>
+
+                                    </div>                                
+                                    <div class="col-md-4 col-lg-3"> 
+                                        <span class="colortitulo">UserName</span><br>
+                                        <span>{{modelo.username}}</span>
+
+                                    </div>                                
+                                    <div class="col-md-4 col-lg-3"> 
+                                        <span class="colortitulo">Email</span><br>
+                                        <span>{{modelo.EmailResponsable}}</span>
+
+                                    </div>                                
+                                </div>
+                              
+                        </md-card-content>
+                    </md-card>
+                </md-content>
+            </div>    
+        </div>    
+     </div>
+    
+</div>  

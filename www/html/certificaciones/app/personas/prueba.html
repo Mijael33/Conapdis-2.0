@@ -1,0 +1,52 @@
+<style>
+.md-menu {
+    height: auto; 
+    margin: 0 !important; 
+    padding: 0 !important; 
+}   
+    
+</style>
+        <div class="panel panel-primary">
+            <div ng-cloak >
+                     
+                                            <div ng-controller="AppCtrl" class="md-padding demo">
+                                              <div layout="row" layout-wrap>
+                                                <div flex="100" layout="column">
+                                                  <div>
+                                                    <fieldset class="demo-fieldset" >
+                                                      <legend class="demo-legend">Using &lt;md-checkbox&gt; with the 'indeterminate' attribute </legend>
+                                                       
+                                                      <div layout="row" layout-wrap flex>
+                                                      <div flex-xs flex="50">
+                                                        <input type="checkbox" aria-label="Select All"
+                                                                     ng-checked="isChecked()"
+                                                                     md-indeterminate="isIndeterminate()"
+                                                                     ng-click="toggleAll()">
+                                                    
+                                                      </div>
+
+                                                      <md-input-container class="md-block" flex-gt-sm>
+                                                        <div class="demo-select-all-checkboxes" flex="100" ng-repeat="item in items">
+                                                          <input type="checkbox" ng-checked="exists(item, selected)" ng-click="toggle(item, selected)">
+                                                           {{ item }}
+                                                          
+                                                        </div>
+                                                      </div>
+                                                       </md-input-container>
+                                                  </div>
+                                                       <md-input-container class="md-block" flex-gt-sm>
+                                                            <md-select ng-model="modelo.tipocedula" name="tipoCedula" placeholder="Seleccione el tipo" ng-required="true" ng-change="clasificarTipoCedula(modelo.tipocedula)" ng-model-options="{trackBy: '$value.id'}">
+                                                                    <md-option ng-value="dato" ng-repeat="dato in arrayTiposCedulas">{{ dato.valor }}</md-option>
+                                                            </md-select>
+                                                            <div ng-messages="Form.$submitted || Form.tipoCedula.$touched">
+                                                                <div ng-show="Form.tipoCedula.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                                            </div>    
+                                                        </md-input-container>
+
+                                                </div>
+                                            </div>
+                                          </div>
+          </div>
+        </div>
+                        
+                    

@@ -1,0 +1,56 @@
+<style>
+.md-menu {
+    height: auto; 
+    margin: 0 !important; 
+    padding: 0 !important; 
+}   
+    
+</style>
+
+<div ng-controller="medicoIndexCtrl">
+     <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="forma-aplicaciones-div-menu" >
+        <div class="forma-aplicaciones-div-menu-modulos panel panel-primary">
+          
+            <md-content class="md-padding" layout-xs="column" layout="row">
+                <md-card flex="flex" flex-gt-sm="80" flex-gt-md="99" style="">
+                    <md-toolbar>
+                        <div class="md-toolbar-tools">
+                          <h2><span>Medicos - Directorio</span></h2>
+                        </div>
+                    </md-toolbar>
+                    <div layout-gt-sm="row" layout-align="center center">
+                            <md-input-container class="md-icon-float md-icon-right flex-gt-sm">
+                            </md-input-container>
+                            <div layout-align="center end">
+                                <md-button class="md-icon-button test-tooltip" aria-label="More" ng-click="create()">
+                                    <md-tooltip md-direction="left">Nuevo Registro</md-tooltip>
+                                    <md-icon class="material-icons"  style="cursor: pointer;">crop_portrait</md-icon>
+                                </md-button>
+                                <md-button class="md-icon-button test-tooltip" aria-label="More" ng-disabled="!activarBotonEditar" ng-click="editarItem()">
+                                    <md-tooltip md-direction="left">Editar Registro</md-tooltip>
+                                    <md-icon class="material-icons"  style="cursor: pointer;">create_black</md-icon>
+                                </md-button>
+                                <md-button class="md-icon-button test-tooltip" aria-label="More"  ng-disabled="!activarBotonEliminar" ng-click="removeItem()">
+                                    <md-tooltip md-direction="left">Eliminar Registro</md-tooltip>
+                                    <md-icon class="material-icons"  style="cursor: pointer;">delete_sweep_black_</md-icon>
+                                </md-button>
+                            </div>
+                    </div>
+                    <md-card-content>
+                        <div style="text-align: left;margin-left: 5px">
+                            <label>Buscar</label>
+                            <input ng-model="search" type="text">
+                           <md-button class="md-icon-button test-tooltip" aria-label="More"   ng-click="select()">
+                                <md-tooltip md-direction="right">Buscar Registro</md-tooltip>
+                                    <md-icon class="material-icons"  style="cursor: pointer;">search</md-icon>
+                            </md-button>
+                        </div>  
+                        <div  ui-grid="grid" ui-grid-pagination ui-grid-selection class="myGrid"></div>
+                    </md-card-content>
+                          
+                </md-card>
+            </md-content>
+        </div>    
+     </div>
+    
+</div>

@@ -1,0 +1,80 @@
+<!--link rel="stylesheet" type="text/css" href="css/seguridad/aplicaciones/aplicaciones.css"-->
+<style>
+    
+    .panel-footer {
+        padding: 0px !important;
+        background-color: white !important;
+        border-top: 1px solid #ddd !important;
+        border-bottom-right-radius: 3px !important;
+        border-bottom-left-radius: 3px !important;
+    }
+    .panel-primary>.panel-heading {
+        color: #fff;
+        background-color: #428bca;
+        border-color: #428bca;
+        font-weight: bold;
+    }
+</style>
+    <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="forma-dashboard-div-menu" >
+        <div class="forma-dashboard-div-menu-modulos panel panel-primary">
+            <div ng-cloak ng-controller="dashboardCtrl">
+                <md-content class="md-padding" layout-xs="column" layout="row">
+                    <div flex-xs flex-gt-xs="80" layout="column">
+                        <md-card>
+                            <md-card-title>
+                                <md-card-title-text>
+                                    <span class="md-headline">DashBoard</span>
+                                </md-card-title-text>
+                            </md-card-title>
+                            <md-card-content>
+                                <div layout-gt-sm="row"">
+                                        <h4>Personas Registradas por Sexo</h4>
+                                </div>
+                                <div layout-gt-sm="row">
+                                    <canvas id="sexo"
+                                            class="chart chart-bar" 
+                                            chart-data="datos" 
+                                            chart-labels="etiquetas" 
+                                            chart-series="series">        
+                                    </canvas>
+                                </div>
+                                <div layout-gt-sm="row"">
+                                        <h4>Tipo de Personas</h4>
+                                </div>    
+                                   
+                                <div layout-gt-sm="row" style="margin-top: 20px;">
+                                            <canvas id="tiposcedula"
+                                                    class="chart-horizontal-bar" 
+                                                    chart-data="datosTipoCedula" 
+                                                    chart-labels="etiquetasTipoCedula" 
+                                                    chart-series="seriesTipoCedula">        
+                                            </canvas>
+
+                                   
+                                </div>
+                                <div layout-gt-sm="row"">
+                                        <h4>Macro Discapacidad</h4>
+                                </div>    
+                                   
+                                <div layout-gt-sm="row" style="margin-top: 20px;">
+                                            <canvas id="macrodiscapacidad"
+                                                    class="chart chart-bar" 
+                                                    chart-data="datosDiscapacidadMacro" 
+                                                    chart-labels="etiquetasDiscapacidadMacro" 
+                                                    chart-series="seriesDiscapacidadMacro">        
+                                            </canvas>
+
+                                   
+                                </div>
+                                    
+                            </md-card-content>
+ 
+                        </md-card>
+                    </div>
+                </md-content>    
+            </div>
+  
+        </div>
+    </div>
+
+          

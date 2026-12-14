@@ -1,0 +1,103 @@
+<div ng-controller="moduloEditCtrl">
+     <div class="col-md-12 col-lg-12" style="border: 0px solid #007FBB;" class="forma-aplicaciones-div-menu" >
+        <div class="forma-aplicaciones-div-menu-modulos panel panel-primary">
+            <div ng-cloak>
+                <md-content class="md-padding" layout-xs="column" layout="row">
+                    <md-card flex="flex" flex-gt-sm="100" flex-gt-md="99" style="">
+                        <md-toolbar>
+                            <div class="md-toolbar-tools">
+                                <h2><span>Modulos - Actualizar</span></h2>
+                            </div>
+                        </md-toolbar>
+                        <md-card-content>
+                            <form name="Form" novalidate="">
+                                <md-tabs md-dynamic-height md-border-bottom md-selected="tabSelectedIndex">
+                                    <md-tab label="Datos Generales">
+                                        <md-content class="md-padding">
+                                            <div layout-gt-sm="row">
+                                                <md-input-container class="md-block" flex-gt-sm>
+                                                    <!--label>Nombre</label-->
+                                                    <input ng-model="modelo.modNombre" name="Nombres" placeholder="Nombre" ng-required="true">
+                                                    <div ng-messages="Form.Nombres.$error" ng-if="Form.$submitted || Form.Nombres.$touched">       
+                                                        <div ng-show="Form.Nombres.$error.required" ng-message="required">Campo Obligatorio!</div>
+                                                    </div>
+                                                </md-input-container>
+                                                <md-input-container class="md-block" flex-gt-sm>
+                                                    <input ng-model="modelo.modDescripcion" name="Descripcion" placeholder="Descripción" ng-required="true">
+                                                    <div ng-messages="Form.$submitted || Form.Descripcion.$touched">
+                                                        <div ng-show="Form.Descripcion.$error.required" ng-message="required">Campo Obligatorio!</div>    
+                                                    </div>
+                                                </md-input-container>
+                                            </div>
+                                            <div layout-gt-sm="row">
+                                                    <md-input-container class="md-block" flex-gt-sm>
+                                                        <input ng-model="modelo.modDir" name="Ruta" placeholder="Ruta">
+                                                        <div ng-messages="Form.$submitted || Form.Ruta.$touched">
+                                                            <!--div ng-show="Form.Ruta.$error.required" ng-message="required">Campo Obligatorio!</div-->    
+                                                        </div>
+                                                    </md-input-container>
+                                                    <md-input-container class="md-block" flex-gt-sm>
+                                                        <input ng-model="modelo.modImagen" name="Icono" placeholder="Icono Google Desing" ng-required="true" type="text">
+                                                        <div ng-messages="Form.$submitted || Form.Icono.$touched">
+                                                            <div ng-show="Form.Icono.$error.required"  ng-message="required">Campo Obligatorio!</div>    
+                                                        </div>
+                                                    </md-input-container>   
+
+                                            </div>
+                                            <div layout-gt-sm="row">
+                                                <md-input-container class="md-block" flex-gt-sm>
+                                                    <md-select ng-model="modelo.padreId" name="padreId" placeholder="Modulo Superior" ng-required="false" ng-model-options="{trackBy: '$value.Id'}">
+                                                      <md-option  ng-selected="true" value=""></md-option >
+
+                                                      <md-option ng-value="padre" ng-repeat="padre in arrayPadre">{{ padre.Nombre }}</md-option>
+                                                    </md-select>
+                                                </md-input-container>
+                                                <md-input-container class="md-block" flex-gt-sm>
+                                                    <md-select ng-model="modelo.modStatus" name="Status" placeholder="Estatus" ng-required="true" ng-model-options="{trackBy: '$value.id'}">
+                                                      <md-option ng-value="estatus" ng-repeat="estatus in arrayStatus">{{ estatus.valor }}</md-option>
+                                                    </md-select>
+                                                </md-input-container>
+                                            </div>
+                                              <div layout-gt-sm="row">
+                                                        <md-input-container class="md-block" flex-gt-sm>
+                                                            <md-select ng-model="selectedRole" name="" placeholder="Agregar Roles" ng-required="false">
+                                                              <md-option ng-value="rol" ng-repeat="rol in arrayRoles">{{ rol.rolNombre }}</md-option>
+                                                            </md-select>
+                                                            <div class="error"  ng-show="validIngRol">
+                                                                <p ng-message="ingreserol">Campo Obligatorio!</p>
+                                                            </div>
+                                                        </md-input-container>
+                                                        <md-input-container >
+                                                                <md-button class="md-icon-button md-primary" ng-click="addRoles()">
+                                                                    <i class="material-icons">add_circle</i>
+                                                                </md-button>
+                                                        </md-input-container>
+
+
+                                                    </div>
+                                            <md-list>
+                                                <md-list-item ng-repeat="rolesItemTable in modelo.roles"  class="noright">      
+                                                    <p>{{ rolesItemTable.roleNombre }}</p>
+                                                    <i class="material-icons" ng-click="removeItem($index)" style="cursor: pointer;">delete_sweep</i>
+                                                </md-list-item>     
+                                            </md-list>
+
+                                        </md-content>
+                                    </md-tab>
+                                </md-tabs>
+                                <div layout-gt-sm="row">
+                                    <md-input-container class="md-block" flex-gt-sm>
+                                    </md-input-container>
+                                    <md-input-container layout="column" layout-align="center end" >
+                                        <md-button class="md-raised" ng-disabled="Form.$invalid" ng-click="onSubmit()"><md-icon md-font-set="material-icons">save</md-icon> Guardar</md-button>
+                                    </md-input-container>
+                                </div>
+                          </form>
+                        </md-card-content>
+                    </md-card>
+                </md-content>
+            </div>    
+        </div>    
+     </div>
+    
+</div>

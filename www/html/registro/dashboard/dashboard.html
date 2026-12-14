@@ -1,0 +1,575 @@
+<!--link rel="stylesheet" type="text/css" href="css/seguridad/aplicaciones/aplicaciones.css"-->
+<style>
+    body {
+        font-family: system-ui;
+    }
+
+    .panel-footer {
+        padding: 0px !important;
+        background-color: white !important;
+        border-top: 1px solid #ddd !important;
+        border-bottom-right-radius: 3px !important;
+        border-bottom-left-radius: 3px !important;
+    }
+
+    .panel-primary>.panel-heading {
+        color: #fff;
+        background-color: #428bca;
+        border-color: #428bca;
+        font-weight: bold;
+    }
+
+    .widget .widget-icon {
+        background: #30426a;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        text-align: center;
+        vertical-align: middle;
+        margin-right: 45px;
+        margin-left: 45px;
+    }
+
+    .widget .widget-content .title {
+        font-size: 28px;
+        display: block;
+        text-align: center;
+    }
+
+    .comment {
+        text-align: center;
+    }
+
+    /* Improve table visibility within cards on average monitors */
+    .table-responsive {
+        max-height: 420px;
+        overflow: auto;
+    }
+
+    /* Top-tier UI additions: compact zebra tables, sticky headers, dark-mode vars, KPI microtrends */
+    :root {
+        --card-bg: #ffffff;
+        --card-text: #0b253a;
+        --muted-text: #64748b;
+        --row-zebra: #f8fafc;
+        --row-hover: #eef2ff;
+        --table-border: #e5e7eb;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --card-bg: #0f172a;
+            --card-text: #e5e7eb;
+            --muted-text: #94a3b8;
+            --row-zebra: rgba(255, 255, 255, 0.03);
+            --row-hover: rgba(255, 255, 255, 0.06);
+            --table-border: rgba(255, 255, 255, 0.12);
+        }
+    }
+
+    .table-responsive {
+        position: relative;
+    }
+
+    table.table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .table-compact th,
+    .table-compact td {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    .table-striped tbody tr:nth-child(odd) {
+        background-color: var(--row-zebra);
+    }
+
+    .table-striped tbody tr:hover {
+        background-color: var(--row-hover);
+    }
+
+    .table-sticky thead th {
+        position: sticky;
+        top: 0;
+        background: var(--card-bg);
+        color: var(--card-text);
+        z-index: 1;
+    }
+
+    .table thead th {
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: .03em;
+        font-weight: 700;
+    }
+
+    .table thead th,
+    .table tbody td {
+        border-bottom: 1px solid var(--table-border);
+    }
+
+    .kpi-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 999px;
+        line-height: 1;
+    }
+
+    .kpi-badge.up {
+        color: #16a34a;
+        background: rgba(22, 163, 74, 0.12);
+    }
+
+    .kpi-badge.down {
+        color: #ef4444;
+        background: rgba(239, 68, 68, 0.12);
+    }
+
+    /* Subtle color accents for cards */
+    .card-accent {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card-accent::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+    }
+
+    .card-accent.blue::before {
+        background: linear-gradient(90deg, #0ea5e9, #3b82f6);
+    }
+
+    .card-accent.green::before {
+        background: linear-gradient(90deg, #16a34a, #22c55e);
+    }
+
+    .card-accent.pink::before {
+        background: linear-gradient(90deg, #ec4899, #f472b6);
+    }
+
+    .card-accent.amber::before {
+        background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    }
+
+    .card-accent.indigo::before {
+        background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    }
+
+    .card-accent.purple::before {
+        background: linear-gradient(90deg, #8b5cf6, #a855f7);
+    }
+</style>
+<div class="forma-dashboard-div-menu">
+    <div ng-cloak ng-controller="dashboardCtrl">
+        <md-content class="md-padding" layout="column">
+            <!-- Hero/Header -->
+            <md-card class="mb-16 card-accent indigo">
+                <md-card-content layout="row" layout-wrap layout-align="start center">
+                    <div flex="100" flex-gt-sm="60">
+                        <h2 style="margin:0;font-weight:800;color:#0b253a">Dashboard</h2>
+                        <p style="margin:6px 0 0;color:#334e68">Resumen general de registros y certificaciones</p>
+                    </div>
+                    <div flex="100" flex-gt-sm="40" layout="row" layout-align="end center">
+                        <span class="md-caption" style="color:#64748b">Actualizado en tiempo real</span>
+                    </div>
+                </md-card-content>
+            </md-card>
+
+            <!-- Top Stats -->
+            <div layout="row" layout-wrap layout-align="start stretch" layout-padding>
+                <div flex="100" flex-gt-sm="50" flex-gt-md="25" style="padding:8px">
+                    <md-card class="md-elevation-z2">
+                        <md-card-content layout="row" layout-align="start center">
+                            <i class="fa fa-users" style="font-size:22px;color:#0ea5e9;margin-right:10px"></i>
+                            <div>
+                                <div style="font-size:22px;font-weight:800;display:flex;align-items:center;gap:6px">
+                                    <span>{{personasregistradas | number}}</span>
+                                    <span class="kpi-badge" ng-if="kpiTrends && kpiTrends.personasregistradas"
+                                        ng-class="{'up': kpiTrends.personasregistradas>=0, 'down': kpiTrends.personasregistradas<0}">
+                                        <i class="fa"
+                                            ng-class="{'fa-arrow-up': kpiTrends.personasregistradas>=0, 'fa-arrow-down': kpiTrends.personasregistradas<0}"></i>
+                                        {{kpiTrends.personasregistradas | number:1}}%
+                                    </span>
+                                </div>
+                                <div class="md-caption" style="color:#64748b">Registradas</div>
+                            </div>
+                        </md-card-content>
+                    </md-card>
+                </div>
+                <div flex="100" flex-gt-sm="50" flex-gt-md="25" style="padding:8px">
+                    <md-card class="md-elevation-z2">
+                        <md-card-content layout="row" layout-align="start center">
+                            <i class="fa fa-female" style="font-size:22px;color:#ec4899;margin-right:10px"></i>
+                            <div>
+                                <div style="font-size:22px;font-weight:800;display:flex;align-items:center;gap:6px">
+                                    <span>{{personasregistradasfemeninas | number}}</span>
+                                    <span class="kpi-badge" ng-if="kpiTrends && kpiTrends.personasregistradasfemeninas"
+                                        ng-class="{'up': kpiTrends.personasregistradasfemeninas>=0, 'down': kpiTrends.personasregistradasfemeninas<0}">
+                                        <i class="fa"
+                                            ng-class="{'fa-arrow-up': kpiTrends.personasregistradasfemeninas>=0, 'fa-arrow-down': kpiTrends.personasregistradasfemeninas<0}"></i>
+                                        {{kpiTrends.personasregistradasfemeninas | number:1}}%
+                                    </span>
+                                </div>
+                                <div class="md-caption" style="color:#64748b">Sexo Femenino</div>
+                            </div>
+                        </md-card-content>
+                    </md-card>
+                </div>
+                <div flex="100" flex-gt-sm="50" flex-gt-md="25" style="padding:8px">
+                    <md-card class="md-elevation-z2">
+                        <md-card-content layout="row" layout-align="start center">
+                            <i class="fa fa-male" style="font-size:22px;color:#3b82f6;margin-right:10px"></i>
+                            <div>
+                                <div style="font-size:22px;font-weight:800;display:flex;align-items:center;gap:6px">
+                                    <span>{{personasregistradasmasculinos | number}}</span>
+                                    <span class="kpi-badge" ng-if="kpiTrends && kpiTrends.personasregistradasmasculinos"
+                                        ng-class="{'up': kpiTrends.personasregistradasmasculinos>=0, 'down': kpiTrends.personasregistradasmasculinos<0}">
+                                        <i class="fa"
+                                            ng-class="{'fa-arrow-up': kpiTrends.personasregistradasmasculinos>=0, 'fa-arrow-down': kpiTrends.personasregistradasmasculinos<0}"></i>
+                                        {{kpiTrends.personasregistradasmasculinos | number:1}}%
+                                    </span>
+                                </div>
+                                <div class="md-caption" style="color:#64748b">Sexo Masculino</div>
+                            </div>
+                        </md-card-content>
+                    </md-card>
+                </div>
+                <div flex="100" flex-gt-sm="50" flex-gt-md="25" style="padding:8px">
+                    <md-card class="md-elevation-z2">
+                        <md-card-content layout="row" layout-align="start center">
+                            <i class="fa fa-check" style="font-size:22px;color:#16a34a;margin-right:10px"></i>
+                            <div>
+                                <div style="font-size:22px;font-weight:800;display:flex;align-items:center;gap:6px">
+                                    <span>{{personascertificadas | number}}</span>
+                                    <span class="kpi-badge" ng-if="kpiTrends && kpiTrends.personascertificadas"
+                                        ng-class="{'up': kpiTrends.personascertificadas>=0, 'down': kpiTrends.personascertificadas<0}">
+                                        <i class="fa"
+                                            ng-class="{'fa-arrow-up': kpiTrends.personascertificadas>=0, 'fa-arrow-down': kpiTrends.personascertificadas<0}"></i>
+                                        {{kpiTrends.personascertificadas | number:1}}%
+                                    </span>
+                                </div>
+                                <div class="md-caption" style="color:#64748b">Certificadas</div>
+                            </div>
+                        </md-card-content>
+                    </md-card>
+                </div>
+            </div>
+
+
+
+            <!-- Personas registradas/certificadas por estado -->
+            <div layout="row" layout-wrap layout-align="start start" layout-padding>
+                <div flex="100" flex-gt-sm="50" style="padding:8px">
+                    <md-card class="md-elevation-z2 card-accent pink">
+                        <md-card-title>
+                            <md-card-title-text>
+                                <span class="md-subhead"><i class="fa fa-map"></i> Personas Registradas por
+                                    Estado</span>
+                            </md-card-title-text>
+                        </md-card-title>
+                        <md-card-content>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-compact table-striped table-sticky">
+                                    <thead>
+                                        <tr>
+                                            <th>Estado</th>
+                                            <th class="text-right">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="dato in personasRegistradasPorEstado">
+                                            <td>{{dato.nombre}}</td>
+                                            <td class="text-right">{{dato.total | number}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </md-card-content>
+                    </md-card>
+                </div>
+                <div flex="100" flex-gt-sm="50" style="padding:8px">
+                    <md-card class="md-elevation-z2 card-accent amber">
+                        <md-card-title>
+                            <md-card-title-text>
+                                <span class="md-subhead"><i class="fa fa-certificate"></i> Personas Certificadas por
+                                    Estado</span>
+                            </md-card-title-text>
+                        </md-card-title>
+                        <md-card-content>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-compact table-striped table-sticky">
+                                    <thead>
+                                        <tr>
+                                            <th>Estado</th>
+                                            <th class="text-right">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="dato in personasCerfiticadasPorEstado">
+                                            <td>{{dato.nombre}}</td>
+                                            <td class="text-right">{{dato.total | number}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </md-card-content>
+                    </md-card>
+                </div>
+            </div>
+
+            <!-- Bono José Gregorio Hernández & Rango de Edad -->
+            <div layout="row" layout-wrap layout-align="start start" layout-padding>
+                <div flex="100" flex-gt-sm="50" style="padding:8px">
+                    <md-card class="md-elevation-z2 card-accent pink">
+                        <md-card-title>
+                            <md-card-title-text>
+                                <span class="md-subhead"><i class="fa fa-hand-holding-heart"></i> Bono José Gregorio
+                                    Hernández</span>
+                            </md-card-title-text>
+                        </md-card-title>
+                        <md-card-content>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-compact table-striped table-sticky">
+                                    <thead>
+                                        <tr>
+                                            <th>Bono</th>
+                                            <th class="text-right">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="dato in getPersonasRegistradasBono">
+                                            <td>{{dato.bonoJose}}</td>
+                                            <td class="text-right">{{dato.total | number}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </md-card-content>
+                    </md-card>
+                </div>
+                <div flex="100" flex-gt-sm="50" style="padding:8px">
+                    <md-card class="md-elevation-z2 card-accent amber">
+                        <md-card-title>
+                            <md-card-title-text>
+                                <span class="md-subhead"><i class="fa fa-hourglass-half"></i> Registrados por Rango de
+                                    Edad</span>
+                            </md-card-title-text>
+                        </md-card-title>
+                        <md-card-content>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-compact table-striped table-sticky">
+                                    <thead>
+                                        <tr>
+                                            <th>Rango</th>
+                                            <th class="text-right">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="dato in getPersonasRegistradasRangoEdad">
+                                            <td>{{dato.tipo}}</td>
+                                            <td class="text-right">{{dato.Total | number}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </md-card-content>
+                    </md-card>
+                </div>
+            </div>
+            <!-- Otros indicadores -->
+            <div layout="row" layout-wrap layout-align="start stretch" layout-padding>
+                <div flex="100" flex-gt-sm="50" flex-gt-md="25" style="padding:8px">
+                    <md-card class="md-elevation-z2">
+                        <md-card-content layout="row" layout-align="start center">
+                            <i class="fa fa-angellist" style="font-size:22px;color:#16a34a;margin-right:10px"></i>
+                            <div>
+                                <div style="font-size:20px;font-weight:700;display:flex;align-items:center;gap:6px">
+                                    <span>{{personascalificadas | number}}</span>
+                                    <span class="kpi-badge" ng-if="kpiTrends && kpiTrends.personascalificadas"
+                                        ng-class="{'up': kpiTrends.personascalificadas>=0, 'down': kpiTrends.personascalificadas<0}">
+                                        <i class="fa"
+                                            ng-class="{'fa-arrow-up': kpiTrends.personascalificadas>=0, 'fa-arrow-down': kpiTrends.personascalificadas<0}"></i>
+                                        {{kpiTrends.personascalificadas | number:1}}%
+                                    </span>
+                                </div>
+                                <div class="md-caption" style="color:#64748b">Calificadas</div>
+                            </div>
+                        </md-card-content>
+                    </md-card>
+                </div>
+                <div flex="100" flex-gt-sm="50" flex-gt-md="25" style="padding:8px">
+                    <md-card class="md-elevation-z2">
+                        <md-card-content layout="row" layout-align="start center">
+                            <i class="fa fa-archive" style="font-size:22px;color:#0ea5e9;margin-right:10px"></i>
+                            <div>
+                                <div style="font-size:20px;font-weight:700;display:flex;align-items:center;gap:6px">
+                                    <span>{{personasnocalificadas | number}}</span>
+                                    <span class="kpi-badge" ng-if="kpiTrends && kpiTrends.personasnocalificadas"
+                                        ng-class="{'up': kpiTrends.personasnocalificadas>=0, 'down': kpiTrends.personasnocalificadas<0}">
+                                        <i class="fa"
+                                            ng-class="{'fa-arrow-up': kpiTrends.personasnocalificadas>=0, 'fa-arrow-down': kpiTrends.personasnocalificadas<0}"></i>
+                                        {{kpiTrends.personasnocalificadas | number:1}}%
+                                    </span>
+                                </div>
+                                <div class="md-caption" style="color:#64748b">No Calificadas</div>
+                            </div>
+                        </md-card-content>
+                    </md-card>
+                </div>
+                <div flex="100" flex-gt-sm="50" flex-gt-md="25" style="padding:8px">
+                    <md-card class="md-elevation-z2">
+                        <md-card-content layout="row" layout-align="start center">
+                            <i class="fa fa-bed" style="font-size:22px;color:#ef4444;margin-right:10px"></i>
+                            <div>
+                                <div style="font-size:20px;font-weight:700;display:flex;align-items:center;gap:6px">
+                                    <span>{{personasencamadas | number}}</span>
+                                    <span class="kpi-badge" ng-if="kpiTrends && kpiTrends.personasencamadas"
+                                        ng-class="{'up': kpiTrends.personasencamadas>=0, 'down': kpiTrends.personasencamadas<0}">
+                                        <i class="fa"
+                                            ng-class="{'fa-arrow-up': kpiTrends.personasencamadas>=0, 'fa-arrow-down': kpiTrends.personasencamadas<0}"></i>
+                                        {{kpiTrends.personasencamadas | number:1}}%
+                                    </span>
+                                </div>
+                                <div class="md-caption" style="color:#64748b">Encamado</div>
+                            </div>
+                        </md-card-content>
+                    </md-card>
+                </div>
+                <div flex="100" flex-gt-sm="50" flex-gt-md="25" style="padding:8px">
+                    <md-card class="md-elevation-z2">
+                        <md-card-content layout="row" layout-align="start center">
+                            <i class="fa fa-user-plus" style="font-size:22px;color:#f59e0b;margin-right:10px"></i>
+                            <div>
+                                <div style="font-size:20px;font-weight:700;display:flex;align-items:center;gap:6px">
+                                    <span>{{personasembarazadas | number}}</span>
+                                    <span class="kpi-badge" ng-if="kpiTrends && kpiTrends.personasembarazadas"
+                                        ng-class="{'up': kpiTrends.personasembarazadas>=0, 'down': kpiTrends.personasembarazadas<0}">
+                                        <i class="fa"
+                                            ng-class="{'fa-arrow-up': kpiTrends.personasembarazadas>=0, 'fa-arrow-down': kpiTrends.personasembarazadas<0}"></i>
+                                        {{kpiTrends.personasembarazadas | number:1}}%
+                                    </span>
+                                </div>
+                                <div class="md-caption" style="color:#64748b">Embarazadas</div>
+                            </div>
+                        </md-card-content>
+                    </md-card>
+                </div>
+            </div>
+            <!-- Discapacidad: General y Específica -->
+            <div layout="row" layout-wrap layout-align="start start" layout-padding>
+                <div flex="100" flex-gt-sm="50" style="padding:8px">
+                    <md-card class="md-elevation-z2 card-accent indigo">
+                        <md-card-title>
+                            <md-card-title-text>
+                                <span class="md-subhead"><i class="fa fa-universal-access"></i> Discapacidad
+                                    General</span>
+                            </md-card-title-text>
+                        </md-card-title>
+                        <md-card-content>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-compact table-striped table-sticky">
+                                    <thead>
+                                        <tr>
+                                            <th>Discapacidad</th>
+                                            <th class="text-right">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="dato in getPersonasRegistradasDiscapacidadGeneral">
+                                            <td>{{dato.valorDiscapacidadGeneral}}</td>
+                                            <td class="text-right">{{dato.total | number}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </md-card-content>
+                    </md-card>
+                </div>
+                <div flex="100" flex-gt-sm="50" style="padding:8px">
+                    <md-card class="md-elevation-z2 card-accent purple">
+                        <md-card-title>
+                            <md-card-title-text>
+                                <span class="md-subhead"><i class="fa fa-wheelchair"></i> Discapacidad Específica</span>
+                            </md-card-title-text>
+                        </md-card-title>
+                        <md-card-content>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-compact table-striped table-sticky">
+                                    <thead>
+                                        <tr>
+                                            <th>Discapacidad</th>
+                                            <th class="text-right">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="dato in getPersonasRegistradasDiscapacidadEspecifica">
+                                            <td>{{dato.valorDiscapacidadEspecifica}}</td>
+                                            <td class="text-right">{{dato.total | number}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </md-card-content>
+                    </md-card>
+                </div>
+            </div>
+
+
+
+
+
+            <!--div layout-gt-sm="row"">
+                                        <h4>Personas Registradas por Sexo ({{periodo | date:'yyyy'}}) </h4>
+                                </div>
+                                <div layout-gt-sm="row">
+                                    <canvas id="sexo"
+                                            class="chart chart-bar" 
+                                            chart-data="datos" 
+                                            chart-labels="etiquetas" 
+                                            chart-series="series">        
+                                    </canvas>
+                                </div>
+                                <div layout-gt-sm="row"">
+                                        <h4>Tipo de Personas</h4>
+                                </div>    
+                                   
+                                <div layout-gt-sm="row" style="margin-top: 20px;">
+                                            <canvas id="tiposcedula"
+                                                    class="chart-horizontal-bar" 
+                                                    chart-data="datosTipoCedula" 
+                                                    chart-labels="etiquetasTipoCedula" 
+                                                    chart-series="seriesTipoCedula">        
+                                            </canvas>
+
+                                   
+                                </div>
+                                <div layout-gt-sm="row"">
+                                        <h4>Macro Discapacidad</h4>
+                                </div>    
+                                   
+                                <div layout-gt-sm="row" style="margin-top: 20px;">
+                                            <canvas id="macrodiscapacidad"
+                                                    class="chart chart-bar" 
+                                                    chart-data="datosDiscapacidadMacro" 
+                                                    chart-labels="etiquetasDiscapacidadMacro" 
+                                                    chart-series="seriesDiscapacidadMacro">        
+                                            </canvas>
+
+                                   
+                                </div-->
+
+        </md-content>
+    </div>
+</div>
